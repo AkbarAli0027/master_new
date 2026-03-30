@@ -1,0 +1,498 @@
+
+// $font-family: "Open Sans", sans-serif;
+
+// .drawerPaper {
+//   width: 100% !important;
+//   max-width: 450px !important;
+//   background-color: rgba(251, 251, 251, 0.85) !important;
+//   backdrop-filter: blur(15px);
+//   -webkit-backdrop-filter: blur(15px);
+//   overflow: visible !important;
+//   box-shadow: -10px 0 30px rgba(0, 0, 0, 0.1) !important;
+//   font-family: $font-family;
+// }
+
+// .externalClose {
+//   position: absolute;
+//   left: -65px;
+//   top: 50%;
+//   transform: translateY(-50%);
+//   z-index: 9999;
+//   cursor: pointer;
+//   background: #ffffff;
+//   width: 50px;
+//   height: 50px;
+//   border-radius: 50%;
+//   display: flex;
+//   align-items: center;
+//   justify-content: center;
+//   box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.3);
+//   transition: all 0.3s ease;
+
+//   &:hover {
+//     transform: translateY(-50%) scale(1.1);
+//   }
+
+//   .closeIconButton {
+//     color: #000;
+//     svg {
+//       font-size: 30px;
+//     }
+//   }
+// }
+
+// .container {
+//   display: flex;
+//   flex-direction: column;
+//   height: 100vh;
+//   padding: 24px;
+// }
+
+// .header {
+//   display: flex;
+//   justify-content: space-between;
+//   align-items: center;
+//   margin-bottom: 24px;
+
+//   .title {
+//     font-weight: 800;
+//     font-size: 26px;
+//     color: #000;
+//   }
+
+//   .clearBtn {
+//     color: #ff5e5e;
+//     cursor: pointer;
+//     font-weight: 600;
+//     font-size: 16px;
+//   }
+// }
+
+// .scrollArea {
+//   flex-grow: 1;
+//   overflow-y: auto;
+//   padding-bottom: 20px;
+//   &::-webkit-scrollbar {
+//     width: 0;
+//   }
+// }
+
+// /* MAHSULOT KARTASI */
+// .card {
+//   background: #ffffff;
+//   border-radius: 20px;
+//   padding: 18px;
+//   margin-bottom: 16px;
+//   position: relative;
+//   box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.04);
+
+//   .cardDelete {
+//     position: absolute;
+//     top: 8px;
+//     right: 8px;
+//     z-index: 10;
+//     color: #999;
+//     &:hover {
+//       color: #ff0000;
+//     }
+//   }
+// }
+
+// .cardMain {
+//   display: flex;
+//   gap: 12px;
+//   margin-bottom: 12px;
+// }
+
+// .imageWrapper {
+//   width: 90px;
+//   height: 90px;
+//   flex-shrink: 0;
+//   background: #f9f9f9;
+//   border-radius: 12px;
+//   display: flex;
+//   align-items: center;
+//   justify-content: center;
+//   img {
+//     object-fit: contain;
+//   }
+// }
+
+// .info {
+//   flex: 1;
+//   padding-right: 25px;
+
+//   .itemTitle {
+//     font-weight: 700;
+//     font-size: 18px;
+//     color: #000;
+//     line-height: 1.2;
+//     margin-bottom: 6px;
+//   }
+
+//   .itemDescription {
+//     font-size: 12px;
+//     color: #777;
+//     line-height: 1.5;
+//     display: -webkit-box;
+//     -webkit-line-clamp: 3;
+//     -webkit-box-orient: vertical;
+//     overflow: hidden;
+//     word-break: break-word;
+//   }
+// }
+
+// /* PASTI: NARX VA COUNTER */
+// .cardFooter {
+//   display: flex;
+//   justify-content: space-between;
+//   align-items: center;
+//   // MANA SHU YERDAN BORDER OLIB TASHLANDI
+//   border-top: none !important; 
+//   padding-top: 5px; 
+
+//   .itemPrice {
+//     font-weight: 800;
+//     font-size: 19px;
+//     color: #000;
+//   }
+// }
+
+// .footerActions {
+//   padding-top: 20px;
+//   border-top: 1px solid rgba(0, 0, 0, 0.05);
+
+//   .totalRow {
+//     display: flex;
+//     justify-content: space-between;
+//     align-items: center;
+//     margin-bottom: 20px;
+
+//     .totalLabel {
+//       font-size: 20px;
+//       font-weight: 700;
+//       color: #000;
+//     }
+
+//     .totalValue {
+//       font-size: 22px;
+//       font-weight: 900;
+//       color: #007d43;
+//     }
+//   }
+// }
+
+// /* MOBIL MOSLASHUV */
+// @media screen and (max-width: 600px) {
+//   .externalClose {
+//     left: 10px;
+//     top: 10px;
+//     transform: none;
+//     width: 42px;
+//     height: 42px;
+//   }
+
+//   .drawerPaper {
+//     max-width: 92% !important;
+//   }
+
+//   .info .itemTitle {
+//     font-size: 16px;
+//   }
+
+//   .container {
+//     padding: 16px;
+//   }
+// }
+$font-family: "Open Sans", sans-serif;
+
+.drawerPaper {
+  width: 100% !important;
+  max-width: 450px !important;
+  background-color: rgba(251, 251, 251, 0.85) !important;
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  overflow: visible !important;
+  box-shadow: -10px 0 30px rgba(0, 0, 0, 0.1) !important;
+  font-family: $font-family;
+}
+
+.externalClose {
+  position: absolute;
+  left: -65px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 9999;
+  cursor: pointer;
+  background: #ffffff;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s ease;
+
+  &:hover {
+    transform: translateY(-50%) scale(1.1);
+  }
+
+  .closeIconButton {
+    color: #000;
+    svg {
+      font-size: 30px;
+    }
+  }
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 24px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+
+  .title {
+    font-weight: 800;
+    font-size: 26px;
+    color: #000;
+  }
+
+  .clearBtn {
+    color: #ff5e5e;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 16px;
+  }
+}
+
+.scrollArea {
+  flex-grow: 1;
+  overflow-y: auto;
+  padding-bottom: 20px;
+  &::-webkit-scrollbar {
+    width: 0;
+  }
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 18px;
+  margin-bottom: 16px;
+  position: relative;
+  box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.04);
+
+  .cardDelete {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 10;
+    color: #999;
+    &:hover {
+      color: #ff0000;
+    }
+  }
+}
+
+.cardMain {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.imageWrapper {
+  width: 90px;
+  height: 90px;
+  flex-shrink: 0;
+  background: #f9f9f9;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  img {
+    object-fit: contain;
+  }
+}
+
+.info {
+  flex: 1;
+  padding-right: 25px;
+
+  .itemTitle {
+    font-weight: 700;
+    font-size: 18px;
+    color: #000;
+    line-height: 1.2;
+    margin-bottom: 6px;
+  }
+
+  .itemDescription {
+    font-size: 12px;
+    color: #777;
+    line-height: 1.5;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    word-break: break-word;
+  }
+}
+
+.cardFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: none !important;
+  padding-top: 5px;
+
+  .itemPrice {
+    font-weight: 800;
+    font-size: 19px;
+    color: #000;
+  }
+}
+
+.footerActions {
+  padding-top: 20px;
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+
+  .totalRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+
+    .totalLabel {
+      font-size: 20px;
+      font-weight: 700;
+      color: #000;
+    }
+
+    .totalValue {
+      font-size: 22px;
+      font-weight: 900;
+      color: #007d43;
+    }
+  }
+}
+
+/* ── MOBIL ── */
+@media screen and (max-width: 600px) {
+
+  .drawerPaper {
+    max-width: 82% !important;
+    width: 82% !important;
+    // Navbar tagidan boshlanadi, bottom nav ustida tugaydi
+    top: 60px !important;
+    height: calc(100dvh - 60px - 64px) !important;
+    border-radius: 16px 0 0 16px !important;
+  }
+
+  .externalClose {
+    left: -40px;
+    top: 12px;
+    transform: none;
+    width: 34px;
+    height: 34px;
+    box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.2);
+
+    &:hover {
+      transform: none;
+    }
+
+    .closeIconButton svg {
+      font-size: 18px;
+    }
+  }
+
+  .container {
+    padding: 14px 12px 12px;
+  }
+
+  .header {
+    margin-bottom: 12px;
+
+    .title {
+      font-size: 16px;
+    }
+
+    .clearBtn {
+      font-size: 12px;
+    }
+  }
+
+  .card {
+    border-radius: 14px;
+    padding: 10px 8px 8px;
+    margin-bottom: 8px;
+
+    .cardDelete {
+      top: 4px;
+      right: 4px;
+
+      svg {
+        font-size: 14px;
+      }
+    }
+  }
+
+  .cardMain {
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+
+  .imageWrapper {
+    width: 56px;
+    height: 56px;
+    border-radius: 10px;
+  }
+
+  .info {
+    padding-right: 18px;
+
+    .itemTitle {
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .itemDescription {
+      font-size: 10px;
+      -webkit-line-clamp: 2;
+      margin-top: 2px !important;
+    }
+  }
+
+  .cardFooter {
+    padding-top: 4px;
+
+    .itemPrice {
+      font-size: 13px;
+    }
+  }
+
+  .footerActions {
+    padding-top: 10px;
+    padding-bottom: 6px;
+
+    .totalRow {
+      margin-bottom: 10px;
+
+      .totalLabel {
+        font-size: 13px;
+      }
+
+      .totalValue {
+        font-size: 14px;
+      }
+    }
+  }
+}

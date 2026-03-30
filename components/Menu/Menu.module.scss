@@ -1,0 +1,1134 @@
+// .navbar_scroll {
+//   background-color: #fff;
+//   border-radius: 10px;
+//   padding: 19px 8px;
+//   margin-right: 0;
+//   overflow: auto;
+//   position: fixed;
+//   bottom: -35px;
+//   width: 1248px;
+
+//   &::-webkit-scrollbar {
+//     display: none;
+//   }
+
+//   @media screen and (max-width: 991px) {
+//     width: 98%;
+//   }
+
+//   @media screen and (max-width: 1191px) {
+//     width: 98%;
+//   }
+
+//   &:hover {
+//     bottom: 0;
+//     transition: 0.4s ease;
+//   }
+
+//   &::-webkit-scrollbar {
+//     display: none;
+//   }
+
+//   @media (max-width: 767px) {
+//     margin-right: 0;
+//     box-shadow: inset 0px -1px 0px #e5e5e5;
+//     width: 98% !important;
+//   }
+
+//   // @media (max-width: 576px) {
+//   //   margin-right: 0;
+//   //   box-shadow: inset 0px -1px 0px #e5e5e5;
+//   //   width: 97% !important;
+//   // }
+// }
+
+// .root {
+//   position: relative;
+//   bottom: 40px;
+
+//   .items {
+//     overflow: auto;
+//     padding: 0 40px 0 40px;
+//     margin-top: 0;
+
+//     @media (max-width: 575px) {
+//       padding: 0;
+//     }
+
+//     &::-webkit-scrollbar {
+//       width: 0;
+//     }
+
+//     .nextButton {
+//       right: 5px;
+//       top: 20px;
+
+//       &::before {
+//         display: none;
+//       }
+
+//       @media (max-width: 576px) {
+//         display: none;
+//       }
+//     }
+
+//     .prevButton {
+//       &::before {
+//         display: none;
+//       }
+
+//       left: 0;
+//       top: 20px;
+
+//       @media (max-width: 576px) {
+//         display: none;
+//       }
+//     }
+//   }
+
+//   // .animation {
+//   //   width: 100%;
+//   //   left: 0;
+//   //   position: fixed;
+//   //   transition: all 0.2s;
+//   //   top: 0;
+//   //   background-color: #fff;
+//   //   box-shadow: inset 0px -1px 0px #e5e5e5;
+//   //   z-index: 99;
+//   //   ul {
+//   //     margin-top: 0 !important;
+//   //   }
+//   //   .active {
+//   //     background: #007855 !important;
+//   //     color: #fff;
+//   //   }
+//   // }
+
+
+//   // .animation {
+//   //   width: 100%;
+//   //   left: 0;
+//   //   position: fixed;
+//   //   transition: all 0.2s;
+//   //   top: 0;
+//   //   background-color: #fff; // umumiy header foni
+//   //   box-shadow: inset 0px -1px 0px #e5e5e5;
+//   //   z-index: 99;
+
+//   //   ul {
+//   //     margin-top: 0 !important;
+//   //   }
+
+//   //   .active {
+//   //     background: none !important;  // orqa fonni olib tashlash
+//   //     // color: #0bf3ad !important;    // text rangini saqlash yoki o‘zgartirish
+//   //     text-decoration: underline;
+//   //     // border-bottom: 1px solid #007855 !important; // tagida chiziq
+//   //   }
+//   // }
+
+
+//   .animation {
+//     width: 100%;
+//     left: 0;
+//     position: fixed;
+//     transition: all 0.2s;
+//     top: 0;
+//     // background-color: #fff;
+//     background: #FBFBFBD9 !important;
+//     backdrop-filter: blur(10px);
+
+//     box-shadow: inset 0px -1px 0px #e5e5e5;
+//     z-index: 99;
+
+//     ul {
+//       margin-top: 0 !important;
+//     }
+
+//     .active {
+//       border-bottom: 2px solid #00704A;
+//     }
+
+//     .listItem {
+//       color: #000;
+//       font-family: 'Inter';
+//       font-weight: 500;
+//       font-size: 16px;
+//       border-radius: 10px;
+//       white-space: nowrap;
+//       outline: none;
+//       transition: all 0.2s ease-in-out;
+//       position: relative;
+
+//       a {
+//         display: block;
+//         border-radius: 0;
+//         text-align: center;
+//         cursor: pointer;
+//         transition: all 0.2s ease-in-out;
+
+//         &:hover {
+//           // background-color: #f6f8f9;
+//           border-bottom: 2px solid #00704A;
+//         }
+
+//         @media (max-width: 576px) {
+//           &:hover {
+//             background-color: transparent;
+//           }
+
+//           &.active {
+//             background: #309b42 !important;
+//             color: #fff;
+
+//             @media (max-width: 576px) {
+//               border-radius: 30px;
+//               padding: 6px 12px;
+//             }
+//           }
+//         }
+//       }
+//     }
+//   }
+
+//   .menuListTop {
+//     background-color: #fff;
+//     border-radius: 10px;
+//     padding: 19px 8px;
+//     margin-right: 0;
+//     overflow-y: auto;
+//     overflow-x: auto;
+
+//     &::-webkit-scrollbar {
+//       display: none;
+//     }
+
+//     @media (max-width: 576px) {
+//       margin-right: 0;
+//       box-shadow: inset 0px -1px 0px #e5e5e5;
+//     }
+//   }
+
+//   .menuList {
+//     background-color: #fff;
+//     border-radius: 10px;
+//     padding: 8px;
+//     height: 80px;
+
+//     @media (max-width: 576px) {
+//       height: 60px;
+//     }
+//   }
+
+//   .list {
+//     display: flex;
+//     justify-content: flex-start;
+//     align-items: center;
+//     list-style: none;
+//   }
+
+//   .listItem {
+//     color: #000;
+
+//     font-weight: 500;
+//     font-size: 16px;
+//     margin-right: 24px;
+//     border-radius: 10px;
+//     white-space: nowrap;
+//     outline: none;
+//     transition: all 0.2s ease-in-out;
+//     position: relative;
+
+//     a {
+//       display: block;
+//       padding: 12px 14px;
+//       border-radius: 10px;
+//       text-align: center;
+//       cursor: pointer;
+//       transition: all 0.2s ease-in-out;
+
+//       &:hover {
+//         background-color: #f6f8f9;
+//       }
+
+//       @media (max-width: 576px) {
+//         &:hover {
+//           background-color: transparent;
+//         }
+
+//         &.active {
+//           background: #007855 !important;
+//           color: #fff;
+
+//           @media (max-width: 576px) {
+//             border-radius: 30px;
+//             padding: 6px 12px;
+//           }
+//         }
+//       }
+//     }
+//   }
+
+//   .productButton {
+//     width: 100%;
+//     padding: 13px 94px;
+//     color: #000;
+//   }
+
+//   .nextButton,
+//   .prevButton {
+//     z-index: 99;
+
+//     svg {
+//       fill: #000;
+//       font-size: 24px;
+//     }
+
+//     @media (max-width: 575px) {
+//       display: none;
+//     }
+//   }
+
+//   .nextButton {
+//     &::before {
+//       display: none;
+//     }
+//   }
+
+//   .prevButton {
+//     &::before {
+//       display: none;
+//     }
+//   }
+
+//   .shopIconWrapper {
+//     display: block;
+//   }
+
+//   .shopBagWrapper {
+//     display: none;
+//   }
+
+//   .shop {
+//     display: flex;
+//     justify-content: center;
+//     align-items: center;
+//     vertical-align: middle;
+//     background-color: #f6f8f9;
+//     padding: 11px 12px;
+//     margin-left: 32px;
+//     border-radius: 18px;
+//     cursor: pointer;
+//     color: #000;
+//     outline: none;
+//     border: none;
+
+//     &.total {
+//       background-color: var(--primary-green); //secondary
+//       color: #fff;
+
+//       .shopIcon {
+//         svg {
+//           fill: #fff;
+//         }
+//       }
+//     }
+
+//     .shopIcon {
+//       svg {
+//         fill: #323232;
+//       }
+//     }
+
+//     .shopText {
+//       font-weight: 500;
+//       color: inherit;
+//       font-size: 17px;
+//       line-height: 22px;
+//       margin-left: 12px;
+//       white-space: nowrap;
+//     }
+//   }
+
+//   .shopping {
+//     display: flex;
+//     justify-content: center;
+//     align-items: center;
+//   }
+
+//   .shopIcon {
+//     vertical-align: middle;
+//   }
+// }
+
+// .shop {
+//   background-color: #007855; // Yashil fon
+//   color: #fff;
+//   border-radius: 10px;
+//   border: none;
+//   padding: 10px 20px;
+//   cursor: pointer;
+//   min-width: 150px; // Matn sig'ishi uchun
+
+//   .shopText {
+//     font-size: 16px;
+//     font-weight: 600;
+//     margin: 0;
+//   }
+
+//   // Savat bo'sh bo'lgandagi holat (ixtiyoriy)
+//   &:not(.total) {
+//     background-color: #f5f5f5;
+//     color: #007855;
+//     border: 1px solid #007855;
+//   }
+// }
+
+// @media screen and (max-width: 1200px) {
+//   .root {
+//     .shopBagWrapper {
+//       display: block;
+//     }
+
+//     .shop {
+//       display: flex;
+//       justify-content: center;
+//       align-items: center;
+//       vertical-align: middle;
+//       background-color: #f6f8f9;
+//       padding: 11px 12px;
+//       margin-left: 5px;
+//       cursor: pointer;
+//       color: #000;
+//       outline: none;
+//       border: none;
+
+//       &.total {
+//         background-color: #309b42;
+//         color: #fff;
+
+//         .shopIcon {
+//           svg {
+//             fill: #fff;
+//           }
+//         }
+//       }
+
+//       .shopIcon {
+//         svg {
+//           fill: #323232;
+//         }
+//       }
+
+//       .shopText {
+//         font-weight: 500;
+//         color: inherit;
+//         font-size: 17px;
+//         line-height: 22px;
+//         margin-left: 12px;
+//         white-space: nowrap;
+//       }
+//     }
+
+//     margin-top: 24px;
+
+//     .menuList {
+//       padding: 4px;
+//       overflow-x: scroll;
+
+//       &::-webkit-scrollbar {
+//         display: none;
+//       }
+//     }
+
+//     .menuListTop {
+//       background-color: #fff;
+//       border-radius: 10px;
+//       padding: 8px;
+//       overflow-y: auto;
+
+//       &::-webkit-scrollbar {
+//         display: none;
+//       }
+//     }
+
+//     .listItem {
+//       margin-right: 7px;
+
+//       &:last-child {
+//         padding-right: 16px;
+
+//         @media (max-width: 576px) {
+//           padding: 0 !important;
+//         }
+//       }
+
+//       a {
+//         padding: 14px 14px;
+//         white-space: nowrap;
+
+//         @media (max-width: 576px) {
+//           padding: 6px 20px;
+//         }
+//       }
+//     }
+//   }
+// }
+
+// .listItemDropdownLink {
+//   .listItem {
+//     position: relative;
+//   }
+
+//   a {
+//     display: flex !important;
+//     align-items: center !important;
+//     gap: 6px;
+//   }
+
+//   &:hover {
+//     .listItemDropdown {
+//       display: block;
+//     }
+//   }
+
+//   svg {
+//     transform: rotate(180deg);
+//   }
+
+//   &:hover {
+//     svg {
+//       transform: rotate(0deg);
+//       transition: 0.2s;
+//     }
+//   }
+// }
+
+// .listItemDropdown {
+//   position: absolute;
+//   right: 0;
+//   top: 50px;
+//   display: none;
+//   z-index: 2;
+
+//   ul {
+//     list-style-type: none;
+//     background: #ffffff;
+//     box-shadow: 0px 0px 16px rgba(0, 0, 0, 0.1);
+//     padding: 16px;
+
+//     li {
+//       a {
+//         &:hover {
+//           border-radius: 0px !important;
+//         }
+//       }
+//     }
+//   }
+// }
+
+// @media (max-width: 1366px) {
+//   .menuListTop {
+//     overflow-y: unset !important;
+//   }
+// }
+
+// @media (max-width: 1280px) {
+//   .listItem {
+//     margin-right: 20px !important;
+//   }
+// }
+
+// @media (max-width: 1060px) {
+//   .listItem {
+//     margin-right: 0 !important;
+//   }
+// }
+
+// @media (max-width: 960px) {
+//   .menuListTop {
+//     overflow-y: auto !important;
+//   }
+
+//   .listItem {
+//     margin-right: 17px !important;
+//   }
+// }
+
+
+
+// /* =============================================
+//    BASKET PULSE — DOIMIY
+//    Menu.module.scss faylingizning OXIRIGA qo'shing
+//    ============================================= */
+
+// @keyframes basketPulse {
+//   0%   { background-color: #007855; color: #fff; box-shadow: 0 0 0 0 rgba(0, 120, 85, 0.5); }
+//   50%  { background-color: #fff;    color: #007855; box-shadow: 0 0 0 8px rgba(0, 120, 85, 0); }
+//   100% { background-color: #007855; color: #fff; box-shadow: 0 0 0 0 rgba(0, 120, 85, 0); }
+// }
+
+// /* totalCount > 0 bo'lganda doimiy yonib-o'chadi */
+// .pulse {
+//   animation: basketPulse 1.6s ease-in-out infinite !important;
+
+//   .shopText {
+//     color: inherit !important;
+//   }
+// }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// /* =============================================
+//    BASKET PULSE — DOIMIY
+//    Menu.module.scss faylingizning OXIRIGA qo'shing
+//    ============================================= */
+
+// @keyframes basketPulse {
+//   0%   { background-color: #007855; color: #fff; box-shadow: 0 0 0 0 rgba(0, 120, 85, 0.5); }
+//   50%  { background-color: #fff;    color: #007855; box-shadow: 0 0 0 8px rgba(0, 120, 85, 0); }
+//   100% { background-color: #007855; color: #fff; box-shadow: 0 0 0 0 rgba(0, 120, 85, 0); }
+// }
+
+// /* totalCount > 0 bo'lganda doimiy yonib-o'chadi */
+// .pulse {
+//   animation: basketPulse 1.6s ease-in-out infinite !important;
+
+//   .shopText {
+//     color: inherit !important;
+//   }
+// }
+
+
+
+
+
+.navbar_scroll {
+  background-color: #fff;
+  border-radius: 10px;
+  padding: 19px 8px;
+  margin-right: 0;
+  overflow: auto;
+  position: fixed;
+  bottom: -35px;
+  width: 1248px;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  @media screen and (max-width: 1191px) {
+    width: 98%;
+  }
+
+  @media screen and (max-width: 991px) {
+    width: 98%;
+  }
+
+  &:hover {
+    bottom: 0;
+    transition: 0.4s ease;
+  }
+
+  @media (max-width: 767px) {
+    margin-right: 0;
+    box-shadow: inset 0px -1px 0px #e5e5e5;
+    width: 98% !important;
+  }
+}
+
+.root {
+  position: relative;
+  bottom: 40px;
+
+  // ── Animated sticky nav ──────────────────────────────────────────────────
+  .animation {
+    width: 100%;
+    left: 0;
+    position: fixed;
+    transition: all 0.2s;
+    top: 0;
+    background: #FBFBFBD9 !important;
+    backdrop-filter: blur(10px);
+    box-shadow: inset 0px -1px 0px #e5e5e5;
+    z-index: 99;
+
+    ul {
+      margin-top: 0 !important;
+    }
+
+    .active {
+      border-bottom: 2px solid #00704A;
+    }
+
+    .listItem {
+      color: #000;
+      font-family: 'Inter';
+      font-weight: 500;
+      font-size: 16px;
+      border-radius: 10px;
+      white-space: nowrap;
+      outline: none;
+      flex-shrink: 0;
+      transition: all 0.2s ease-in-out;
+      position: relative;
+
+      a {
+        display: block;
+        border-radius: 0;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.2s ease-in-out;
+
+        &:hover {
+          border-bottom: 2px solid #00704A;
+        }
+
+        @media (max-width: 576px) {
+          &:hover {
+            background-color: transparent;
+          }
+
+          &.active {
+            background: #309b42 !important;
+            color: #fff;
+            border-radius: 30px;
+            padding: 6px 12px;
+          }
+        }
+      }
+    }
+  }
+
+  // ── Sticky static nav ────────────────────────────────────────────────────
+  .menuListTop {
+    background-color: #fff;
+    border-radius: 10px;
+    padding: 8px;
+    margin-right: 0;
+
+    // ✅ HAR DOIM bir qatorda, gorizontal scroll
+    overflow: hidden;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    @media (max-width: 576px) {
+      box-shadow: inset 0px -1px 0px #e5e5e5;
+      padding: 6px 4px;
+    }
+  }
+
+  .menuList {
+    background-color: #fff;
+    border-radius: 10px;
+    padding: 8px;
+    height: 80px;
+
+    @media (max-width: 576px) {
+      height: 60px;
+    }
+  }
+
+  // ✅ UL — bir qatorda, scroll
+  .list {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important; // ← ikki qatorga tushmaydi
+    justify-content: flex-start;
+    align-items: center;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    overflow-x: auto; // ← gorizontal scroll
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  // ✅ LI — har biri o'z kengligini saqlaydi
+  .listItem {
+    color: #000;
+    font-weight: 500;
+    font-size: 16px;
+    flex-shrink: 0 !important; // ← siqilmaydi
+    white-space: nowrap !important; // ← matn sinmaydi
+    border-radius: 10px;
+    outline: none;
+    transition: all 0.2s ease-in-out;
+    position: relative;
+    margin-right: 4px;
+
+    a {
+      display: block;
+      padding: 10px 14px;
+      border-radius: 10px;
+      text-align: center;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease-in-out;
+
+      &:hover {
+        background-color: #f6f8f9;
+      }
+
+      @media (max-width: 576px) {
+        padding: 6px 12px;
+
+        &:hover {
+          background-color: transparent;
+        }
+
+        &.active {
+          background: #007855 !important;
+          color: #fff;
+          border-radius: 30px;
+        }
+      }
+    }
+  }
+
+  // ── Slick arrows ─────────────────────────────────────────────────────────
+  .items {
+    overflow: auto;
+    padding: 0 40px;
+    margin-top: 0;
+
+    @media (max-width: 575px) {
+      padding: 0;
+    }
+
+    &::-webkit-scrollbar {
+      width: 0;
+    }
+
+    .nextButton {
+      right: 5px;
+      top: 20px;
+
+      &::before {
+        display: none;
+      }
+
+      @media (max-width: 576px) {
+        display: none;
+      }
+    }
+
+    .prevButton {
+      left: 0;
+      top: 20px;
+
+      &::before {
+        display: none;
+      }
+
+      @media (max-width: 576px) {
+        display: none;
+      }
+    }
+  }
+
+  .nextButton,
+  .prevButton {
+    z-index: 99;
+
+    svg {
+      fill: #000;
+      font-size: 24px;
+    }
+
+    @media (max-width: 575px) {
+      display: none;
+    }
+
+    &::before {
+      display: none;
+    }
+  }
+
+  // ── Basket ───────────────────────────────────────────────────────────────
+  .shopIconWrapper {
+    display: block;
+    flex-shrink: 0;
+  }
+
+  .shopBagWrapper {
+    display: none;
+  }
+
+  .shop {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #f6f8f9;
+    padding: 11px 16px;
+    margin-left: 8px;
+    border-radius: 18px;
+    cursor: pointer;
+    color: #000;
+    outline: none;
+    border: none;
+    white-space: nowrap;
+    flex-shrink: 0;
+
+    &.total {
+      background-color: var(--primary-green);
+      color: #fff;
+    }
+
+    .shopText {
+      font-weight: 500;
+      color: inherit;
+      font-size: 15px;
+      line-height: 22px;
+      white-space: nowrap;
+    }
+  }
+
+  .shopping {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .productButton {
+    width: 100%;
+    padding: 13px 94px;
+    color: #000;
+  }
+}
+
+// ── Global basket (tashqi) ───────────────────────────────────────────────────
+.shop {
+  background-color: #007855;
+  color: #fff;
+  border-radius: 10px;
+  border: none;
+  padding: 10px 20px;
+  cursor: pointer;
+  min-width: 120px;
+  white-space: nowrap;
+
+  .shopText {
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0;
+  }
+
+  &:not(.total) {
+    background-color: #f5f5f5;
+    color: #007855;
+    border: 1px solid #007855;
+  }
+}
+
+// ── 1200px ───────────────────────────────────────────────────────────────────
+@media screen and (max-width: 1200px) {
+  .root {
+    margin-top: 24px;
+
+    .shopBagWrapper {
+      display: block;
+    }
+
+    .shop {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: #f6f8f9;
+      padding: 11px 12px;
+      margin-left: 5px;
+      cursor: pointer;
+      color: #000;
+      outline: none;
+      border: none;
+
+      &.total {
+        background-color: #309b42;
+        color: #fff;
+      }
+
+      .shopText {
+        font-weight: 500;
+        color: inherit;
+        font-size: 15px;
+        line-height: 22px;
+        white-space: nowrap;
+      }
+    }
+
+    .menuList {
+      padding: 4px;
+      overflow-x: scroll;
+
+      &::-webkit-scrollbar {
+        display: none;
+      }
+    }
+
+    .menuListTop {
+      background-color: #fff;
+      border-radius: 10px;
+      padding: 8px;
+      overflow-y: auto;
+
+      &::-webkit-scrollbar {
+        display: none;
+      }
+    }
+
+    .listItem {
+      margin-right: 4px;
+
+      &:last-child {
+        padding-right: 8px;
+      }
+
+      a {
+        padding: 10px 12px;
+        white-space: nowrap;
+
+        @media (max-width: 576px) {
+          padding: 6px 12px;
+        }
+      }
+    }
+  }
+}
+
+// ── Dropdown ─────────────────────────────────────────────────────────────────
+.listItemDropdownLink {
+  .listItem {
+    position: relative;
+  }
+
+  a {
+    display: flex !important;
+    align-items: center !important;
+    gap: 6px;
+  }
+
+  &:hover .listItemDropdown {
+    display: block;
+  }
+
+  svg {
+    transform: rotate(180deg);
+  }
+
+  &:hover svg {
+    transform: rotate(0deg);
+    transition: 0.2s;
+  }
+}
+
+.listItemDropdown {
+  position: absolute;
+  right: 0;
+  top: 50px;
+  display: none;
+  z-index: 2;
+
+  ul {
+    list-style-type: none;
+    background: #ffffff;
+    box-shadow: 0px 0px 16px rgba(0, 0, 0, 0.1);
+    padding: 16px;
+
+    li a:hover {
+      border-radius: 0px !important;
+    }
+  }
+}
+
+// ── Media overrides ──────────────────────────────────────────────────────────
+@media (max-width: 1366px) {
+  .menuListTop {
+    overflow-y: unset !important;
+  }
+}
+
+@media (max-width: 1280px) {
+  .listItem {
+    margin-right: 12px !important;
+  }
+}
+
+@media (max-width: 1060px) {
+  .listItem {
+    margin-right: 0 !important;
+  }
+}
+
+@media (max-width: 960px) {
+  .menuListTop {
+    overflow-y: auto !important;
+  }
+
+  .listItem {
+    margin-right: 8px !important;
+  }
+}
+
+// ── Basket pulse ─────────────────────────────────────────────────────────────
+@keyframes basketPulse {
+  0% {
+    background-color: #007855;
+    color: #fff;
+    box-shadow: 0 0 0 0 rgba(0, 120, 85, 0.5);
+  }
+
+  50% {
+    background-color: #fff;
+    color: #007855;
+    box-shadow: 0 0 0 8px rgba(0, 120, 85, 0);
+  }
+
+  100% {
+    background-color: #007855;
+    color: #fff;
+    box-shadow: 0 0 0 0 rgba(0, 120, 85, 0);
+  }
+}
+
+.pulse {
+  animation: basketPulse 1.6s ease-in-out infinite !important;
+
+  .shopText {
+    color: inherit !important;
+  }
+}
+
+// ── Aktiv kategoriya — tagida chiziq ─────────────────────────────────────────
+.activeItem {
+  border-bottom: 2px solid #007855 !important;
+  color: #007855 !important;
+  font-weight: 700 !important;
+
+  @media (max-width: 576px) {
+    background: #007855 !important;
+    color: #fff !important;
+    border-bottom: none !important;
+    border-radius: 30px;
+    padding: 6px 12px;
+  }
+}
