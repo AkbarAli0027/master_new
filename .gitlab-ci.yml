@@ -15,9 +15,9 @@ variables:
 
 build_image:
   stage: build
-  image: docker:24.0.5
+  image: ${CI_DEPENDENCY_PROXY_GROUP_IMAGE_PREFIX}/docker:24.0.5
   services:
-    - name: docker:24.0.5-dind
+    - name: ${CI_DEPENDENCY_PROXY_GROUP_IMAGE_PREFIX}/docker:24.0.5-dind
       command: ["--host=tcp://0.0.0.0:2375"]
   # privileged: true
   script:
@@ -29,9 +29,9 @@ build_image:
 
 push_latest_tag:
   stage: push
-  image: docker:24.0.5
+  image: ${CI_DEPENDENCY_PROXY_GROUP_IMAGE_PREFIX}/docker:24.0.5
   services:
-    - name: docker:24.0.5-dind
+    - name: ${CI_DEPENDENCY_PROXY_GROUP_IMAGE_PREFIX}/docker:24.0.5-dind
   script:
     - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
     - BRANCH_SLUG="$CI_COMMIT_REF_SLUG"
