@@ -90,7 +90,7 @@ deploy_to_server:
       echo "$CI_REGISTRY_PASSWORD" | docker login "$CI_REGISTRY" -u "$CI_REGISTRY_USER" --password-stdin
       docker compose -p evos pull frontend-dev
       docker compose -p evos up -d --no-deps frontend-dev
-REMOTE
+REMOTE:
   environment:
     name: $CI_COMMIT_REF_NAME
     url: https://test.ectn.uz
