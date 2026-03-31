@@ -7,6 +7,10 @@ variables:
   DOCKER_IMAGE_NAME: $CI_REGISTRY_IMAGE/evos
   DOCKER_IMAGE_TAG: $CI_PIPELINE_IID
   DOCKER_TLS_CERTDIR: ""
+  DEPLOY_SSH_HOST: "192.168.110.36"
+  DEPLOY_SSH_USER: "ubuntu"
+  DEPLOY_SSH_PORT: "22"
+  DEPLOY_PATH: "/home/ubuntu/test"
 
 
 build_image:
@@ -52,19 +56,44 @@ deploy_to_server:
     - mkdir -p ~/.ssh
     - echo "$SSH_PRIVATE_KEY" | tr -d '\r' > ~/.ssh/id_rsa
     - chmod 600 ~/.ssh/id_rsa
+    - ssh-keyscan -p "$DEPLOY_SSH_PORT" "$DEPLOY_SSH_HOST" >> ~/.ssh/known_hosts
   script:
     - |
-      ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p "$SSH_PORT" "$SSH_USER@$SSH_HOST" "
-        set -e
-        cd /home/ubuntu/evos/
-        docker login src.ectn.uz:5050 -u root -p 5DmTRD1mkLAtyVpeHaWUp
-        docker compose pull
-        docker compose down
-        docker compose up -d --force-recreate
-      "
+      ssh -p "$DEPLOY_SSH_PORT" "$DEPLOY_SSH_USER@$DEPLOY_SSH_HOST" \
+        "CI_REGISTRY='$CI_REGISTRY' CI_REGISTRY_USER='$CI_REGISTRY_USER' CI_REGISTRY_PASSWORD='$CI_REGISTRY_PASSWORD' DEPLOY_PATH='$DEPLOY_PATH' CI_PROJECT_NAME='$CI_PROJECT_NAME' bash -s" <<'REMOTE'
+      set -euo pipefail
+
+      APP_DIR="${DEPLOY_PATH%/}"
+      LEGACY_DIR="/home/ubuntu/evos"
+
+      if [ ! -d "$APP_DIR" ]; then
+        mkdir -p "$APP_DIR"
+      fi
+
+      if [ ! -f "$APP_DIR/docker-compose.yml" ] && [ -f "$LEGACY_DIR/docker-compose.yml" ]; then
+        cp "$LEGACY_DIR/docker-compose.yml" "$APP_DIR/docker-compose.yml"
+      fi
+
+      if [ ! -f "$APP_DIR/docker-compose.yml" ]; then
+        echo "docker-compose.yml not found in $APP_DIR"
+        exit 1
+      fi
+
+      cd "$APP_DIR"
+
+      if [ -d ".git" ]; then
+        git fetch --all --prune
+        git checkout "${CI_DEFAULT_BRANCH:-master}"
+        git pull --ff-only origin "${CI_DEFAULT_BRANCH:-master}"
+      fi
+
+      echo "$CI_REGISTRY_PASSWORD" | docker login "$CI_REGISTRY" -u "$CI_REGISTRY_USER" --password-stdin
+      docker compose -p evos pull frontend-dev
+      docker compose -p evos up -d --no-deps frontend-dev
+REMOTE
   environment:
     name: $CI_COMMIT_REF_NAME
-    url: http://$SSH_HOST/$CI_COMMIT_REF_NAME
+    url: https://test.ectn.uz
   only:
     - master
   dependencies:
