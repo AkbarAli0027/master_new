@@ -12,6 +12,9 @@
   .imgBox {
     &:nth-child(1) {
       display: block;
+      display: flex;
+      flex-direction: column;
+      row-gap: 12px;
       @media (max-width: 576px) {
         width: 60%;
         row-gap: 5px;
@@ -54,12 +57,13 @@
           object-fit: cover;
         }
       }
-      display: flex;
-      flex-direction: column;
-      row-gap: 12px;
     }
     &:nth-child(2) {
       display: block;
+      display: flex;
+      flex-direction: column;
+      row-gap: 12px;
+      justify-content: space-between;
       @media (max-width: 576px) {
         width: 35%;
         row-gap: 5px;
@@ -100,10 +104,6 @@
           object-fit: cover;
         }
       }
-      display: flex;
-      flex-direction: column;
-      row-gap: 12px;
-      justify-content: space-between;
     }
   }
 }

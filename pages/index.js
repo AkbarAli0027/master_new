@@ -237,7 +237,6 @@ import About from '../components/About/About'
 import { motion } from 'framer-motion'
 import { metaData } from '../mock/metaData'
 import { useRouter } from 'next/router'
-import dataToArrayStrapiConverter from '../utils/dataToArrayStrapiConverter'
 import 'slick-carousel/slick/slick.css'
 import 'slick-carousel/slick/slick-theme.css'
 import { requestV2 } from '../utils/axios'
@@ -248,14 +247,11 @@ const ToTop = dynamic(() => import('../components/ToTop/ToTop'))
 const SwiperMenu = dynamic(() => import('../components/SwiperMenu/SwiperMenu'))
 
 export default function Home({
-  bestsellersData,
   instruction,
   features,
   bannerData,
   getMenu,
-  menu,
   sale,
-  data,
 }) {
   const { locale } = useRouter()
 
@@ -290,7 +286,6 @@ export async function getServerSideProps(ctx) {
     // ── 1. Strapi home page data ──────────────────────────────────────────
     let instruction = null
     let features = null
-    let bestsellersId = []
 
     try {
       const response = await fetch(
@@ -302,8 +297,6 @@ export async function getServerSideProps(ctx) {
         const attrs = data?.data?.attributes || {}
         instruction = attrs.instruction || null
         features = attrs.features || null
-        const formattedBestsellers = await dataToArrayStrapiConverter(attrs.bestsellers || [])
-        bestsellersId = formattedBestsellers.map((item) => item?.product_id)
       } else {
         console.error('HOME_PAGE_API_URL response not ok:', response.status)
       }
@@ -326,33 +319,23 @@ export async function getServerSideProps(ctx) {
       console.error('branch-nearby error:', e?.message || e)
     }
 
-    // ── 3. Menu ───────────────────────────────────────────────────────────
-    let menu = null
-    let getMenu = null
-
-    try {
-      const urls = [
-        process.env.MENU_API_URL,
-        {
-          endpoint: process.env.BASE_URL_V2 + '/service/get-menu',
-          method: 'POST',
-          body: {
-            branch_id: locationId,
-            lang: ctx.locale,
+    // ── 3-5. Menu / Sale / Banner (parallel) ─────────────────────────────
+    const [menuReq, saleReq, bannerReq] = await Promise.allSettled([
+      fetchMultipleUrls(
+        [
+          {
+            endpoint: process.env.BASE_URL_V2 + '/service/get-menu',
+            method: 'POST',
+            body: {
+              branch_id: locationId,
+              lang: ctx.locale,
+            },
+            version: 2,
           },
-          version: 2,
-        },
-      ]
-      ;[menu, getMenu] = await fetchMultipleUrls(urls, cookies)
-    } catch (e) {
-      console.error('fetchMultipleUrls (menu) error:', e?.message || e)
-    }
-
-    // ── 4. Sale / Hit ─────────────────────────────────────────────────────
-    let sale = null
-
-    try {
-      const [saleResult] = await fetchMultipleUrls(
+        ],
+        cookies
+      ),
+      fetchMultipleUrls(
         [
           {
             version: 2,
@@ -365,82 +348,44 @@ export async function getServerSideProps(ctx) {
           },
         ],
         cookies
-      )
-      sale = saleResult || null
-    } catch (e) {
-      console.error('sale-hit error:', e?.message || e)
-    }
+      ),
+      fetch(process.env.BASE_URL_STRAPI + `/banners?populate=*`),
+    ])
 
-    // ── 5. Bestsellers ────────────────────────────────────────────────────
-    let bestsellersData = { id: 1000, title: 'Хиты продаж', products: [] }
-
-    try {
-      const keys = ['id']
-      const menues = menu?.menuWithDetails
-        ?.map((item) => item.topMenu)
-        ?.filter(
-          (value, index, self) =>
-            self.findIndex((v) => keys.every((k) => v[k] === value[k])) === index
-        )
-
-      const allCategoriesMenu = menues
-        ?.map((item) => {
-          const products = menu.menuWithDetails
-            ?.filter((element) => element.itemMenu.parent === item.id)
-            ?.map((element) => ({
-              ...element.itemMenu,
-              details: element.itemMenuDetails,
-              price: element.itemMenuPrice,
-            }))
-          return { ...item, products }
-        })
-        ?.filter((element) => element.products?.length)
-        ?.sort((a, b) => a.sortIndex - b.sortIndex)
-
-      const bestsellersProducts = bestsellersId.reduce((acum, i) => {
-        allCategoriesMenu?.forEach((elem) => {
-          elem.products.forEach((product) => {
-            if (+product.id === +i) acum.push(product)
-          })
-        })
-        return acum
-      }, [])
-
-      bestsellersData = {
-        id: 1000,
-        title: 'Хиты продаж',
-        products: bestsellersProducts,
-      }
-    } catch (e) {
-      console.error('bestsellers build error:', e?.message || e)
-    }
-
-    // ── 6. Banner ─────────────────────────────────────────────────────────
+    let getMenu = null
+    let sale = null
     let bannerData = null
 
-    try {
-      const banner = await fetch(
-        process.env.BASE_URL_STRAPI + `/banners?populate=*`
-      )
-      if (banner.ok) {
-        bannerData = await banner.json()
+    if (menuReq.status === 'fulfilled') {
+      ;[getMenu] = menuReq.value || []
+    } else {
+      console.error('fetchMultipleUrls (menu) error:', menuReq.reason?.message || menuReq.reason)
+    }
+
+    if (saleReq.status === 'fulfilled') {
+      const [saleResult] = saleReq.value || []
+      sale = saleResult || null
+    } else {
+      console.error('sale-hit error:', saleReq.reason?.message || saleReq.reason)
+    }
+
+    if (bannerReq.status === 'fulfilled') {
+      if (bannerReq.value?.ok) {
+        bannerData = await bannerReq.value.json()
       } else {
-        console.error('Banner fetch not ok:', banner.status)
+        console.error('Banner fetch not ok:', bannerReq.value?.status)
       }
-    } catch (e) {
-      console.error('Banner fetch error:', e?.message || e)
+    } else {
+      console.error('Banner fetch error:', bannerReq.reason?.message || bannerReq.reason)
     }
 
     return {
       props: {
-        bestsellersData,
         instruction,
         features,
         bannerData,
         getMenu: getMenu || null,
-        menu: menu || null,
         sale: sale || null,
-        data: null,
       },
     }
   } catch (err) {
@@ -448,14 +393,11 @@ export async function getServerSideProps(ctx) {
     console.error('getServerSideProps fatal error:', err?.message || String(err))
     return {
       props: {
-        bestsellersData: { id: 1000, title: 'Хиты продаж', products: [] },
         instruction: null,
         features: null,
         bannerData: null,
         getMenu: null,
-        menu: null,
         sale: null,
-        data: null,
       },
     }
   }
