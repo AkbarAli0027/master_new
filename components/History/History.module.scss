@@ -15,10 +15,10 @@
   }
   .cards {
     display: grid;
+    gap: 18px 16px;
     @media (min-width: '576px') {
       grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
     }
-    gap: 18px 16px;
   }
   .card {
     box-sizing: border-box;
