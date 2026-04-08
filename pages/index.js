@@ -338,6 +338,7 @@ export async function getServerSideProps(ctx) {
           method: 'POST',
           body: {
             branch_id: locationId,
+            test:53,
             lang: ctx.locale,
           },
           version: 2,
