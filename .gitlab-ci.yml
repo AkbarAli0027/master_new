@@ -79,8 +79,8 @@ deploy_to_server:
 
         if [ -d .git ]; then
           git fetch --all --prune
-          git checkout '${CI_DEFAULT_BRANCH:-master}'
-          git pull --ff-only origin '${CI_DEFAULT_BRANCH:-master}'
+          git checkout '${CI_DEFAULT_BRANCH:-master_new}'
+          git pull --ff-only origin '${CI_DEFAULT_BRANCH:-master_new}'
         fi
 
         docker compose -p evos pull frontend-dev
@@ -90,6 +90,6 @@ deploy_to_server:
     name: $CI_COMMIT_REF_NAME
     url: https://test.ectn.uz
   only:
-    - master
+    - master_new
   dependencies:
     - push_latest_tag
