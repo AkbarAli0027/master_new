@@ -16,9 +16,9 @@ variables:
 
 build_image:
   stage: build
-  image: docker:24.0.5
+  image: ${CI_DEPENDENCY_PROXY_GROUP_IMAGE_PREFIX}/docker:24.0.5
   services:
-    - name: docker:24.0.5-dind
+    - name: ${CI_DEPENDENCY_PROXY_GROUP_IMAGE_PREFIX}/docker:24.0.5-dind
       alias: docker
       command: ["--host=tcp://0.0.0.0:2375", "--tls=false"]
   # privileged: true
@@ -31,9 +31,9 @@ build_image:
 
 push_latest_tag:
   stage: push
-  image: docker:24.0.5
+  image: ${CI_DEPENDENCY_PROXY_GROUP_IMAGE_PREFIX}/docker:24.0.5
   services:
-    - name: docker:24.0.5-dind
+    - name: ${CI_DEPENDENCY_PROXY_GROUP_IMAGE_PREFIX}/docker:24.0.5-dind
       alias: docker
       command: ["--host=tcp://0.0.0.0:2375", "--tls=false"]
   script:
