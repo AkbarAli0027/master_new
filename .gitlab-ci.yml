@@ -45,6 +45,7 @@ push_latest_tag:
       fi
   only:
     - master
+    - master_new
   dependencies:
     - build_image
 
