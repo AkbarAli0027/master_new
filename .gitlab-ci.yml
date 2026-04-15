@@ -7,7 +7,6 @@ variables:
   DOCKER_IMAGE_NAME: $CI_REGISTRY_IMAGE/evos
   DOCKER_IMAGE_TAG: $CI_PIPELINE_IID
   DOCKER_TLS_CERTDIR: ""
-  DOCKER_HOST: "tcp://docker:2375"
   SSH_HOST: "192.168.110.36"
   SSH_USER: "ubuntu"
   SSH_PORT: "22"
@@ -18,8 +17,7 @@ build_image:
   image: ${CI_DEPENDENCY_PROXY_GROUP_IMAGE_PREFIX}/docker:24.0.5
   services:
     - name: ${CI_DEPENDENCY_PROXY_GROUP_IMAGE_PREFIX}/docker:24.0.5-dind
-      alias: docker
-      command: ["--host=tcp://0.0.0.0:2375", "--tls=false"]
+      command: ["--host=tcp://0.0.0.0:2375"]
   # privileged: true
   script:
     - echo "$CI_REGISTRY_PASSWORD" | docker login -u "$CI_REGISTRY_USER" --password-stdin $CI_REGISTRY
@@ -33,8 +31,6 @@ push_latest_tag:
   image: ${CI_DEPENDENCY_PROXY_GROUP_IMAGE_PREFIX}/docker:24.0.5
   services:
     - name: ${CI_DEPENDENCY_PROXY_GROUP_IMAGE_PREFIX}/docker:24.0.5-dind
-      alias: docker
-      command: ["--host=tcp://0.0.0.0:2375", "--tls=false"]
   script:
     - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
     - BRANCH_SLUG="$CI_COMMIT_REF_SLUG"
