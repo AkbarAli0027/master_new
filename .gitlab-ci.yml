@@ -7,20 +7,14 @@ variables:
   DOCKER_IMAGE_NAME: $CI_REGISTRY_IMAGE/evos
   DOCKER_IMAGE_TAG: $CI_PIPELINE_IID
   DOCKER_TLS_CERTDIR: ""
-  DOCKER_HOST: "tcp://docker:2375"
-  DEPLOY_SSH_HOST: "192.168.110.36"
-  DEPLOY_SSH_USER: "ubuntu"
-  DEPLOY_SSH_PORT: "22"
-  DEPLOY_PATH: "/home/ubuntu/test"
 
 
 build_image:
   stage: build
-  image: ${CI_DEPENDENCY_PROXY_GROUP_IMAGE_PREFIX}/docker:24.0.5
+  image: docker:24.0.5
   services:
-    - name: ${CI_DEPENDENCY_PROXY_GROUP_IMAGE_PREFIX}/docker:24.0.5-dind
-      alias: docker
-      command: ["--host=tcp://0.0.0.0:2375", "--tls=false"]
+    - name: docker:24.0.5-dind
+      command: ["--host=tcp://0.0.0.0:2375"]
   # privileged: true
   script:
     - echo "$CI_REGISTRY_PASSWORD" | docker login -u "$CI_REGISTRY_USER" --password-stdin $CI_REGISTRY
@@ -31,11 +25,9 @@ build_image:
 
 push_latest_tag:
   stage: push
-  image: ${CI_DEPENDENCY_PROXY_GROUP_IMAGE_PREFIX}/docker:24.0.5
+  image: docker:24.0.5
   services:
-    - name: ${CI_DEPENDENCY_PROXY_GROUP_IMAGE_PREFIX}/docker:24.0.5-dind
-      alias: docker
-      command: ["--host=tcp://0.0.0.0:2375", "--tls=false"]
+    - name: docker:24.0.5-dind
   script:
     - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
     - BRANCH_SLUG="$CI_COMMIT_REF_SLUG"
@@ -53,7 +45,7 @@ push_latest_tag:
   dependencies:
     - build_image
 
-to_server:
+deploy_to_server:
   stage: deploy
   image: alpine:latest
   before_script:
@@ -61,40 +53,21 @@ to_server:
     - mkdir -p ~/.ssh
     - echo "$SSH_PRIVATE_KEY" | tr -d '\r' > ~/.ssh/id_rsa
     - chmod 600 ~/.ssh/id_rsa
-    - ssh-keyscan -p "$DEPLOY_SSH_PORT" "$DEPLOY_SSH_HOST" >> ~/.ssh/known_hosts
   script:
     - |
-      ssh -p "$DEPLOY_SSH_PORT" "$DEPLOY_SSH_USER@$DEPLOY_SSH_HOST" "
-        set -euo pipefail
-        APP_DIR='${DEPLOY_PATH%/}'
-        LEGACY_DIR='/home/ubuntu/evos'
-
-        [ -d \"\$APP_DIR\" ] || mkdir -p \"\$APP_DIR\"
-
-        if [ ! -f \"\$APP_DIR/docker-compose.yml\" ] && [ -f \"\$LEGACY_DIR/docker-compose.yml\" ]; then
-          cp \"\$LEGACY_DIR/docker-compose.yml\" \"\$APP_DIR/docker-compose.yml\"
-        fi
-
-        if [ ! -f \"\$APP_DIR/docker-compose.yml\" ]; then
-          echo \"docker-compose.yml not found in \$APP_DIR\"
-          exit 1
-        fi
-
-        cd \"\$APP_DIR\"
-
-        if [ -d .git ]; then
-          git fetch --all --prune
-          git checkout '${CI_DEFAULT_BRANCH:-master_new}'
-          git pull --ff-only origin '${CI_DEFAULT_BRANCH:-master_new}'
-        fi
-
-        docker compose -p evos pull frontend-dev
-        docker compose -p evos up -d --no-deps frontend-dev
+      ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p "$SSH_PORT" "$SSH_USER@$SSH_HOST" "
+        set -e
+        cd /home/ubuntu/evos/
+        docker login src.ectn.uz:5050 -u root -p 5DmTRD1mkLAtyVpeHaWUp
+        docker compose pull
+        docker compose down
+        docker compose up -d --force-recreate
       "
   environment:
     name: $CI_COMMIT_REF_NAME
-    url: https://test.ectn.uz
+    url: http://$SSH_HOST/$CI_COMMIT_REF_NAME
   only:
+    - master
     - master_new
   dependencies:
     - push_latest_tag
