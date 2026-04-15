@@ -5,7 +5,7 @@ WORKDIR app
 
 
 COPY package*.json ./
-RUN npm install
+RUN npm ci --legacy-peer-deps --no-audit --no-fund
 
 COPY . ./
 RUN npm run build
