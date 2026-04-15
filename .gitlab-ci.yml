@@ -54,24 +54,26 @@ deploy_to_server:
     - apk add --no-cache openssh-client docker-cli coreutils
     - mkdir -p ~/.ssh
     - |
+      KEY_SOURCE_CONTENT=""
       if [ -n "${SSH_PRIVATE_KEY_FILE:-}" ] && [ -f "${SSH_PRIVATE_KEY_FILE}" ]; then
         # Preferred: GitLab CI variable of type "File".
-        tr -d '\r' < "${SSH_PRIVATE_KEY_FILE}" > ~/.ssh/id_rsa
+        KEY_SOURCE_CONTENT="$(cat "${SSH_PRIVATE_KEY_FILE}")"
       else
         if [ -z "${SSH_PRIVATE_KEY:-}" ]; then
           echo "SSH_PRIVATE_KEY is empty (or set SSH_PRIVATE_KEY_FILE as File variable)"
           exit 1
         fi
-        # 1) Try raw multiline key (most common case)
-        printf "%s" "$SSH_PRIVATE_KEY" | tr -d '\r' > ~/.ssh/id_rsa
-        if ! ssh-keygen -y -f ~/.ssh/id_rsa >/dev/null 2>&1; then
-          # 2) Try escaped \n form from masked variables
-          printf "%b" "$SSH_PRIVATE_KEY" | tr -d '\r' > ~/.ssh/id_rsa
-        fi
-        if ! ssh-keygen -y -f ~/.ssh/id_rsa >/dev/null 2>&1; then
-          # 3) Try base64-encoded form
-          printf "%s" "$SSH_PRIVATE_KEY" | tr -d '\r' | base64 -d > ~/.ssh/id_rsa 2>/dev/null || true
-        fi
+        KEY_SOURCE_CONTENT="$SSH_PRIVATE_KEY"
+      fi
+      # 1) Raw multiline key
+      printf "%s" "$KEY_SOURCE_CONTENT" | tr -d '\r' > ~/.ssh/id_rsa
+      if ! ssh-keygen -y -f ~/.ssh/id_rsa >/dev/null 2>&1; then
+        # 2) Escaped \n key (single-line secret)
+        printf "%b" "$KEY_SOURCE_CONTENT" | tr -d '\r' > ~/.ssh/id_rsa
+      fi
+      if ! ssh-keygen -y -f ~/.ssh/id_rsa >/dev/null 2>&1; then
+        # 3) Base64-encoded key
+        printf "%s" "$KEY_SOURCE_CONTENT" | tr -d '\r' | base64 -d > ~/.ssh/id_rsa 2>/dev/null || true
       fi
     - chmod 600 ~/.ssh/id_rsa
     - ssh-keygen -y -f ~/.ssh/id_rsa >/dev/null || (echo "Invalid SSH_PRIVATE_KEY format"; exit 1)
