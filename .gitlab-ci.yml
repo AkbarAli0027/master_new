@@ -7,6 +7,9 @@ variables:
   DOCKER_IMAGE_NAME: $CI_REGISTRY_IMAGE/evos
   DOCKER_IMAGE_TAG: $CI_PIPELINE_IID
   DOCKER_TLS_CERTDIR: ""
+  SSH_HOST: "192.168.110.36"
+  SSH_USER: "ubuntu"
+  SSH_PORT: "22"
 
 
 build_image:
@@ -55,7 +58,7 @@ deploy_to_server:
     - chmod 600 ~/.ssh/id_rsa
   script:
     - |
-      ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p "$SSH_PORT" "$SSH_USER@$SSH_HOST" "
+      ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p "${SSH_PORT:-22}" "${SSH_USER:-ubuntu}@${SSH_HOST}" "
         set -e
         cd /home/ubuntu/evos/
         docker login src.ectn.uz:5050 -u root -p 5DmTRD1mkLAtyVpeHaWUp
@@ -65,7 +68,7 @@ deploy_to_server:
       "
   environment:
     name: $CI_COMMIT_REF_NAME
-    url: http://$SSH_HOST/$CI_COMMIT_REF_NAME
+    url: http://${SSH_HOST}/$CI_COMMIT_REF_NAME
   only:
     - master
     - master_new
