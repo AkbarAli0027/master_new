@@ -54,10 +54,6 @@ deploy_to_server:
     - apk add --no-cache openssh-client docker-cli coreutils
     - mkdir -p ~/.ssh
     - |
-      if [ -z "${SSH_PRIVATE_KEY:-}" ]; then
-        echo "SSH_PRIVATE_KEY is empty"
-        exit 1
-      fi
       # Support both multiline and escaped \n formats from CI variables.
       printf "%s" "$SSH_PRIVATE_KEY" | tr -d '\r' | sed 's/\\n/\n/g' > ~/.ssh/id_rsa
       # Fallback for base64-encoded key values.
