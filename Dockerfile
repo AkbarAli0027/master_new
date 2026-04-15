@@ -1,4 +1,4 @@
-FROM node:14.15
+FROM node:18.20.4
 
 RUN mkdir app
 WORKDIR app
