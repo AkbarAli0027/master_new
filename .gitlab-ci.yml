@@ -54,14 +54,22 @@ deploy_to_server:
     - apk add --no-cache openssh-client docker-cli coreutils
     - mkdir -p ~/.ssh
     - |
-      # Support both multiline and escaped \n formats from CI variables.
-      printf "%s" "$SSH_PRIVATE_KEY" | tr -d '\r' | sed 's/\\n/\n/g' > ~/.ssh/id_rsa
-      # Fallback for base64-encoded key values.
-      if ! grep -q "BEGIN .*PRIVATE KEY" ~/.ssh/id_rsa; then
+      if [ -z "${SSH_PRIVATE_KEY:-}" ]; then
+        echo "SSH_PRIVATE_KEY is empty"
+        exit 1
+      fi
+      # 1) Try as-is (multiline key in CI variable)
+      printf "%s" "$SSH_PRIVATE_KEY" | tr -d '\r' > ~/.ssh/id_rsa
+      if ! ssh-keygen -y -f ~/.ssh/id_rsa >/dev/null 2>&1; then
+        # 2) Try escaped \n form
+        printf "%b" "$SSH_PRIVATE_KEY" | tr -d '\r' > ~/.ssh/id_rsa
+      fi
+      if ! ssh-keygen -y -f ~/.ssh/id_rsa >/dev/null 2>&1; then
+        # 3) Try base64-encoded form
         printf "%s" "$SSH_PRIVATE_KEY" | tr -d '\r' | base64 -d > ~/.ssh/id_rsa 2>/dev/null || true
       fi
     - chmod 600 ~/.ssh/id_rsa
-    - ssh-keygen -y -f ~/.ssh/id_rsa >/dev/null
+    - ssh-keygen -y -f ~/.ssh/id_rsa >/dev/null || (echo "Invalid SSH_PRIVATE_KEY format"; exit 1)
   script:
     - |
       ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p "${SSH_PORT:-22}" "${SSH_USER:-ubuntu}@${SSH_HOST}" "
