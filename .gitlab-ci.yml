@@ -43,7 +43,6 @@ push_latest_tag:
         docker push $DOCKER_IMAGE_NAME:latest
       fi
   only:
-    - master
     - master_new
   dependencies:
     - build_image
@@ -70,7 +69,6 @@ deploy_to_server:
     name: $CI_COMMIT_REF_NAME
     url: http://${SSH_HOST}/$CI_COMMIT_REF_NAME
   only:
-    - master
     - master_new
   dependencies:
     - push_latest_tag
