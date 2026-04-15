@@ -51,10 +51,21 @@ deploy_to_server:
   stage: deploy
   image: alpine:latest
   before_script:
-    - apk add --no-cache openssh-client docker-cli
+    - apk add --no-cache openssh-client docker-cli coreutils
     - mkdir -p ~/.ssh
-    - echo "$SSH_PRIVATE_KEY" | tr -d '\r' > ~/.ssh/id_rsa
+    - |
+      if [ -z "${SSH_PRIVATE_KEY:-}" ]; then
+        echo "SSH_PRIVATE_KEY is empty"
+        exit 1
+      fi
+      # Support both multiline and escaped \n formats from CI variables.
+      printf "%s" "$SSH_PRIVATE_KEY" | tr -d '\r' | sed 's/\\n/\n/g' > ~/.ssh/id_rsa
+      # Fallback for base64-encoded key values.
+      if ! grep -q "BEGIN .*PRIVATE KEY" ~/.ssh/id_rsa; then
+        printf "%s" "$SSH_PRIVATE_KEY" | tr -d '\r' | base64 -d > ~/.ssh/id_rsa 2>/dev/null || true
+      fi
     - chmod 600 ~/.ssh/id_rsa
+    - ssh-keygen -y -f ~/.ssh/id_rsa >/dev/null
   script:
     - |
       ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p "${SSH_PORT:-22}" "${SSH_USER:-ubuntu}@${SSH_HOST}" "
