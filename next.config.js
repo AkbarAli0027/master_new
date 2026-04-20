@@ -48,6 +48,9 @@ const BASE_URL_STRAPI_IMAGE = 'http://admin.evos.uz'
 
 module.exports = {
   reactStrictMode: false,
+  experimental: {
+    esmExternals: false,
+  },
   eslint: {
     ignoreDuringBuilds: true,
   },

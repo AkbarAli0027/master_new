@@ -1,11 +1,11 @@
-FROM node:14.15
+FROM node:18.20.4
 
 RUN mkdir app
 WORKDIR app
 
 
 COPY package*.json ./
-RUN npm install
+RUN npm ci --legacy-peer-deps --no-audit --no-fund
 
 COPY . ./
 RUN npm run build

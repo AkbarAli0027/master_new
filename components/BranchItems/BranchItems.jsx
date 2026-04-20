@@ -8,7 +8,6 @@ import Link from 'next/link'
 import { menu } from '../../mock/menu'
 import { useRouter } from 'next/router'
 import { formatWorkingHours } from '../../utils/formatWorkingHours'
-import { fontGrid } from '@mui/material/styles/cssUtils'
 
 export default function BranchItems({ active, branches }) {
   const { locale } = useRouter()
