@@ -1,3 +1,177 @@
+// // // .swiperMenuContainer {
+// // //   overflow: hidden !important;
+// // //   max-width: 100% !important;
+// // //   padding: 40px 0;
+// // //   background-color: #fff;
+// // //   position: relative;
+
+// // //   :global {
+// // //     .swiper {
+// // //       overflow: visible !important; 
+// // //       padding: 50px 0;
+// // //     }
+
+// // //     .swiper-slide {
+// // //       height: auto !important;
+// // //       display: flex;
+// // //       justify-content: center; 
+// // //       align-items: center;
+// // //       transition: transform 0.5s ease, opacity 0.5s ease;
+// // //       transform: scale(0.8); 
+// // //       opacity: 0.4;
+// // //       padding: 0 15px;
+// // //       box-sizing: border-box;
+// // //     }
+
+// // //     .swiper-slide-active {
+// // //       transform: scale(1.1) !important; 
+// // //       opacity: 1 !important;
+// // //       z-index: 99;
+// // //     }
+
+// // //     .swiper-button-prev,
+// // //     .swiper-button-next {
+// // //       top: 50% !important; 
+// // //       transform: translateY(-50%);
+// // //       width: 44px !important;
+// // //       height: 44px !important;
+// // //       background-color: #fff !important;
+// // //       border-radius: 50% !important;
+// // //       color: #007855 !important;
+// // //       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+// // //       z-index: 100;
+// // //       &::after { font-size: 18px !important; font-weight: bold; }
+// // //       &:hover { background-color: #007855 !important; color: #fff !important; }
+// // //     }
+// // //   }
+// // // }
+
+// // // .productPrice {
+// // //   padding: 0 16px;
+// // //   margin-bottom: 23px;
+
+// // //   // RANGNI SHU YERDA O'ZGARTIRING
+// // //   color: #007855 !important; // O'zingiz xohlagan rang (masalan EVOS yashili)
+
+// // //   font-size: 20px;
+// // //   font-weight: 800 !important;
+// // //   font-family: "Open Sans", sans-serif;
+
+// // //   @media (max-width: 992px) {
+// // //     margin-bottom: 12px;
+// // //     font-size: 16px;
+// // //     padding: 0 5px;
+// // //   }
+// // // }
+
+// // // .productTitle {
+// // //   padding-top: 48px;
+// // //   margin-bottom: 60px !important;
+// // //   font-family: "Open Sans", sans-serif;
+// // //   font-weight: 800;
+// // //   text-align: center;
+// // //   @media (max-width: 576px) {
+// // //     padding-top: 0;
+// // //     font-size: 20px !important;
+// // //     margin-bottom: 30px !important;
+// // //   }
+// // // }
+
+// // // .productCard {
+// // //   width: 100%;
+// // //   background-color: #fff;
+// // //   display: flex;
+// // //   flex-direction: column;
+// // //   border-radius: 12px;
+// // //   border: 1px solid #f2f2f2;
+// // //   transition: 0.3s;
+// // //   overflow: hidden;
+// // //   cursor: pointer;
+// // //   &:hover { box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.1); }
+
+// // //   .productImage {
+// // //     width: 100%;
+// // //     height: auto;
+// // //     max-height: 280px;
+// // //     object-fit: contain;
+// // //     padding: 16px !important;
+// // //   }
+// // // }
+
+// // // // SAVATGA QO'SHISH TUGMASI (YANGILANGAN)
+// // // .productButton {
+// // //   background-color: #fff;
+// // //   border: 1.5px solid #007855;
+// // //   color: #007855;
+// // //   padding: 10px 0;
+// // //   width: 130px; // Tugmani biroz cho'zish uchun (kerak bo'lsa 140px qiling)
+// // //   border-radius: 20px;
+// // //   cursor: pointer;
+// // //   font-weight: 700;
+// // //   transition: all 0.3s ease-in-out; // Silliq o'tish
+// // //   display: flex;
+// // //   justify-content: center;
+// // //   align-items: center;
+// // //   margin: 0 auto; // Markazda turishi uchun
+
+// // //   // Matn rangi hoverda oq bo'lishi uchun
+// // //   span, p, h4 {
+// // //     color: inherit; // Tugmaning rangidan meros oladi
+// // //     transition: color 0.3s;
+// // //   }
+
+// // //   &:hover {
+// // //     background-color: #007855;
+// // //     color: #fff !important; // Tugma matni oq bo'ladi
+
+// // //     // Ichidagi Typography yoki span elementlari bo'lsa ularni ham oq qiladi
+// // //     * {
+// // //       color: #fff !important;
+// // //     }
+// // //   }
+// // // }
+
+// // // .productCounter {
+// // //   display: flex;
+// // //   align-items: center;
+// // //   justify-content: space-between;
+// // //   height: 40px;
+// // //   width: 135px; // Counter ham tugma bilan bir xil kenglikda bo'ladi
+// // //   margin: 0 auto;
+// // //   border: 1.5px solid #007855;
+// // //   border-radius: 20px;
+// // //   // padding-right: 10px;
+// // //   background-color: #fff;
+// // //   overflow: hidden;
+// // // }
+
+// // // .counterBtn {
+// // //   padding: 0;
+// // //   height: 100%;
+// // //   width: 40px;
+// // //   color: #007855;
+// // //   border-radius: 0 !important;
+// // //   &:hover { background-color: #f6f8f9; }
+// // // }
+
+// // // .animationBox {
+// // //   position: absolute;
+// // //   right: 0;
+// // //   top: 0;
+// // //   z-index: 999;
+// // //   height: 100px;
+// // //   width: 100px;
+// // //   display: flex;
+// // //   justify-content: center;
+// // //   align-items: center;
+// // //   border-radius: 50%;
+// // //   visibility: hidden;
+// // //   background-color: #fff;
+// // //   box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.1);
+// // //   transition: all 0.8s ease;
+// // // }
+
+
 
 
 
@@ -10,31 +184,31 @@
 
 // //   :global {
 // //     .swiper {
-// //       overflow: visible !important; 
+// //       overflow: visible !important;
 // //       padding: 50px 0;
 // //     }
 
 // //     .swiper-slide {
 // //       height: auto !important;
 // //       display: flex;
-// //       justify-content: center; 
+// //       justify-content: center;
 // //       align-items: center;
 // //       transition: transform 0.5s ease, opacity 0.5s ease;
-// //       transform: scale(0.8); 
+// //       transform: scale(0.8);
 // //       opacity: 0.4;
 // //       padding: 0 15px;
 // //       box-sizing: border-box;
 // //     }
 
 // //     .swiper-slide-active {
-// //       transform: scale(1.1) !important; 
+// //       transform: scale(1.1) !important;
 // //       opacity: 1 !important;
 // //       z-index: 99;
 // //     }
 
 // //     .swiper-button-prev,
 // //     .swiper-button-next {
-// //       top: 50% !important; 
+// //       top: 50% !important;
 // //       transform: translateY(-50%);
 // //       width: 44px !important;
 // //       height: 44px !important;
@@ -52,10 +226,7 @@
 // // .productPrice {
 // //   padding: 0 16px;
 // //   margin-bottom: 23px;
-  
-// //   // RANGNI SHU YERDA O'ZGARTIRING
-// //   color: #007855 !important; // O'zingiz xohlagan rang (masalan EVOS yashili)
-  
+// //   color: #007855 !important;
 // //   font-size: 20px;
 // //   font-weight: 800 !important;
 // //   font-family: "Open Sans", sans-serif;
@@ -64,6 +235,13 @@
 // //     margin-bottom: 12px;
 // //     font-size: 16px;
 // //     padding: 0 5px;
+// //   }
+
+// //   // Kichik mobillar uchun
+// //   @media (max-width: 480px) {
+// //     font-size: 14px;
+// //     padding: 0 4px;
+// //     margin-bottom: 8px;
 // //   }
 // // }
 
@@ -98,54 +276,107 @@
 // //     max-height: 280px;
 // //     object-fit: contain;
 // //     padding: 16px !important;
+
+// //     @media (max-width: 768px) {
+// //       max-height: 180px;
+// //       padding: 10px !important;
+// //     }
+
+// //     @media (max-width: 480px) {
+// //       max-height: 140px;
+// //       padding: 8px !important;
+// //     }
 // //   }
 // // }
 
-// // // SAVATGA QO'SHISH TUGMASI (YANGILANGAN)
+// // // ✅ SAVATGA QO'SHISH TUGMASI — MOBIL UCHUN TO'G'RILANGAN
 // // .productButton {
 // //   background-color: #fff;
 // //   border: 1.5px solid #007855;
 // //   color: #007855;
 // //   padding: 10px 0;
-// //   width: 130px; // Tugmani biroz cho'zish uchun (kerak bo'lsa 140px qiling)
+// //   width: 130px;
 // //   border-radius: 20px;
 // //   cursor: pointer;
 // //   font-weight: 700;
-// //   transition: all 0.3s ease-in-out; // Silliq o'tish
+// //   font-size: 14px;
+// //   transition: all 0.3s ease-in-out;
 // //   display: flex;
 // //   justify-content: center;
 // //   align-items: center;
-// //   margin: 0 auto; // Markazda turishi uchun
+// //   margin: 0 auto 16px;
 
-// //   // Matn rangi hoverda oq bo'lishi uchun
 // //   span, p, h4 {
-// //     color: inherit; // Tugmaning rangidan meros oladi
+// //     color: inherit;
 // //     transition: color 0.3s;
 // //   }
 
 // //   &:hover {
 // //     background-color: #007855;
-// //     color: #fff !important; // Tugma matni oq bo'ladi
+// //     color: #fff !important;
+// //     * { color: #fff !important; }
+// //   }
 
-// //     // Ichidagi Typography yoki span elementlari bo'lsa ularni ham oq qiladi
-// //     * {
-// //       color: #fff !important;
-// //     }
+// //   // Tablet
+// //   @media (max-width: 768px) {
+// //     width: 110px;
+// //     font-size: 13px;
+// //     padding: 9px 0;
+// //     margin-bottom: 12px;
+// //   }
+
+// //   // Mobil (360–480px) — rasmda ko'ringan ekran o'lchami
+// //   @media (max-width: 480px) {
+// //     width: 90px;
+// //     font-size: 12px;
+// //     padding: 8px 0;
+// //     border-radius: 16px;
+// //     border-width: 1.5px;
+// //     margin-bottom: 10px;
+// //     font-weight: 700;
+// //   }
+
+// //   // Juda kichik ekranlar (360px dan kichik)
+// //   @media (max-width: 360px) {
+// //     width: 80px;
+// //     font-size: 11px;
+// //     padding: 7px 0;
+// //     border-radius: 14px;
 // //   }
 // // }
 
+// // // ✅ COUNTER — MOBIL UCHUN TO'G'RILANGAN
 // // .productCounter {
 // //   display: flex;
 // //   align-items: center;
 // //   justify-content: space-between;
 // //   height: 40px;
-// //   width: 135px; // Counter ham tugma bilan bir xil kenglikda bo'ladi
-// //   margin: 0 auto;
+// //   width: 135px;
+// //   margin: 0 auto 16px;
 // //   border: 1.5px solid #007855;
 // //   border-radius: 20px;
-// //   // padding-right: 10px;
 // //   background-color: #fff;
 // //   overflow: hidden;
+
+// //   @media (max-width: 768px) {
+// //     width: 110px;
+// //     height: 36px;
+// //     margin-bottom: 12px;
+// //   }
+
+// //   @media (max-width: 480px) {
+// //     width: 90px;
+// //     height: 32px;
+// //     border-radius: 16px;
+// //     border-width: 1.5px;
+// //     margin-bottom: 10px;
+// //   }
+
+// //   @media (max-width: 360px) {
+// //     width: 80px;
+// //     height: 30px;
+// //     border-radius: 14px;
+// //   }
 // // }
 
 // // .counterBtn {
@@ -155,6 +386,16 @@
 // //   color: #007855;
 // //   border-radius: 0 !important;
 // //   &:hover { background-color: #f6f8f9; }
+
+// //   @media (max-width: 480px) {
+// //     width: 30px;
+// //     font-size: 16px;
+// //   }
+
+// //   @media (max-width: 360px) {
+// //     width: 26px;
+// //     font-size: 14px;
+// //   }
 // // }
 
 // // .animationBox {
@@ -178,248 +419,206 @@
 
 
 
-// .swiperMenuContainer {
-//   overflow: hidden !important;
-//   max-width: 100% !important;
-//   padding: 40px 0;
-//   background-color: #fff;
-//   position: relative;
 
-//   :global {
-//     .swiper {
-//       overflow: visible !important;
-//       padding: 50px 0;
-//     }
-
-//     .swiper-slide {
-//       height: auto !important;
-//       display: flex;
-//       justify-content: center;
-//       align-items: center;
-//       transition: transform 0.5s ease, opacity 0.5s ease;
-//       transform: scale(0.8);
-//       opacity: 0.4;
-//       padding: 0 15px;
-//       box-sizing: border-box;
-//     }
-
-//     .swiper-slide-active {
-//       transform: scale(1.1) !important;
-//       opacity: 1 !important;
-//       z-index: 99;
-//     }
-
-//     .swiper-button-prev,
-//     .swiper-button-next {
-//       top: 50% !important;
-//       transform: translateY(-50%);
-//       width: 44px !important;
-//       height: 44px !important;
-//       background-color: #fff !important;
-//       border-radius: 50% !important;
-//       color: #007855 !important;
-//       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
-//       z-index: 100;
-//       &::after { font-size: 18px !important; font-weight: bold; }
-//       &:hover { background-color: #007855 !important; color: #fff !important; }
-//     }
-//   }
-// }
-
-// .productPrice {
-//   padding: 0 16px;
-//   margin-bottom: 23px;
-//   color: #007855 !important;
-//   font-size: 20px;
-//   font-weight: 800 !important;
-//   font-family: "Open Sans", sans-serif;
-
-//   @media (max-width: 992px) {
-//     margin-bottom: 12px;
-//     font-size: 16px;
-//     padding: 0 5px;
-//   }
-
-//   // Kichik mobillar uchun
-//   @media (max-width: 480px) {
-//     font-size: 14px;
-//     padding: 0 4px;
-//     margin-bottom: 8px;
-//   }
-// }
-
-// .productTitle {
-//   padding-top: 48px;
-//   margin-bottom: 60px !important;
-//   font-family: "Open Sans", sans-serif;
-//   font-weight: 800;
-//   text-align: center;
-//   @media (max-width: 576px) {
-//     padding-top: 0;
-//     font-size: 20px !important;
-//     margin-bottom: 30px !important;
-//   }
-// }
-
+// // ── KARTA ────────────────────────────────────────────────────────────────────
 // .productCard {
-//   width: 100%;
-//   background-color: #fff;
-//   display: flex;
-//   flex-direction: column;
-//   border-radius: 12px;
-//   border: 1px solid #f2f2f2;
-//   transition: 0.3s;
+//   background: #fff;
+//   border-radius: 20px;
 //   overflow: hidden;
 //   cursor: pointer;
-//   &:hover { box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.1); }
-
-//   .productImage {
-//     width: 100%;
-//     height: auto;
-//     max-height: 280px;
-//     object-fit: contain;
-//     padding: 16px !important;
-
-//     @media (max-width: 768px) {
-//       max-height: 180px;
-//       padding: 10px !important;
-//     }
-
-//     @media (max-width: 480px) {
-//       max-height: 140px;
-//       padding: 8px !important;
-//     }
-//   }
-// }
-
-// // ✅ SAVATGA QO'SHISH TUGMASI — MOBIL UCHUN TO'G'RILANGAN
-// .productButton {
-//   background-color: #fff;
-//   border: 1.5px solid #007855;
-//   color: #007855;
-//   padding: 10px 0;
-//   width: 130px;
-//   border-radius: 20px;
-//   cursor: pointer;
-//   font-weight: 700;
-//   font-size: 14px;
-//   transition: all 0.3s ease-in-out;
 //   display: flex;
-//   justify-content: center;
-//   align-items: center;
-//   margin: 0 auto 16px;
-
-//   span, p, h4 {
-//     color: inherit;
-//     transition: color 0.3s;
-//   }
+//   flex-direction: column;
+//   margin: 0 6px;
+//   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.07);
+//   transition: box-shadow 0.2s;
 
 //   &:hover {
-//     background-color: #007855;
-//     color: #fff !important;
-//     * { color: #fff !important; }
-//   }
-
-//   // Tablet
-//   @media (max-width: 768px) {
-//     width: 110px;
-//     font-size: 13px;
-//     padding: 9px 0;
-//     margin-bottom: 12px;
-//   }
-
-//   // Mobil (360–480px) — rasmda ko'ringan ekran o'lchami
-//   @media (max-width: 480px) {
-//     width: 90px;
-//     font-size: 12px;
-//     padding: 8px 0;
-//     border-radius: 16px;
-//     border-width: 1.5px;
-//     margin-bottom: 10px;
-//     font-weight: 700;
-//   }
-
-//   // Juda kichik ekranlar (360px dan kichik)
-//   @media (max-width: 360px) {
-//     width: 80px;
-//     font-size: 11px;
-//     padding: 7px 0;
-//     border-radius: 14px;
+//     box-shadow: 0 8px 28px rgba(0, 0, 0, 0.12);
 //   }
 // }
 
-// // ✅ COUNTER — MOBIL UCHUN TO'G'RILANGAN
+// // ── KONTENT ──────────────────────────────────────────────────────────────────
+// .cardContent {
+//   padding: 14px;
+//   display: flex;
+//   flex-direction: column;
+//   flex-grow: 1;
+// }
+
+// .cardTitle {
+//   font-weight: 800 !important;
+//   font-size: 16px !important;
+//   color: #000 !important;
+//   line-height: 1.2 !important;
+//   margin-bottom: 4px !important;
+//   display: -webkit-box;
+//   -webkit-line-clamp: 2;
+//   -webkit-box-orient: vertical;
+//   overflow: hidden;
+// }
+
+// .cardDesc {
+//   font-size: 12px !important;
+//   color: #757575 !important;
+//   line-height: 1.3 !important;
+//   margin-bottom: 10px !important;
+//   min-height: 32px;
+//   display: -webkit-box;
+//   -webkit-line-clamp: 3;
+//   -webkit-box-orient: vertical;
+//   overflow: hidden;
+// }
+
+// // ── FOOTER: narx ustida, tugma pastida ───────────────────────────────────────
+// .cardFooter {
+//   display: flex;
+//   flex-direction: column;
+//   align-items: flex-start;
+//   gap: 8px;
+//   margin-top: auto;
+// }
+
+// .cardPrice {
+//   font-weight: 800 !important;
+//   font-size: 16px !important;
+//   color: rgb(7, 120, 85) !important;
+//   white-space: nowrap;
+// }
+
+// // ── TUGMA ────────────────────────────────────────────────────────────────────
+// .productButton {
+//   background: transparent;
+//   border: 2px solid #007855;
+//   border-radius: 50px;
+//   padding: 7px 14px;
+//   cursor: pointer;
+//   white-space: nowrap;
+//   transition: background 0.2s;
+
+//   &:hover {
+//     background: #007855;
+//     .productButtonText {
+//       color: #fff !important;
+//     }
+//   }
+// }
+
+// .productButtonText {
+//   font-size: 12px !important;
+//   font-weight: 700 !important;
+//   color: #007855 !important;
+// }
+
+// // ── COUNTER ──────────────────────────────────────────────────────────────────
 // .productCounter {
 //   display: flex;
 //   align-items: center;
-//   justify-content: space-between;
-//   height: 40px;
-//   width: 135px;
-//   margin: 0 auto 16px;
-//   border: 1.5px solid #007855;
-//   border-radius: 20px;
-//   background-color: #fff;
-//   overflow: hidden;
+//   border: 2px solid #007855;
+//   border-radius: 50px;
+//   padding: 2px 4px;
+// }
 
-//   @media (max-width: 768px) {
-//     width: 110px;
-//     height: 36px;
-//     margin-bottom: 12px;
-//   }
+// .counterQty {
+//   padding: 0 8px;
+//   font-weight: 700 !important;
+//   color: #007855 !important;
+//   font-size: 14px !important;
+// }
 
-//   @media (max-width: 480px) {
-//     width: 90px;
-//     height: 32px;
-//     border-radius: 16px;
-//     border-width: 1.5px;
-//     margin-bottom: 10px;
-//   }
+// // ── SWIPER CONTAINER ─────────────────────────────────────────────────────────
+// .swiperMenuContainer {
+//   padding: 40px 0;
+//   background: #f5f5f5;
+// }
 
-//   @media (max-width: 360px) {
-//     width: 80px;
-//     height: 30px;
+// .productTitle {
+//   font-size: 32px;
+// }
+
+// // ── 375px VA KICHIK EKRANLAR ─────────────────────────────────────────────────
+// @media (max-width: 480px) {
+//   .productCard {
 //     border-radius: 14px;
+//     margin: 0 4px;
+//   }
+
+//   .cardContent {
+//     padding: 10px;
+//   }
+
+//   .cardTitle {
+//     font-size: 13px !important;
+//     margin-bottom: 3px !important;
+//   }
+
+//   .cardDesc {
+//     font-size: 10px !important;
+//     min-height: 26px;
+//     margin-bottom: 8px !important;
+//     -webkit-line-clamp: 2;
+//   }
+
+//   .cardFooter {
+//     gap: 6px;
+//   }
+
+//   .cardPrice {
+//     font-size: 13px !important;
+//   }
+
+//   .productButton {
+//     padding: 5px 10px;
+//     border-radius: 40px;
+//     border-width: 1.5px;
+//   }
+
+//   .productButtonText {
+//     font-size: 10px !important;
+//   }
+
+//   .productCounter {
+//     padding: 1px 2px;
+//     border-width: 1.5px;
+//   }
+
+//   .counterQty {
+//     padding: 0 5px;
+//     font-size: 12px !important;
+//   }
+
+//   .swiperMenuContainer {
+//     padding: 24px 0;
+//   }
+
+//   .productTitle {
+//     font-size: 22px;
+//     margin-bottom: 16px !important;
 //   }
 // }
 
-// .counterBtn {
-//   padding: 0;
-//   height: 100%;
-//   width: 40px;
-//   color: #007855;
-//   border-radius: 0 !important;
-//   &:hover { background-color: #f6f8f9; }
-
-//   @media (max-width: 480px) {
-//     width: 30px;
-//     font-size: 16px;
-//   }
-
-//   @media (max-width: 360px) {
-//     width: 26px;
-//     font-size: 14px;
-//   }
-// }
-
-// .animationBox {
-//   position: absolute;
-//   right: 0;
-//   top: 0;
-//   z-index: 999;
-//   height: 100px;
-//   width: 100px;
+// // ── SWIPER SLIDE CENTERING ───────────────────────────────────────────────────
+// .swiperSlide {
 //   display: flex;
 //   justify-content: center;
-//   align-items: center;
-//   border-radius: 50%;
-//   visibility: hidden;
-//   background-color: #fff;
-//   box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.1);
-//   transition: all 0.8s ease;
+//   align-items: stretch;
+//   height: auto;
 // }
 
+// // ── SWIPER WRAP ──────────────────────────────────────────────────────────────
+// .mySwiperWrap {
+//   overflow: hidden;
 
+//   :global(.swiper-slide) {
+//     opacity: 0.55;
+//     transform: scale(0.93);
+//     transition: opacity 0.3s ease, transform 0.3s ease;
+//   }
 
+//   :global(.swiper-slide-active) {
+//     opacity: 1;
+//     transform: scale(1);
+//   }
+// }
 
 
 
@@ -500,6 +699,7 @@
 
   &:hover {
     background: #007855;
+
     .productButtonText {
       color: #fff !important;
     }
@@ -610,6 +810,7 @@
 // ── SWIPER WRAP ──────────────────────────────────────────────────────────────
 .mySwiperWrap {
   overflow: hidden;
+  position: relative;
 
   :global(.swiper-slide) {
     opacity: 0.55;
@@ -620,5 +821,53 @@
   :global(.swiper-slide-active) {
     opacity: 1;
     transform: scale(1);
+  }
+
+  // ── Navigation o'qlar — yashil, doira ─────────────────────────────────────
+  :global(.swiper-button-prev),
+  :global(.swiper-button-next) {
+    width: 44px !important;
+    height: 44px !important;
+    background-color: #fff !important;
+    border-radius: 50% !important;
+    box-shadow: 0 4px 16px rgba(0, 120, 85, 0.2) !important;
+    border: 2px solid #e8f5ef !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    transition: all 0.2s ease !important;
+    z-index: 10;
+
+    &::after {
+      font-size: 14px !important;
+      font-weight: 900 !important;
+      color: #007855 !important;
+    }
+
+    &:hover {
+      background-color: #007855 !important;
+      border-color: #007855 !important;
+      box-shadow: 0 6px 20px rgba(0, 120, 85, 0.35) !important;
+
+      &::after {
+        color: #fff !important;
+      }
+    }
+
+    &:active {
+      transform: translateY(-50%) scale(0.93) !important;
+    }
+  }
+
+  :global(.swiper-button-prev) {
+    left: 4px !important;
+  }
+
+  :global(.swiper-button-next) {
+    right: 4px !important;
+  }
+
+  :global(.swiper-button-disabled) {
+    opacity: 0.3 !important;
+    pointer-events: none !important;
   }
 }
