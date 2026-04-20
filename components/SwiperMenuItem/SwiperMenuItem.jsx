@@ -62,7 +62,7 @@
 //                 </IconButton>
 //               </div>
 //             ) : (
-              
+
 //               <button className={cls.productButton} onClick={onAddClick}>
 //                 <Typography variant="h4" sx={{ fontSize: '12px' }}>{btnText[locale].addToCart}</Typography>
 //               </button>
@@ -117,11 +117,11 @@ export default function SwiperMenuItem({ item, cls, handleOpen }) {
 
       {/* Ma'lumotlar bloki */}
       <Box sx={{ p: '16px', display: 'flex', flexDirection: 'column', flexGrow: 1 }}>
-        
+
         {/* Taom nomi - height olib tashlandi, line-clamp qo'shildi */}
-        <Typography sx={{ 
-          fontWeight: 800, 
-          fontSize: '18px', 
+        <Typography sx={{
+          fontWeight: 800,
+          fontSize: '18px',
           mb: '4px', // Tavsif bilan orani yaqinlashtirish
           color: '#000',
           display: '-webkit-box',
@@ -134,13 +134,13 @@ export default function SwiperMenuItem({ item, cls, handleOpen }) {
         </Typography>
 
         {/* Taom tavsifi (Informatsiya) - Teparoq ko'tarildi */}
-        <Typography sx={{ 
-          fontSize: '12px', 
-          color: '#757575', 
+        <Typography sx={{
+          fontSize: '12px',
+          color: '#757575',
           minHeight: '36px', // Bo'sh bo'lganda ham joy egallab turishi uchun
-          mb: 2, 
+          mb: 2,
           display: '-webkit-box',
-          WebkitLineClamp: 3, 
+          WebkitLineClamp: 3,
           WebkitBoxOrient: 'vertical',
           overflow: 'hidden',
           lineHeight: '1.3'
@@ -149,44 +149,45 @@ export default function SwiperMenuItem({ item, cls, handleOpen }) {
         </Typography>
 
         {/* Narx va Tugma qatori */}
-        <Box sx={{ 
-          display: 'flex', 
-          alignItems: 'center', 
-          justifyContent: 'space-between', 
+        <Box sx={{
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
           mt: 'auto', // Har doim eng pastda turishini ta'minlaydi
-          gap: '8px' 
+          gap: '8px',
+          color: 'red',
         }}>
-          {/* Narx va so'm har doim bir qatorda */}
-          <Typography sx={{ 
-             fontWeight: 800, 
-             fontSize: '18px', 
-             color: 'rgb(7, 120, 85)',
-             whiteSpace: 'nowrap' // Sinib tushishini oldini oladi
-          }}>
-            {numberToPrice(item?.dprice)}
-          </Typography>
+        {/* Narx va so'm har doim bir qatorda */}
+        <Typography sx={{
+          fontWeight: 800,
+          fontSize: '18px',
+          color: 'rgb(7, 120, 85)',
+          whiteSpace: 'nowrap' // Sinib tushishini oldini oladi
+        }}>
+          {numberToPrice(item?.dprice)}
+        </Typography>
 
-          <Box sx={{ flexShrink: 0 }}>
-            {cartItem ? (
-              <div className={cls.productCounter}>
-                <IconButton size="small" onClick={(e) => { e.stopPropagation(); cartItem.quantity > 1 ? dispatch(reduceCartItemQuantityAction(item)) : dispatch(removeFromCartAction(item)) }}>
-                  <MinusIcon style={{ color: '#007855' }} />
-                </IconButton>
-                <Typography sx={{ px: 1, fontWeight: 700, color: '#007855' }}>{cartItem.quantity}</Typography>
-                <IconButton size="small" onClick={(e) => { e.stopPropagation(); dispatch(addToCartAction(item)) }}>
-                  <PlusIcon style={{ color: '#007855' }} />
-                </IconButton>
-              </div>
-            ) : (
-              <button className={cls.productButton} onClick={onAddClick}>
-                <Typography component="span" sx={{ fontSize: '12px', fontWeight: 700 }}>
-                  {btnText[locale].addToCart}
-                </Typography>
-              </button>
-            )}
-          </Box>
+        <Box sx={{ flexShrink: 0 }}>
+          {cartItem ? (
+            <div className={cls.productCounter}>
+              <IconButton size="small" onClick={(e) => { e.stopPropagation(); cartItem.quantity > 1 ? dispatch(reduceCartItemQuantityAction(item)) : dispatch(removeFromCartAction(item)) }}>
+                <MinusIcon style={{ color: '#007855' }} />
+              </IconButton>
+              <Typography sx={{ px: 1, fontWeight: 700, color: '#007855' }}>{cartItem.quantity}</Typography>
+              <IconButton size="small" onClick={(e) => { e.stopPropagation(); dispatch(addToCartAction(item)) }}>
+                <PlusIcon style={{ color: '#007855' }} />
+              </IconButton>
+            </div>
+          ) : (
+            <button className={cls.productButton} onClick={onAddClick}>
+              <Typography component="span" sx={{ fontSize: '12px', fontWeight: 700, color: '#007855',}}>
+                {btnText[locale].addToCart}
+              </Typography>
+            </button>
+          )}
         </Box>
       </Box>
-    </div>
+    </Box>
+    </div >
   )
 }
