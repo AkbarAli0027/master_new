@@ -264,11 +264,14 @@ function About({ instructions }) {
                 {strapiTranslater(item, `title`, locale)}
               </h2>
             </Box>
+
           ))}
         </Box>
-      </Container>
-    </Box>
+      </Container >
+    </Box >
   );
 }
 
 export default About;
+
+
