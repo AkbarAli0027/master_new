@@ -179,9 +179,18 @@ export default function OrderProducts() {
                   variant='h8'
                   sx={{ whiteSpace: 'nowrap', color: '#077855' }}
                 >
-                  {numberToPrice(
+                  {/* {numberToPrice(
                     (item?.dprice
                       ? item?.dprice?.slice(0, -3)
+                      : item.price.deliveryPrice
+                        ? item.price.deliveryPrice
+                        : item.price.salePrice) * item.quantity
+                  )} */}
+
+                  {/* // slice(0, -3) ni olib tashlang, to'g'ridan-to'g'ri dprice ishlatsin */}
+                  {numberToPrice(
+                    (item?.dprice
+                      ? +item?.dprice  // ← slice yo'q!
                       : item.price.deliveryPrice
                         ? item.price.deliveryPrice
                         : item.price.salePrice) * item.quantity

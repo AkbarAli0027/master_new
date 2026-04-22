@@ -1315,7 +1315,250 @@
 
 
 
-import { Box, IconButton, Typography, useMediaQuery, useTheme } from '@mui/material'
+// import { Box, IconButton, Typography, useMediaQuery, useTheme } from '@mui/material'
+// import Image from 'next/image'
+// import { useRouter } from 'next/router'
+// import React, { useRef } from 'react'
+// import { useDispatch, useSelector } from 'react-redux'
+// import { btnText } from '../../mock/menu'
+// import {
+//   addToCartAction,
+//   reduceCartItemQuantityAction,
+//   removeFromCartAction,
+// } from '../../store/actions/cartActions/cartActions'
+// import { numberToPrice } from '../../utils/numberToPrice'
+// import { MinusIcon, PlusIcon } from '../Icons'
+// import { setOpenAddress } from '../../store/actions/addressActions/addressActions'
+// import dynamicImageLink from '../../utils/dynamicImageLink'
+
+// function flyToCart(cardEl) {
+//   const cartButton = document.getElementById('cartButton')
+//   if (!cartButton || !cardEl) return
+//   const imgEl = cardEl.querySelector('img')
+//   if (!imgEl) return
+//   const imgRect = imgEl.getBoundingClientRect()
+//   const cartRect = cartButton.getBoundingClientRect()
+//   const clone = document.createElement('img')
+//   clone.src = imgEl.src
+//   clone.style.cssText = `
+//     position: fixed; z-index: 99999; pointer-events: none;
+//     border-radius: 50%; object-fit: contain; background: #fff;
+//     box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+//     width: ${imgRect.width}px; height: ${imgRect.height}px;
+//     top: ${imgRect.top}px; left: ${imgRect.left}px;
+//     opacity: 1; transition: none;
+//   `
+//   document.body.appendChild(clone)
+//   requestAnimationFrame(() => {
+//     requestAnimationFrame(() => {
+//       const toX = cartRect.left + cartRect.width / 2 - imgRect.left - imgRect.width / 2
+//       const toY = cartRect.top + cartRect.height / 2 - imgRect.top - imgRect.height / 2
+//       clone.style.transition = 'transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 0.6s ease'
+//       clone.style.transform = `translate(${toX}px, ${toY}px) scale(0.12)`
+//       clone.style.opacity = '0'
+//     })
+//   })
+//   setTimeout(() => {
+//     clone.remove()
+//     cartButton.style.transition = 'transform 0.12s ease'
+//     cartButton.style.transform = 'scale(1.2)'
+//     setTimeout(() => { cartButton.style.transform = 'scale(1)' }, 130)
+//   }, 720)
+// }
+
+// export default function ProductItem({ item, cls, setProductModalItem }) {
+//   const dispatch = useDispatch()
+//   const { cartItems } = useSelector((state) => state.cart)
+//   const cartItem = cartItems && cartItems.find((data) => data.id === item.id)
+//   const { currentAddress } = useSelector((state) => state.address)
+//   const { locale } = useRouter()
+//   const cardRef = useRef(null)
+
+//   const theme = useTheme()
+//   const isMobile = useMediaQuery('(max-width:480px)')
+
+//   const openSansFont = '"Open Sans", sans-serif'
+
+//   const isSpecialCategory = Boolean(item?.modifier_groups?.length > 0) || (() => {
+//     const title = item?.title?.toLowerCase() || ''
+//     const catName = item?.category_name?.toLowerCase() || ''
+//     return (
+//       title.includes('kombo') || title.includes('combo') ||
+//       title.includes('set') || title.includes('juftlik') ||
+//       catName.includes('combo') || catName.includes('kombo') ||
+//       catName.includes('set') || catName.includes('juftlik')
+//     )
+//   })()
+
+//   const addToCart = (event) => {
+//     event.stopPropagation()
+//     if (!currentAddress) { dispatch(setOpenAddress()); return }
+//     if (isSpecialCategory) { setProductModalItem(item); return }
+//     dispatch(addToCartAction(item))
+//     flyToCart(cardRef.current)
+//   }
+
+//   const handleSubtract = (event) => {
+//     event.stopPropagation()
+//     cartItem.quantity !== 1
+//       ? dispatch(reduceCartItemQuantityAction(item))
+//       : dispatch(removeFromCartAction(item))
+//   }
+
+//   const handleAdd = (event) => {
+//     event.stopPropagation()
+//     dispatch(addToCartAction(item))
+//   }
+
+//   const handleItemClick = () => {
+//     if (setProductModalItem) setProductModalItem(item)
+//   }
+
+//   return (
+//     <div
+//       ref={cardRef}
+//       className={`${cls.productCard} cart-item`}
+//       onClick={handleItemClick}
+//       style={{
+//         position: 'relative',
+//         display: 'flex',
+//         flexDirection: 'column',
+//         cursor: 'pointer',
+//         height: '100%',
+//         backgroundColor: '#fff',
+//         borderRadius: '16px',
+//         overflow: 'hidden',
+//         border: 'none',
+//         fontFamily: openSansFont,
+//         transition: 'all 0.3s ease',
+//       }}
+//     >
+//       <div id={item.id} style={{ position: 'absolute', top: '20%', left: '50%', width: '1px', height: '1px', opacity: 0, pointerEvents: 'none' }} />
+
+//       <Box sx={{ position: 'relative', width: '100%', paddingTop: '80%', backgroundColor: '#fff' }}>
+//         <Image
+//           loader={() => dynamicImageLink(item.dlvimg)}
+//           src={dynamicImageLink(item.dlvimg)}
+//           alt={item.title}
+//           layout="fill"
+//           objectFit="contain"
+//           unoptimized
+//         />
+//       </Box>
+
+//       <div className={cls.productBody} style={{ display: 'flex', flexDirection: 'column', flexGrow: 1, padding: isMobile ? '10px' : '16px 14px', backgroundColor: '#fff' }}>
+//         <div className={cls.productTexts} style={{ marginBottom: isMobile ? '8px' : '12px' }}>
+//           <Typography
+//             variant="h3"
+//             sx={{
+//               fontWeight: 800,
+//               fontSize: { xs: '13px', sm: '16px', md: '20px' },
+//               color: '#000',
+//               lineHeight: '1.2',
+//               marginBottom: { xs: '3px', md: '6px' },
+//               fontFamily: openSansFont,
+//               display: '-webkit-box',
+//               WebkitLineClamp: 2,
+//               WebkitBoxOrient: 'vertical',
+//               overflow: 'hidden'
+//             }}
+//           >
+//             {item.title}
+//           </Typography>
+
+//           <Box height={38} overflow="hidden">
+//             <Typography
+//               variant="body2"
+//               sx={{ fontSize: '13px', color: '#666', fontFamily: openSansFont, lineHeight: '1.4', fontWeight: 400 }}
+//               dangerouslySetInnerHTML={{ __html: item.desc }}
+//             />
+//           </Box>
+//         </div>
+
+//         {/* ── NARX + TUGMA ── */}
+//         <div
+//           style={{
+//             display: 'flex',
+//             // Mobilda column (narx ustida, tugma pastida), desktopda row
+//             flexDirection: isMobile ? 'column' : 'row',
+//             alignItems: isMobile ? 'flex-start' : 'center',
+//             justifyContent: isMobile ? 'flex-start' : 'space-between',
+//             marginTop: 'auto',
+//             gap: isMobile ? '6px' : '8px',
+//           }}
+//         >
+//           {/* Narx */}
+//           <Typography
+//             variant="h2"
+//             sx={{
+//               fontSize: { xs: '13px', sm: '15px', md: '18px' },
+//               fontWeight: 800,
+//               color: 'rgb(7, 120, 85)',
+//               fontFamily: openSansFont,
+//               lineHeight: 1.1,
+//             }}
+//           >
+//             {numberToPrice(item.dprice.slice(0, -3))}
+//           </Typography>
+
+//           {/* Tugma yoki Counter */}
+//           {cartItem ? (
+//             <div
+//               style={{
+//                 display: 'flex',
+//                 alignItems: 'center',
+//                 height: isMobile ? '32px' : 'clamp(32px, 8vw, 42px)',
+//                 border: '2px solid #007855',
+//                 borderRadius: '25px',
+//                 padding: '0 2px',
+//                 backgroundColor: '#fff'
+//               }}
+//             >
+//               <IconButton onClick={handleSubtract} size="small" sx={{ color: '#007855', p: isMobile ? '2px' : '8px' }}>
+//                 <MinusIcon />
+//               </IconButton>
+//               <Typography sx={{ fontSize: isMobile ? '13px' : '16px', fontWeight: 700, color: '#007855', px: isMobile ? '6px' : 1, fontFamily: openSansFont }}>
+//                 {cartItem.quantity}
+//               </Typography>
+//               <IconButton onClick={handleAdd} size="small" sx={{ color: '#007855', p: isMobile ? '2px' : '8px' }}>
+//                 <PlusIcon />
+//               </IconButton>
+//             </div>
+//           ) : (
+//             <button
+//               className={cls.productButton}
+//               onClick={addToCart}
+//               style={{
+//                 padding: isMobile ? '5px 10px' : '6px 10px',
+//                 borderRadius: '20px',
+//                 border: '2px solid #007855',
+//                 backgroundColor: '#fff',
+//                 color: '#007855',
+//                 fontWeight: 700,
+//                 cursor: 'pointer',
+//                 fontSize: isMobile ? '11px' : 'clamp(11px, 2.5vw, 14px)',
+//                 transition: 'all 0.2s ease',
+//                 fontFamily: openSansFont,
+//                 whiteSpace: 'nowrap',
+//               }}
+//             >
+//               {btnText[locale]?.addToCart}
+//             </button>
+//           )}
+//         </div>
+//       </div>
+//     </div>
+//   )
+// }
+
+
+
+
+
+
+
+
+import { Box, IconButton, Typography, useMediaQuery } from '@mui/material'
 import Image from 'next/image'
 import { useRouter } from 'next/router'
 import React, { useRef } from 'react'
@@ -1366,6 +1609,12 @@ function flyToCart(cardEl) {
   }, 720)
 }
 
+// ─── Narxni to'g'ri olish: parseFloat, slice emas ────────────────────────────
+function getDisplayPrice(item) {
+  if (item?.dprice) return parseFloat(item.dprice)
+  return item?.price?.deliveryPrice || item?.price?.salePrice || 0
+}
+
 export default function ProductItem({ item, cls, setProductModalItem }) {
   const dispatch = useDispatch()
   const { cartItems } = useSelector((state) => state.cart)
@@ -1374,22 +1623,29 @@ export default function ProductItem({ item, cls, setProductModalItem }) {
   const { locale } = useRouter()
   const cardRef = useRef(null)
 
-  const theme = useTheme()
   const isMobile = useMediaQuery('(max-width:480px)')
-
   const openSansFont = '"Open Sans", sans-serif'
 
-  const isSpecialCategory = Boolean(item?.modifier_groups?.length > 0) || (() => {
-    const title = item?.title?.toLowerCase() || ''
-    const catName = item?.category_name?.toLowerCase() || ''
-    return (
-      title.includes('kombo') || title.includes('combo') ||
-      title.includes('set') || title.includes('juftlik') ||
-      catName.includes('combo') || catName.includes('kombo') ||
-      catName.includes('set') || catName.includes('juftlik')
-    )
-  })()
+  const isSpecialCategory =
+    Boolean(item?.modifier_groups?.length > 0) ||
+    (() => {
+      const title = item?.title?.toLowerCase() || ''
+      const catName = item?.category_name?.toLowerCase() || ''
+      return (
+        title.includes('kombo') ||
+        title.includes('combo') ||
+        title.includes('set') ||
+        title.includes('juftlik') ||
+        catName.includes('combo') ||
+        catName.includes('kombo') ||
+        catName.includes('set') ||
+        catName.includes('juftlik')
+      )
+    })()
 
+  // ─── Savatga qo'shish (birinchi marta) ──────────────────────────────────────
+  // Special bo'lsa — modal ochiladi
+  // Oddiy bo'lsa — to'g'ridan qo'shiladi
   const addToCart = (event) => {
     event.stopPropagation()
     if (!currentAddress) { dispatch(setOpenAddress()); return }
@@ -1405,14 +1661,35 @@ export default function ProductItem({ item, cls, setProductModalItem }) {
       : dispatch(removeFromCartAction(item))
   }
 
+  // ─── + tugmasi ───────────────────────────────────────────────────────────────
+  // Special category bo'lsa — modal ochiladi (saqlangan modifierlar + narx bilan)
+  // Oddiy bo'lsa — cartItem (saqlangan dprice bilan) qo'shiladi
   const handleAdd = (event) => {
     event.stopPropagation()
+    if (isSpecialCategory) {
+      // Modal ochiladi — foydalanuvchi o'zi modiflarni tanlab savatga qo'shadi
+      // Yoki cartItem da saqlangan dprice bilan qo'shamiz (modifier narxi ichida)
+      if (cartItem) {
+        // cartItem da modal orqali saqlangan dprice (totalPrice) bor — shuni ishlatamiz
+        dispatch(addToCartAction(cartItem))
+      } else {
+        setProductModalItem(item)
+      }
+      return
+    }
     dispatch(addToCartAction(item))
   }
 
   const handleItemClick = () => {
     if (setProductModalItem) setProductModalItem(item)
   }
+
+  // ─── Ko'rsatiladigan narx ────────────────────────────────────────────────────
+  // cartItem mavjud bo'lsa — u saqlangan (modifier + base) narxni ishlatadi
+  // Aks holda — itemning o'z narxi
+  const displayPrice = cartItem
+    ? parseFloat(cartItem.dprice || 0)
+    : getDisplayPrice(item)
 
   return (
     <div
@@ -1433,23 +1710,43 @@ export default function ProductItem({ item, cls, setProductModalItem }) {
         transition: 'all 0.3s ease',
       }}
     >
-      <div id={item.id} style={{ position: 'absolute', top: '20%', left: '50%', width: '1px', height: '1px', opacity: 0, pointerEvents: 'none' }} />
+      <div
+        id={item.id}
+        style={{
+          position: 'absolute',
+          top: '20%',
+          left: '50%',
+          width: '1px',
+          height: '1px',
+          opacity: 0,
+          pointerEvents: 'none',
+        }}
+      />
 
       <Box sx={{ position: 'relative', width: '100%', paddingTop: '80%', backgroundColor: '#fff' }}>
         <Image
           loader={() => dynamicImageLink(item.dlvimg)}
           src={dynamicImageLink(item.dlvimg)}
           alt={item.title}
-          layout="fill"
-          objectFit="contain"
+          layout='fill'
+          objectFit='contain'
           unoptimized
         />
       </Box>
 
-      <div className={cls.productBody} style={{ display: 'flex', flexDirection: 'column', flexGrow: 1, padding: isMobile ? '10px' : '16px 14px', backgroundColor: '#fff' }}>
+      <div
+        className={cls.productBody}
+        style={{
+          display: 'flex',
+          flexDirection: 'column',
+          flexGrow: 1,
+          padding: isMobile ? '10px' : '16px 14px',
+          backgroundColor: '#fff',
+        }}
+      >
         <div className={cls.productTexts} style={{ marginBottom: isMobile ? '8px' : '12px' }}>
           <Typography
-            variant="h3"
+            variant='h3'
             sx={{
               fontWeight: 800,
               fontSize: { xs: '13px', sm: '16px', md: '20px' },
@@ -1460,16 +1757,22 @@ export default function ProductItem({ item, cls, setProductModalItem }) {
               display: '-webkit-box',
               WebkitLineClamp: 2,
               WebkitBoxOrient: 'vertical',
-              overflow: 'hidden'
+              overflow: 'hidden',
             }}
           >
             {item.title}
           </Typography>
 
-          <Box height={38} overflow="hidden">
+          <Box height={38} overflow='hidden'>
             <Typography
-              variant="body2"
-              sx={{ fontSize: '13px', color: '#666', fontFamily: openSansFont, lineHeight: '1.4', fontWeight: 400 }}
+              variant='body2'
+              sx={{
+                fontSize: '13px',
+                color: '#666',
+                fontFamily: openSansFont,
+                lineHeight: '1.4',
+                fontWeight: 400,
+              }}
               dangerouslySetInnerHTML={{ __html: item.desc }}
             />
           </Box>
@@ -1479,7 +1782,6 @@ export default function ProductItem({ item, cls, setProductModalItem }) {
         <div
           style={{
             display: 'flex',
-            // Mobilda column (narx ustida, tugma pastida), desktopda row
             flexDirection: isMobile ? 'column' : 'row',
             alignItems: isMobile ? 'flex-start' : 'center',
             justifyContent: isMobile ? 'flex-start' : 'space-between',
@@ -1487,9 +1789,9 @@ export default function ProductItem({ item, cls, setProductModalItem }) {
             gap: isMobile ? '6px' : '8px',
           }}
         >
-          {/* Narx */}
+          {/* ✅ TUZATILDI: parseFloat — slice emas */}
           <Typography
-            variant="h2"
+            variant='h2'
             sx={{
               fontSize: { xs: '13px', sm: '15px', md: '18px' },
               fontWeight: 800,
@@ -1498,7 +1800,7 @@ export default function ProductItem({ item, cls, setProductModalItem }) {
               lineHeight: 1.1,
             }}
           >
-            {numberToPrice(item.dprice.slice(0, -3))}
+            {numberToPrice(getDisplayPrice(item))}
           </Typography>
 
           {/* Tugma yoki Counter */}
@@ -1511,16 +1813,33 @@ export default function ProductItem({ item, cls, setProductModalItem }) {
                 border: '2px solid #007855',
                 borderRadius: '25px',
                 padding: '0 2px',
-                backgroundColor: '#fff'
+                backgroundColor: '#fff',
               }}
             >
-              <IconButton onClick={handleSubtract} size="small" sx={{ color: '#007855', p: isMobile ? '2px' : '8px' }}>
+              <IconButton
+                onClick={handleSubtract}
+                size='small'
+                sx={{ color: '#007855', p: isMobile ? '2px' : '8px' }}
+              >
                 <MinusIcon />
               </IconButton>
-              <Typography sx={{ fontSize: isMobile ? '13px' : '16px', fontWeight: 700, color: '#007855', px: isMobile ? '6px' : 1, fontFamily: openSansFont }}>
+              <Typography
+                sx={{
+                  fontSize: isMobile ? '13px' : '16px',
+                  fontWeight: 700,
+                  color: '#007855',
+                  px: isMobile ? '6px' : 1,
+                  fontFamily: openSansFont,
+                }}
+              >
                 {cartItem.quantity}
               </Typography>
-              <IconButton onClick={handleAdd} size="small" sx={{ color: '#007855', p: isMobile ? '2px' : '8px' }}>
+              {/* ✅ TUZATILDI: special bo'lsa modal ochiladi, aks holda oddiy qo'shiladi */}
+              <IconButton
+                onClick={handleAdd}
+                size='small'
+                sx={{ color: '#007855', p: isMobile ? '2px' : '8px' }}
+              >
                 <PlusIcon />
               </IconButton>
             </div>
