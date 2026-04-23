@@ -498,6 +498,175 @@
 
 
 
+// import React from 'react'
+// import { Typography } from '@mui/material'
+// import { CashIcon } from '../Icons'
+// import { menu } from '../../mock/menu'
+// import { useRouter } from 'next/router'
+
+// export default function PaymentType({ paymentsData, formik }) {
+//   const { locale } = useRouter()
+//   const selected = formik.values.paymentType
+
+//   // Faqat API dan kelgan ma'lumotlarni massivga aylantiramiz
+//   // paymentsData ob'ekt yoki massiv bo'lishi mumkinligini hisobga olamiz
+//   const payments = paymentsData
+//     ? (Array.isArray(paymentsData) ? paymentsData : Object.values(paymentsData))
+//     : []
+
+//   // Tavsifni aniqlash (API dan kelgan title ga qarab)
+//   const getDesc = (item) => {
+//     const t = (item?.title || '').toLowerCase()
+//     if (t.includes('наличн') || t.includes('naqd') || t.includes('cash')) return 'Yetkazib berishda'
+//     if (t.includes('evos')) return 'Bonus hisobidan'
+//     if (t.includes('payme') || t.includes('click') || t.includes('uzum')) return "Online to'lov"
+//     return item?.desc || '' // Agar API da desc bo'lsa, o'shani oladi
+//   }
+
+//   // "Eng mashhur" belgisini qo'yish
+//   const getBadge = (item) => {
+//     const t = (item?.title || '').toLowerCase()
+//     if (t.includes('наличн') || t.includes('naqd') || t.includes('cash')) return "Eng mashhur"
+//     return item?.badge || null
+//   }
+
+//   const cardStyle = (isSelected) => ({
+//     position: 'relative',
+//     display: 'flex',
+//     flexDirection: 'column',
+//     gap: 10,
+//     padding: '16px',
+//     borderRadius: 16,
+//     border: isSelected ? '1.5px solid #007855' : '1.5px solid #e8e8e8',
+//     backgroundColor: isSelected ? '#f0faf6' : '#fff',
+//     boxShadow: isSelected
+//       ? '0 6px 24px rgba(0,120,85,0.14)'
+//       : '0 2px 8px rgba(0,0,0,0.05)',
+//     cursor: 'pointer',
+//     transition: 'all 0.2s ease',
+//   })
+
+//   return (
+//     <div>
+//       <Typography style={{ fontSize: 20, fontWeight: 700, color: '#111', marginBottom: 20 }}>
+//         {menu[locale]?.typeOfPayment || 'Toʻlov turi'}
+//       </Typography>
+
+//       <div style={{
+//         display: 'grid',
+//         gridTemplateColumns: 'repeat(auto-fill, minmax(180px, 1fr))',
+//         gap: 12,
+//       }}>
+//         {payments.map((item) => {
+//           const isSelected = String(selected) === String(item?.id)
+//           const desc = getDesc(item)
+//           const badge = getBadge(item)
+//           const hasImg = !!item?.img || !!item?.logo // API dan img yoki logo kelishiga qarab
+
+//           return (
+//             <label
+//               key={item.id}
+//               htmlFor={`pay-${item.id}`}
+//               style={cardStyle(isSelected)}
+//               onMouseEnter={e => {
+//                 if (!isSelected) {
+//                   e.currentTarget.style.borderColor = '#007855'
+//                   e.currentTarget.style.boxShadow = '0 6px 20px rgba(0,120,85,0.10)'
+//                   e.currentTarget.style.transform = 'translateY(-2px)'
+//                 }
+//               }}
+//               onMouseLeave={e => {
+//                 if (!isSelected) {
+//                   e.currentTarget.style.borderColor = '#e8e8e8'
+//                   e.currentTarget.style.boxShadow = '0 2px 8px rgba(0,0,0,0.05)'
+//                   e.currentTarget.style.transform = 'translateY(0)'
+//                 }
+//               }}
+//             >
+//               <input
+//                 type="radio"
+//                 name="paymentType"
+//                 id={`pay-${item.id}`}
+//                 value={item?.id}
+//                 onChange={formik.handleChange}
+//                 checked={isSelected}
+//                 style={{ position: 'absolute', opacity: 0, width: 0, height: 0 }}
+//               />
+
+//               {/* Radio doira indikatori */}
+//               <div style={{
+//                 position: 'absolute',
+//                 top: 14, right: 14,
+//                 width: 18, height: 18,
+//                 borderRadius: '50%',
+//                 border: isSelected ? '1.5px solid #007855' : '1.5px solid #ccc',
+//                 backgroundColor: isSelected ? '#007855' : 'transparent',
+//                 display: 'flex', alignItems: 'center', justifyContent: 'center',
+//                 transition: 'all 0.2s',
+//               }}>
+//                 {isSelected && (
+//                   <div style={{ width: 6, height: 6, borderRadius: '50%', backgroundColor: '#fff' }} />
+//                 )}
+//               </div>
+
+//               {/* Icon/Logo qismi */}
+//               <div style={{
+//                 width: 52, height: 36,
+//                 background: isSelected ? '#fff' : '#f5f5f5',
+//                 borderRadius: 10,
+//                 display: 'flex', alignItems: 'center', justifyContent: 'center',
+//                 transition: 'background 0.2s',
+//               }}>
+//                 {hasImg ? (
+//                   <img
+//                     src={item.img || item.logo}
+//                     alt={item.title}
+//                     style={{ width: 40, height: 24, objectFit: 'contain' }}
+//                   />
+//                 ) : (
+//                   <div style={{ color: '#007855', display: 'flex' }}>
+//                     <CashIcon />
+//                   </div>
+//                 )}
+//               </div>
+
+//               {/* To'lov nomi */}
+//               <div style={{ fontSize: 14, fontWeight: 600, color: '#111', paddingRight: 24 }}>
+//                 {item?.title}
+//               </div>
+
+//               {/* To'lov tavsifi */}
+//               {desc && (
+//                 <div style={{ fontSize: 11, color: '#888', marginTop: -6 }}>
+//                   {desc}
+//                 </div>
+//               )}
+
+//               {/* Badge (masalan: Eng mashhur) */}
+//               {badge && (
+//                 <span style={{
+//                   display: 'inline-block',
+//                   fontSize: 10,
+//                   fontWeight: 600,
+//                   padding: '2px 8px',
+//                   borderRadius: 20,
+//                   background: '#e8f5f0',
+//                   color: '#005c3e',
+//                   width: 'fit-content',
+//                 }}>
+//                   {badge}
+//                 </span>
+//               )}
+//             </label>
+//           )
+//         })}
+//       </div>
+//     </div>
+//   )
+// }
+
+
+
 import React from 'react'
 import { Typography } from '@mui/material'
 import { CashIcon } from '../Icons'
@@ -509,26 +678,9 @@ export default function PaymentType({ paymentsData, formik }) {
   const selected = formik.values.paymentType
 
   // Faqat API dan kelgan ma'lumotlarni massivga aylantiramiz
-  // paymentsData ob'ekt yoki massiv bo'lishi mumkinligini hisobga olamiz
   const payments = paymentsData
     ? (Array.isArray(paymentsData) ? paymentsData : Object.values(paymentsData))
     : []
-
-  // Tavsifni aniqlash (API dan kelgan title ga qarab)
-  const getDesc = (item) => {
-    const t = (item?.title || '').toLowerCase()
-    if (t.includes('наличн') || t.includes('naqd') || t.includes('cash')) return 'Yetkazib berishda'
-    if (t.includes('evos')) return 'Bonus hisobidan'
-    if (t.includes('payme') || t.includes('click') || t.includes('uzum')) return "Online to'lov"
-    return item?.desc || '' // Agar API da desc bo'lsa, o'shani oladi
-  }
-
-  // "Eng mashhur" belgisini qo'yish
-  const getBadge = (item) => {
-    const t = (item?.title || '').toLowerCase()
-    if (t.includes('наличн') || t.includes('naqd') || t.includes('cash')) return "Eng mashhur"
-    return item?.badge || null
-  }
 
   const cardStyle = (isSelected) => ({
     position: 'relative',
@@ -559,9 +711,10 @@ export default function PaymentType({ paymentsData, formik }) {
       }}>
         {payments.map((item) => {
           const isSelected = String(selected) === String(item?.id)
-          const desc = getDesc(item)
-          const badge = getBadge(item)
-          const hasImg = !!item?.img || !!item?.logo // API dan img yoki logo kelishiga qarab
+          // Faqat API dan kelgan desc va badge ni ishlatamiz (agar bo'lsa)
+          const desc = item?.desc
+          const badge = item?.badge
+          const hasImg = !!item?.img || !!item?.logo
 
           return (
             <label
@@ -593,7 +746,7 @@ export default function PaymentType({ paymentsData, formik }) {
                 style={{ position: 'absolute', opacity: 0, width: 0, height: 0 }}
               />
 
-              {/* Radio doira indikatori */}
+              {/* Radio indikatori */}
               <div style={{
                 position: 'absolute',
                 top: 14, right: 14,
@@ -609,7 +762,7 @@ export default function PaymentType({ paymentsData, formik }) {
                 )}
               </div>
 
-              {/* Icon/Logo qismi */}
+              {/* Logo */}
               <div style={{
                 width: 52, height: 36,
                 background: isSelected ? '#fff' : '#f5f5f5',
@@ -630,19 +783,19 @@ export default function PaymentType({ paymentsData, formik }) {
                 )}
               </div>
 
-              {/* To'lov nomi */}
+              {/* Sarlavha (Nomi) */}
               <div style={{ fontSize: 14, fontWeight: 600, color: '#111', paddingRight: 24 }}>
                 {item?.title}
               </div>
 
-              {/* To'lov tavsifi */}
+              {/* Tavsif (faqat API dan kelsa chiqadi) */}
               {desc && (
                 <div style={{ fontSize: 11, color: '#888', marginTop: -6 }}>
                   {desc}
                 </div>
               )}
 
-              {/* Badge (masalan: Eng mashhur) */}
+              {/* Badge (faqat API dan kelsa chiqadi) */}
               {badge && (
                 <span style={{
                   display: 'inline-block',
