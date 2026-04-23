@@ -6577,6 +6577,353 @@
 
 
 
+// import { Box, Typography } from '@mui/material'
+// import Image from 'next/image'
+// import { useMemo, useRef, useState, useCallback, useEffect, memo } from 'react'
+// import { useDispatch, useSelector } from 'react-redux'
+// import { btnText } from '../../mock/menu'
+// import { useRouter } from 'next/router'
+// import {
+//   addToCartAction,
+//   reduceCartItemQuantityAction,
+// } from '../../store/actions/cartActions/cartActions'
+// import { numberToPrice } from '../../utils/numberToPrice'
+// import dynamicImageLink from '../../utils/dynamicImageLink'
+
+// function formatPrice(price) {
+//   if (!price && price !== 0) return '0'
+//   const num = Math.round(parseFloat(price))
+//   if (isNaN(num)) return '0'
+//   return numberToPrice(String(num))
+// }
+
+// function flyToCart(imgEl) {
+//   const cartButton = document.getElementById('cartButton')
+//   if (!cartButton || !imgEl) return
+//   const imgRect = imgEl.getBoundingClientRect()
+//   const cartRect = cartButton.getBoundingClientRect()
+//   const clone = document.createElement('img')
+//   clone.src = imgEl.src
+//   clone.style.cssText = `
+//     position:fixed;z-index:99999;pointer-events:none;
+//     border-radius:50%;object-fit:contain;background:#fff;
+//     box-shadow:0 4px 20px rgba(0,0,0,0.2);
+//     width:${imgRect.width}px;height:${imgRect.height}px;
+//     top:${imgRect.top}px;left:${imgRect.left}px;
+//     opacity:1;transition:none;
+//   `
+//   document.body.appendChild(clone)
+//   requestAnimationFrame(() =>
+//     requestAnimationFrame(() => {
+//       const toX = cartRect.left + cartRect.width / 2 - imgRect.left - imgRect.width / 2
+//       const toY = cartRect.top + cartRect.height / 2 - imgRect.top - imgRect.height / 2
+//       clone.style.transition = 'transform 0.7s cubic-bezier(0.25,0.46,0.45,0.94),opacity 0.6s ease'
+//       clone.style.transform = `translate(${toX}px,${toY}px) scale(0.12)`
+//       clone.style.opacity = '0'
+//     })
+//   )
+//   setTimeout(() => {
+//     clone.remove()
+//     cartButton.style.transition = 'transform 0.12s ease'
+//     cartButton.style.transform = 'scale(1.2)'
+//     setTimeout(() => { cartButton.style.transform = 'scale(1)' }, 130)
+//   }, 720)
+// }
+
+// // ─── Step indicator ───────────────────────────────────────────────────────────
+// const StepIndicator = ({ groups, currentStep, completedSteps, onStepClick }) => (
+//   <div style={{ padding: '14px 0 10px' }}>
+//     <div style={{ display: 'flex', gap: 6, marginBottom: 14 }}>
+//       {groups.map((_, idx) => {
+//         const isCompleted = completedSteps.includes(idx)
+//         const isCurrent = currentStep === idx
+//         return (
+//           <div key={idx} style={{
+//             flex: 1,
+//             height: 6,
+//             borderRadius: 10,
+//             background: isCompleted ? '#007855' : isCurrent ? '#52c49a' : '#e0e0e0',
+//             transition: 'all 0.3s ease',
+//           }} />
+//         )
+//       })}
+//     </div>
+//     <div style={{ display: 'flex', gap: 10 }}>
+//       {groups.map((_, idx) => {
+//         const isCompleted = completedSteps.includes(idx)
+//         const isCurrent = currentStep === idx
+//         const isClickable = idx === 0 || completedSteps.includes(idx - 1) || isCompleted
+//         return (
+//           <button
+//             key={idx}
+//             disabled={!isClickable}
+//             onClick={() => isClickable && onStepClick(idx)}
+//             style={{
+//               width: 32, height: 32, borderRadius: '50%',
+//               border: isCurrent ? '2px solid #007855' : '1px solid #e0e0e0',
+//               background: isCurrent ? '#007855' : isCompleted ? '#f0faf6' : '#fff',
+//               color: isCurrent ? '#fff' : isCompleted ? '#007855' : '#999',
+//               fontWeight: 700, fontSize: 14,
+//               cursor: isClickable ? 'pointer' : 'not-allowed',
+//               opacity: isClickable ? 1 : 0.4,
+//               display: 'flex', alignItems: 'center', justifyContent: 'center', transition: 'all 0.2s ease',
+//             }}
+//           >
+//             {isCompleted && !isCurrent ? (
+//               <svg width="12" height="10" viewBox="0 0 14 11" fill="none">
+//                 <path d="M1 5L5 9L13 1" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+//               </svg>
+//             ) : (idx + 1)}
+//           </button>
+//         )
+//       })}
+//     </div>
+//   </div>
+// )
+
+// // ─── ModifierCard ─────────────────────────────────────────────────────────────
+// const ModifierCard = memo(({ group, mod, selectedModifiers, isYasaCombo, cls, onToggle, onChangeQty }) => {
+//   const groupSel = selectedModifiers[group.sku] || {}
+//   const qty = groupSel[mod.itemId] || 0
+//   const isSelected = qty > 0
+//   const totalInGroup = Object.values(groupSel).reduce((s, v) => s + v, 0)
+//   const isRadio = group.groupMax === 1
+//   const isDefault = mod.itemDefault > 0
+//   const canAdd = isRadio ? true : isYasaCombo ? totalInGroup < 5 : totalInGroup < group.groupMax && (mod.itemMax === 0 || qty < mod.itemMax)
+
+//   return (
+//     <Box
+//       className={`${cls.modifierCard} ${isSelected ? cls.modifierCardSelected : ''}`}
+//       onClick={() => {
+//         if (isDefault) return
+//         if (isRadio) onToggle(group.sku, mod.itemId)
+//         else if (canAdd) onChangeQty(group.sku, mod.itemId, 1, group.groupMax, mod.itemMax)
+//       }}
+//       style={{ cursor: isDefault ? 'default' : 'pointer' }}
+//     >
+//       <div className={cls.modCardImg}>
+//         {mod.dlvimg ? (
+//           <Image loader={() => dynamicImageLink(mod.dlvimg)} src={dynamicImageLink(mod.dlvimg)} alt={mod.name} width={64} height={64} unoptimized style={{ objectFit: 'contain', width: '100%', height: '100%' }} />
+//         ) : (<span style={{ fontSize: 28 }}>🍽️</span>)}
+//       </div>
+//       <Box className={cls.modCardInfo} style={{ justifyContent: 'center', alignItems: 'center', textAlign: 'center' }}>
+//         <Typography className={cls.modCardTitle} style={{ textAlign: 'center' }}>{mod.name}</Typography>
+//         {!isDefault && mod.price > 0 && <Typography className={cls.modCardPrice}>+{formatPrice(mod.price)}</Typography>}
+//       </Box>
+//       {isDefault ? (
+//         <div style={{ width: 24, height: 24, borderRadius: '50%', background: '#007855', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+//           <svg width="12" height="10" viewBox="0 0 14 11" fill="none"><path d="M1 5L5 9L13 1" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+//         </div>
+//       ) : isRadio ? (
+//         <div className={`${cls.modRadio} ${isSelected ? cls.modRadioActive : ''}`}><>{isSelected && <div className={cls.modRadioInner} />}</></div>
+//       ) : (
+//         <div className={cls.modCounter} onClick={(e) => e.stopPropagation()}>
+//           {isSelected ? (
+//             <>
+//               <button className={cls.modCounterBtn} onClick={(e) => { e.stopPropagation(); onChangeQty(group.sku, mod.itemId, -1, group.groupMax, mod.itemMax) }}>−</button>
+//               <span className={cls.modCounterVal}>{qty}</span>
+//               <button className={`${cls.modCounterBtn} ${!canAdd ? cls.modCounterBtnDisabled : ''}`} onClick={(e) => { e.stopPropagation(); if (canAdd) onChangeQty(group.sku, mod.itemId, 1, group.groupMax, mod.itemMax) }}>+</button>
+//             </>
+//           ) : (
+//             <button className={`${cls.modAddBtn} ${!canAdd ? cls.modAddBtnDisabled : ''}`} onClick={(e) => { e.stopPropagation(); if (canAdd) onChangeQty(group.sku, mod.itemId, 1, group.groupMax, mod.itemMax) }}>+</button>
+//           )}
+//         </div>
+//       )}
+//     </Box>
+//   )
+// })
+
+// // ─── Tavsiya kartochkasi (RecomCard) ──────────────────────────────────────────
+// const RecomCard = ({ recom, inCart, onAdd, onSubtract, onAddNew }) => {
+//   const imgRef = useRef(null)
+//   return (
+//     <div style={{ background: '#fff', borderRadius: 14, border: '1.5px solid #f0f0f0', padding: '12px 10px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6 }}>
+//       <div style={{ width: 80, height: 70, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+//         <img ref={imgRef} src={dynamicImageLink(recom?.dlvimg)} alt={recom.title} style={{ width: 80, height: 70, objectFit: 'contain' }} />
+//       </div>
+//       <Typography style={{ fontSize: 12, fontWeight: 600, color: '#111', textAlign: 'center', lineHeight: 1.3, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{recom.title}</Typography>
+//       <Typography style={{ fontSize: 12, fontWeight: 700, color: '#007855' }}>{recom?.dprice ? formatPrice(recom.dprice) : ''}</Typography>
+//       {inCart ? (
+//         <div style={{ display: 'inline-flex', alignItems: 'center', border: '1.5px solid #007855', borderRadius: 20, padding: '1px 3px', height: 30 }}>
+//           <button onClick={onSubtract} style={{ width: 24, height: 24, border: 'none', background: 'transparent', color: '#007855', cursor: 'pointer', fontSize: 16, fontWeight: 700 }}>−</button>
+//           <span style={{ fontSize: 13, fontWeight: 700, color: '#007855', minWidth: 20, textAlign: 'center' }}>{inCart.quantity}</span>
+//           <button onClick={onAdd} style={{ width: 24, height: 24, border: 'none', background: 'transparent', color: '#007855', cursor: 'pointer', fontSize: 16, fontWeight: 700 }}>+</button>
+//         </div>
+//       ) : (
+//         <button onClick={() => onAddNew(imgRef.current)} style={{ padding: '5px 14px', borderRadius: 16, border: '1.5px solid #007855', background: '#fff', color: '#007855', fontWeight: 700, fontSize: 12, cursor: 'pointer', height: 30 }}>+ Qo'shish</button>
+//       )}
+//     </div>
+//   )
+// }
+
+// // ─── Asosiy ProductModal Komponenti ──────────────────────────────────────────
+// export default function ProductModal({ item, cls, allProducts, onClose }) {
+//   const dispatch = useDispatch()
+//   const { locale } = useRouter()
+//   const { cartItems } = useSelector((s) => s.cart)
+//   const mainImgRef = useRef(null)
+
+//   const [selectedModifiers, setSelectedModifiers] = useState({})
+//   const [currentStep, setCurrentStep] = useState(0)
+
+//   const isSpecialCategory = useMemo(() => item?.modifier_groups?.length > 0, [item])
+//   const isYasaCombo = useMemo(() => {
+//     const title = item?.title?.toLowerCase() || ''; const sku = item?.sku?.toLowerCase() || '';
+//     return title.includes('яса') || title.includes('yasa') || sku.includes('yasa')
+//   }, [item])
+
+//   const modifierGroups = useMemo(() => {
+//     if (!item?.modifier_groups?.length) return []
+//     const flatFoods = allProducts?.flatMap((cat) => cat.foods || []) || []
+//     return item.modifier_groups.map((group) => {
+//       const gMin = group.restrictions?.minQuantity ?? 0; const gMax = group.restrictions?.maxQuantity ?? 1
+//       const items = (group.items || []).map((mod) => {
+//         const matched = flatFoods.find((f) => f.title?.toLowerCase().trim() === mod.name?.toLowerCase().trim())
+//         return {
+//           itemId: mod.itemId || mod.sku, sku: mod.sku, name: mod.name,
+//           dlvimg: mod.buttonImageUrl || matched?.dlvimg || matched?.img || '',
+//           price: mod.price ? parseFloat(mod.price) : 0,
+//           itemMin: mod.restrictions?.minQuantity ?? 0,
+//           itemMax: mod.restrictions?.maxQuantity ?? (gMax === 1 ? 1 : 99),
+//           itemDefault: mod.restrictions?.byDefault ?? 0,
+//         }
+//       })
+//       return { sku: group.sku || group.name, name: group.name, groupMin: gMin, groupMax: gMax, items }
+//     })
+//   }, [item, allProducts])
+
+//   // AVTOMATIK TANLANGAN MODIFIKATORLARNI YUKLASH
+//   useEffect(() => {
+//     const initialSelection = {}
+//     modifierGroups.forEach(group => {
+//       const defaults = {}
+//       group.items.forEach(m => { if (m.itemDefault > 0) defaults[m.itemId] = m.itemDefault })
+//       if (Object.keys(defaults).length > 0) initialSelection[group.sku] = defaults
+//     })
+//     setSelectedModifiers(initialSelection)
+
+//     // Agar birinchi guruh allaqachon to'la bo'lsa (va u radio bo'lmasa), keyingisiga o'tmay turaveradi
+//     // Lekin Savatga qo'shish tugmasi isComboReady orqali tekshiriladi
+//     setCurrentStep(0)
+//   }, [item?.id, modifierGroups])
+
+//   const isStepComplete = useCallback((group) => {
+//     const gSel = selectedModifiers[group.sku] || {}
+//     const total = Object.values(gSel).reduce((s, v) => s + v, 0)
+//     return group.groupMin <= 0 || total >= group.groupMin
+//   }, [selectedModifiers])
+
+//   const completedSteps = useMemo(() => {
+//     return modifierGroups.map((g, i) => isStepComplete(g) ? i : -1).filter(i => i !== -1)
+//   }, [modifierGroups, isStepComplete])
+
+//   const autoNext = useCallback(() => {
+//     if (currentStep < modifierGroups.length - 1) {
+//       setTimeout(() => setCurrentStep(prev => prev + 1), 400)
+//     }
+//   }, [currentStep, modifierGroups.length])
+
+//   const handleToggleItem = useCallback((groupSku, itemId) => {
+//     setSelectedModifiers((prev) => ({ ...prev, [groupSku]: { [itemId]: 1 } }))
+//     autoNext()
+//   }, [autoNext])
+
+//   const handleChangeQty = useCallback((groupSku, itemId, delta, groupMax, itemMax) => {
+//     setSelectedModifiers((prev) => {
+//       const groupSel = { ...(prev[groupSku] || {}) }
+//       const currentQty = groupSel[itemId] || 0
+//       const totalInGroup = Object.values(groupSel).reduce((s, v) => s + v, 0)
+//       const newQty = currentQty + delta
+//       if (newQty <= 0) { const { [itemId]: _, ...rest } = groupSel; return { ...prev, [groupSku]: rest } }
+//       if (delta > 0 && totalInGroup >= groupMax) return prev
+//       const newState = { ...prev, [groupSku]: { ...groupSel, [itemId]: newQty } }
+//       if (totalInGroup + delta >= groupMax) autoNext()
+//       return newState
+//     })
+//   }, [autoNext])
+
+//   const isComboReady = useMemo(() => {
+//     if (!isSpecialCategory) return true
+//     return modifierGroups.every((group) => isStepComplete(group))
+//   }, [isSpecialCategory, modifierGroups, isStepComplete])
+
+//   const handleAddComboToCart = (e) => {
+//     e.stopPropagation(); if (!isComboReady) return
+//     const modList = []
+//     modifierGroups.forEach(g => {
+//       const sel = selectedModifiers[g.sku] || {}
+//       g.items.forEach(m => { if (sel[m.itemId]) modList.push({ name: m.name, qty: sel[m.itemId], price: m.price }) })
+//     })
+//     const totalPrice = (item?.dprice ? parseFloat(item.dprice) : 0) + modList.reduce((a, b) => a + (b.price * b.qty), 0)
+//     dispatch(addToCartAction({ ...item, id: `${item.id}_${Date.now()}`, originalId: item.id, dprice: String(totalPrice), selectedModsList: modList, quantity: 1 }))
+//     flyToCart(mainImgRef.current); if (onClose) onClose()
+//   }
+
+//   const recommendations = useMemo(() => {
+//     return allProducts?.flatMap(c => c.foods || [])?.filter(f => f.id !== item.id && !f.modifier_groups?.length)?.sort(() => 0.5 - Math.random())?.slice(0, 4) || []
+//   }, [allProducts, item.id])
+
+//   const currentGroup = isSpecialCategory && modifierGroups[currentStep]
+
+//   return (
+//     <Box className={cls.modalSplitLayout}>
+//       <Box className={cls.modalLeftSticky}>
+//         <img ref={mainImgRef} src={dynamicImageLink(item?.dlvimg)} alt={item?.title} style={{ width: '100%', maxWidth: 400, height: 'auto', objectFit: 'contain' }} />
+//       </Box>
+
+//       <Box className={cls.modalRightScroll}>
+//         <Typography className={cls.modalTitle} variant="h4">{item?.title}</Typography>
+//         <Typography className={cls.modalDescription} dangerouslySetInnerHTML={{ __html: item?.desc }} />
+
+//         <Box className={cls.modalFooter}>
+//           <Typography className={cls.modalPriceGreen}>{formatPrice(item?.dprice)}</Typography>
+//           <button
+//             className={`${cls.productButton} ${isSpecialCategory && !isComboReady ? cls.productButtonDisabled : ''}`}
+//             onClick={isSpecialCategory ? handleAddComboToCart : () => { dispatch(addToCartAction(item)); flyToCart(mainImgRef.current); onClose(); }}
+//             disabled={isSpecialCategory && !isComboReady}
+//           >
+//             {isSpecialCategory && !isComboReady ? 'Tanlang...' : btnText[locale]?.addToCart}
+//           </button>
+//         </Box>
+
+//         {isSpecialCategory && modifierGroups.length > 1 && (
+//           <StepIndicator groups={modifierGroups} currentStep={currentStep} completedSteps={completedSteps} onStepClick={setCurrentStep} />
+//         )}
+
+//         {isSpecialCategory && currentGroup && (
+//           <Box className={cls.modSection}>
+//             <Box className={cls.modGroupHeader}>
+//               <Typography className={cls.modHeading}>{currentGroup.name}</Typography>
+//               <span className={cls.modBadgeMax}>
+//                 {Object.values(selectedModifiers[currentGroup.sku] || {}).reduce((a, b) => a + b, 0)}/{currentGroup.groupMax} ta
+//               </span>
+//             </Box>
+//             <Box className={cls.modGrid}>
+//               {currentGroup.items.map((mod) => (
+//                 <ModifierCard key={mod.itemId} group={currentGroup} mod={mod} selectedModifiers={selectedModifiers} isYasaCombo={isYasaCombo} cls={cls} onToggle={handleToggleItem} onChangeQty={handleChangeQty} />
+//               ))}
+//             </Box>
+//           </Box>
+//         )}
+
+//         {recommendations.length > 0 && (
+//           <Box style={{ marginTop: 24 }}>
+//             <Typography variant="h6" className={cls.recomHeading} style={{ marginBottom: 12 }}>Sizga tavsiya etamiz</Typography>
+//             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
+//               {recommendations.map((recom) => (
+//                 <RecomCard key={recom.id} recom={recom} inCart={cartItems?.find(c => (c.originalId || c.id) === recom.id)} onAdd={() => dispatch(addToCartAction(recom))} onSubtract={() => dispatch(reduceCartItemQuantityAction(recom))} onAddNew={(img) => { dispatch(addToCartAction(recom)); flyToCart(img); }} />
+//               ))}
+//             </div>
+//           </Box>
+//         )}
+//       </Box>
+//     </Box>
+//   )
+// }
+
+
+
+
 import { Box, Typography } from '@mui/material'
 import Image from 'next/image'
 import { useMemo, useRef, useState, useCallback, useEffect, memo } from 'react'
@@ -6792,6 +7139,25 @@ export default function ProductModal({ item, cls, allProducts, onClose }) {
     })
   }, [item, allProducts])
 
+  // DINAMIK NARX HISOBLASH
+  const displayPrice = useMemo(() => {
+    const basePrice = item?.dprice ? parseFloat(item.dprice) : 0
+    let modifiersTotal = 0
+
+    Object.keys(selectedModifiers).forEach((groupSku) => {
+      const group = modifierGroups.find(g => g.sku === groupSku)
+      if (group) {
+        Object.entries(selectedModifiers[groupSku]).forEach(([itemId, qty]) => {
+          const modifier = group.items.find(m => m.itemId === itemId)
+          if (modifier) {
+            modifiersTotal += (modifier.price * qty)
+          }
+        })
+      }
+    })
+    return basePrice + modifiersTotal
+  }, [item, selectedModifiers, modifierGroups])
+
   // AVTOMATIK TANLANGAN MODIFIKATORLARNI YUKLASH
   useEffect(() => {
     const initialSelection = {}
@@ -6801,9 +7167,6 @@ export default function ProductModal({ item, cls, allProducts, onClose }) {
       if (Object.keys(defaults).length > 0) initialSelection[group.sku] = defaults
     })
     setSelectedModifiers(initialSelection)
-
-    // Agar birinchi guruh allaqachon to'la bo'lsa (va u radio bo'lmasa), keyingisiga o'tmay turaveradi
-    // Lekin Savatga qo'shish tugmasi isComboReady orqali tekshiriladi
     setCurrentStep(0)
   }, [item?.id, modifierGroups])
 
@@ -6854,8 +7217,7 @@ export default function ProductModal({ item, cls, allProducts, onClose }) {
       const sel = selectedModifiers[g.sku] || {}
       g.items.forEach(m => { if (sel[m.itemId]) modList.push({ name: m.name, qty: sel[m.itemId], price: m.price }) })
     })
-    const totalPrice = (item?.dprice ? parseFloat(item.dprice) : 0) + modList.reduce((a, b) => a + (b.price * b.qty), 0)
-    dispatch(addToCartAction({ ...item, id: `${item.id}_${Date.now()}`, originalId: item.id, dprice: String(totalPrice), selectedModsList: modList, quantity: 1 }))
+    dispatch(addToCartAction({ ...item, id: `${item.id}_${Date.now()}`, originalId: item.id, dprice: String(displayPrice), selectedModsList: modList, quantity: 1 }))
     flyToCart(mainImgRef.current); if (onClose) onClose()
   }
 
@@ -6876,7 +7238,8 @@ export default function ProductModal({ item, cls, allProducts, onClose }) {
         <Typography className={cls.modalDescription} dangerouslySetInnerHTML={{ __html: item?.desc }} />
 
         <Box className={cls.modalFooter}>
-          <Typography className={cls.modalPriceGreen}>{formatPrice(item?.dprice)}</Typography>
+          {/* DISPLAYPRICE ISHLATILDI */}
+          <Typography className={cls.modalPriceGreen}>{formatPrice(displayPrice)}</Typography>
           <button
             className={`${cls.productButton} ${isSpecialCategory && !isComboReady ? cls.productButtonDisabled : ''}`}
             onClick={isSpecialCategory ? handleAddComboToCart : () => { dispatch(addToCartAction(item)); flyToCart(mainImgRef.current); onClose(); }}
