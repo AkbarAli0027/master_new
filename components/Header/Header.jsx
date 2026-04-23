@@ -3117,7 +3117,7 @@ function MobileLoginSheet({ open, onClose }) {
     if (open && token) {
       requestV2.get('/service/client-info')
         .then(res => setClient(res.data))
-        .catch(() => {})
+        .catch(() => { })
     }
   }, [open, token])
 
@@ -3574,6 +3574,10 @@ function BottomNav({ onProfileClick, token, locale }) {
             )}
           </button>
         ))}
+      </div>
+
+      <div>
+        <p></p>
       </div>
     </nav>
   )

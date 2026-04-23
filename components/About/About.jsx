@@ -265,6 +265,7 @@ function About({ instructions }) {
               </h2>
             </Box>
 
+
           ))}
         </Box>
       </Container >

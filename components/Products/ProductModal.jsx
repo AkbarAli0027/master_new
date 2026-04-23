@@ -2780,6 +2780,1342 @@
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// import { Box, Typography, IconButton } from '@mui/material'
+// import Image from 'next/image'
+// import { useMemo, useRef, useState, useCallback, useEffect, memo } from 'react'
+// import { useDispatch, useSelector } from 'react-redux'
+// import { btnText } from '../../mock/menu'
+// import { useRouter } from 'next/router'
+// import {
+//   addToCartAction,
+//   reduceCartItemQuantityAction,
+//   removeFromCartAction,
+// } from '../../store/actions/cartActions/cartActions'
+// import { numberToPrice } from '../../utils/numberToPrice'
+// import { MinusIcon, PlusIcon } from '../Icons'
+// import dynamicImageLink from '../../utils/dynamicImageLink'
+
+// // ─── Narx formatlash ─────────────────────────────────────────────────────────
+// function formatPrice(price) {
+//   if (!price && price !== 0) return '0'
+//   const num = Math.round(parseFloat(price))
+//   if (isNaN(num)) return '0'
+//   return numberToPrice(String(num))
+// }
+
+// // ─── Savatga uchish animatsiyasi ──────────────────────────────────────────────
+// function flyToCart(imgEl) {
+//   const cartButton = document.getElementById('cartButton')
+//   if (!cartButton || !imgEl) return
+//   const imgRect = imgEl.getBoundingClientRect()
+//   const cartRect = cartButton.getBoundingClientRect()
+//   const clone = document.createElement('img')
+//   clone.src = imgEl.src
+//   clone.style.cssText = `
+//     position:fixed;z-index:99999;pointer-events:none;
+//     border-radius:50%;object-fit:contain;background:#fff;
+//     box-shadow:0 4px 20px rgba(0,0,0,0.2);
+//     width:${imgRect.width}px;height:${imgRect.height}px;
+//     top:${imgRect.top}px;left:${imgRect.left}px;
+//     opacity:1;transition:none;
+//   `
+//   document.body.appendChild(clone)
+//   requestAnimationFrame(() =>
+//     requestAnimationFrame(() => {
+//       const toX = cartRect.left + cartRect.width / 2 - imgRect.left - imgRect.width / 2
+//       const toY = cartRect.top + cartRect.height / 2 - imgRect.top - imgRect.height / 2
+//       clone.style.transition =
+//         'transform 0.7s cubic-bezier(0.25,0.46,0.45,0.94),opacity 0.6s ease'
+//       clone.style.transform = `translate(${toX}px,${toY}px) scale(0.12)`
+//       clone.style.opacity = '0'
+//     })
+//   )
+//   setTimeout(() => {
+//     clone.remove()
+//     cartButton.style.transition = 'transform 0.12s ease'
+//     cartButton.style.transform = 'scale(1.2)'
+//     setTimeout(() => { cartButton.style.transform = 'scale(1)' }, 130)
+//   }, 720)
+// }
+
+// // ─── ModifierCard — memo bilan, faqat o'zi o'zgarganda render ─────────────────
+// const ModifierCard = memo(
+//   ({ group, mod, selectedModifiers, isYasaCombo, cls, onToggle, onChangeQty }) => {
+//     const groupSel = selectedModifiers[group.sku] || {}
+//     const qty = groupSel[mod.itemId] || 0
+//     const isSelected = qty > 0
+//     const totalInGroup = Object.values(groupSel).reduce((s, v) => s + v, 0)
+
+//     const isRadio = group.groupMax === 1
+//     const isDefault = mod.itemDefault > 0
+
+//     const canAdd = isRadio
+//       ? true
+//       : isYasaCombo
+//       ? totalInGroup < 5
+//       : totalInGroup < group.groupMax && (mod.itemMax === 0 || qty < mod.itemMax)
+
+//     return (
+//       <Box
+//         className={`${cls.modifierCard} ${isSelected ? cls.modifierCardSelected : ''}`}
+//         onClick={() => {
+//           if (isDefault) return
+//           if (isRadio) {
+//             onToggle(group.sku, mod.itemId)
+//           } else if (canAdd) {
+//             onChangeQty(group.sku, mod.itemId, 1, group.groupMax, mod.itemMax)
+//           }
+//         }}
+//         style={{ cursor: isDefault ? 'default' : 'pointer' }}
+//       >
+//         <div className={cls.modCardImg}>
+//           {mod.dlvimg ? (
+//             <Image
+//               loader={() => dynamicImageLink(mod.dlvimg)}
+//               src={dynamicImageLink(mod.dlvimg)}
+//               alt={mod.name}
+//               width={64}
+//               height={64}
+//               unoptimized
+//               style={{ objectFit: 'contain', width: '100%', height: '100%' }}
+//             />
+//           ) : (
+//             <span style={{ fontSize: 28 }}>🍽️</span>
+//           )}
+//         </div>
+
+//         <Box
+//           className={cls.modCardInfo}
+//           style={{ justifyContent: 'center', alignItems: 'center', textAlign: 'center' }}
+//         >
+//           <Typography className={cls.modCardTitle} style={{ textAlign: 'center' }}>
+//             {mod.name}
+//           </Typography>
+//           {mod.itemMin > 0 && !isDefault && (
+//             <Typography className={cls.modCardMinHint}>min: {mod.itemMin} ta</Typography>
+//           )}
+//           {!isDefault && mod.price > 0 && (
+//             <Typography className={cls.modCardPrice}>+{formatPrice(mod.price)} </Typography>
+//           )}
+//         </Box>
+
+//         {isDefault ? (
+//           <div
+//             style={{
+//               width: 28, height: 28, borderRadius: '50%',
+//               background: '#007855', flexShrink: 0,
+//               display: 'flex', alignItems: 'center', justifyContent: 'center',
+//             }}
+//           >
+//             <svg width="14" height="11" viewBox="0 0 14 11" fill="none">
+//               <path d="M1 5L5 9L13 1" stroke="#fff" strokeWidth="2"
+//                 strokeLinecap="round" strokeLinejoin="round" />
+//             </svg>
+//           </div>
+//         ) : isRadio ? (
+//           <div className={`${cls.modRadio} ${isSelected ? cls.modRadioActive : ''}`}>
+//             {isSelected && <div className={cls.modRadioInner} />}
+//           </div>
+//         ) : (
+//           <div className={cls.modCounter} onClick={(e) => e.stopPropagation()}>
+//             {isSelected ? (
+//               <>
+//                 <button
+//                   className={cls.modCounterBtn}
+//                   onClick={(e) => {
+//                     e.stopPropagation()
+//                     onChangeQty(group.sku, mod.itemId, -1, group.groupMax, mod.itemMax)
+//                   }}
+//                 >−</button>
+//                 <span className={cls.modCounterVal}>{qty}</span>
+//                 <button
+//                   className={`${cls.modCounterBtn} ${!canAdd ? cls.modCounterBtnDisabled : ''}`}
+//                   onClick={(e) => {
+//                     e.stopPropagation()
+//                     if (canAdd) onChangeQty(group.sku, mod.itemId, 1, group.groupMax, mod.itemMax)
+//                   }}
+//                 >+</button>
+//               </>
+//             ) : (
+//               <button
+//                 className={`${cls.modAddBtn} ${!canAdd ? cls.modAddBtnDisabled : ''}`}
+//                 onClick={(e) => {
+//                   e.stopPropagation()
+//                   if (canAdd) onChangeQty(group.sku, mod.itemId, 1, group.groupMax, mod.itemMax)
+//                 }}
+//               >+</button>
+//             )}
+//           </div>
+//         )}
+//       </Box>
+//     )
+//   },
+//   (prev, next) => {
+//     const prevGroupSel = prev.selectedModifiers[prev.group.sku] || {}
+//     const nextGroupSel = next.selectedModifiers[next.group.sku] || {}
+//     const prevQty = prevGroupSel[prev.mod.itemId] || 0
+//     const nextQty = nextGroupSel[next.mod.itemId] || 0
+//     const prevTotal = Object.values(prevGroupSel).reduce((s, v) => s + v, 0)
+//     const nextTotal = Object.values(nextGroupSel).reduce((s, v) => s + v, 0)
+//     return prevQty === nextQty && prevTotal === nextTotal
+//   }
+// )
+
+// // ─── GroupHeader — memo bilan ─────────────────────────────────────────────────
+// const GroupHeader = memo(
+//   ({ group, selectedModifiers, isYasaCombo, cls, getItemCount, getGroupCount }) => {
+//     const groupSel = selectedModifiers[group.sku] || {}
+//     const selected = Object.values(groupSel).reduce((s, v) => s + v, 0)
+//     const hasAllDefaults = group.items.every((mod) => mod.itemDefault > 0)
+
+//     const isFilled =
+//       hasAllDefaults ||
+//       (group.childHasOwn
+//         ? group.items.every(
+//             (m) =>
+//               m.itemDefault > 0 ||
+//               m.itemMin <= 0 ||
+//               getItemCount(group.sku, m.itemId) >= m.itemMin
+//           )
+//         : group.groupMin <= 0 || selected >= group.groupMin)
+
+//     const isRequired =
+//       !hasAllDefaults &&
+//       (group.groupMin > 0 ||
+//         (group.childHasOwn && group.items.some((m) => m.itemMin > 0 && m.itemDefault <= 0)))
+
+//     return (
+//       <Box className={cls.modGroupHeader}>
+//         <Typography className={cls.modHeading}>{group.name}</Typography>
+//         <Box style={{ display: 'flex', gap: 6, alignItems: 'center', flexWrap: 'wrap' }}>
+//           {group.groupMax === 1 && !hasAllDefaults && (
+//             <span className={`${cls.modBadge} ${isFilled ? cls.modBadgeDone : cls.modBadgeRequired}`}>
+//               {isFilled ? '✓ Tanlandi' : 'Birini tanlang'}
+//             </span>
+//           )}
+//           {hasAllDefaults && (
+//             <span className={`${cls.modBadge} ${cls.modBadgeDone}`}>✓ Tanlandi</span>
+//           )}
+//           {isYasaCombo && group.groupMax > 1 && (
+//             <span className={selected >= 5 ? `${cls.modBadge} ${cls.modBadgeDone}` : cls.modBadgeMax}>
+//               {selected}/5 ta
+//             </span>
+//           )}
+//           {!isYasaCombo && group.groupMax !== 1 && isRequired && (
+//             <span className={`${cls.modBadge} ${isFilled ? cls.modBadgeDone : cls.modBadgeRequired}`}>
+//               {isFilled
+//                 ? '✓ Tanlandi'
+//                 : group.childHasOwn
+//                 ? 'Majburiy'
+//                 : `${selected}/${group.groupMin} tanlang`}
+//             </span>
+//           )}
+//           {!isYasaCombo && !group.childHasOwn && group.groupMax > 1 && (
+//             <span className={cls.modBadgeMax}>{selected}/{group.groupMax} ta</span>
+//           )}
+//         </Box>
+//       </Box>
+//     )
+//   }
+// )
+
+// // ─── Asosiy komponent ─────────────────────────────────────────────────────────
+// export default function ProductModal({ item, cls, allProducts }) {
+//   const dispatch = useDispatch()
+//   const { locale } = useRouter()
+//   const { cartItems } = useSelector((s) => s.cart)
+//   const mainImgRef = useRef(null)
+
+//   const [selectedModifiers, setSelectedModifiers] = useState({})
+
+//   const isSpecialCategory = useMemo(() => item?.modifier_groups?.length > 0, [item])
+
+//   const isYasaCombo = useMemo(() => {
+//     const title = item?.title?.toLowerCase() || ''
+//     const sku = item?.sku?.toLowerCase() || ''
+//     return title.includes('яса') || title.includes('yasa') || sku.includes('yasa')
+//   }, [item])
+
+//   const modifierGroups = useMemo(() => {
+//     if (!item?.modifier_groups?.length) return []
+//     const flatFoods = allProducts?.flatMap((cat) => cat.foods || []) || []
+
+//     return item.modifier_groups.map((group) => {
+//       const groupMin = group.restrictions?.minQuantity ?? 0
+//       const groupMax = group.restrictions?.maxQuantity ?? 1
+//       const groupFree = group.restrictions?.freeQuantity ?? 0
+//       const childHasOwn = group.childModifiersHaveMinMaxRestrictions === true
+
+//       const items = (group.items || []).map((mod) => {
+//         const itemMin = mod.restrictions?.minQuantity ?? 0
+//         const itemMax = mod.restrictions?.maxQuantity ?? (groupMax === 1 ? 1 : 99)
+//         const itemFree = mod.restrictions?.freeQuantity ?? 0
+//         const itemDefault = mod.restrictions?.byDefault ?? 0
+
+//         const matched = flatFoods.find(
+//           (f) =>
+//             f.title?.toLowerCase().trim() === mod.name?.toLowerCase().trim() ||
+//             f.title?.toLowerCase().includes(mod.name?.toLowerCase().trim()) ||
+//             mod.name?.toLowerCase().includes(f.title?.toLowerCase().trim())
+//         )
+
+//         const rawPrice = mod.price && parseFloat(mod.price) > 0 ? parseFloat(mod.price) : 0
+
+//         return {
+//           itemId: mod.itemId || mod.sku,
+//           sku: mod.sku,
+//           name: mod.name,
+//           description: mod.description || '',
+//           dlvimg: mod.buttonImageUrl || matched?.dlvimg || matched?.img || '',
+//           price: rawPrice,
+//           itemMin, itemMax, itemFree, itemDefault, childHasOwn,
+//         }
+//       })
+
+//       return { sku: group.sku || group.name, name: group.name, groupMin, groupMax, groupFree, childHasOwn, items }
+//     })
+//   }, [item, allProducts])
+
+//   const defaultSelections = useMemo(() => {
+//     if (isYasaCombo) return {}
+//     const result = {}
+//     modifierGroups.forEach((group) => {
+//       group.items.forEach((mod) => {
+//         if (mod.itemDefault > 0) {
+//           if (!result[group.sku]) result[group.sku] = {}
+//           result[group.sku][mod.itemId] = mod.itemDefault
+//         }
+//       })
+//     })
+//     return result
+//   }, [modifierGroups, isYasaCombo])
+
+//   useEffect(() => {
+//     setSelectedModifiers(defaultSelections)
+//   }, [item?.id])
+
+//   const getGroupCount = useCallback(
+//     (groupSku) => {
+//       const g = selectedModifiers[groupSku] || {}
+//       return Object.values(g).reduce((s, v) => s + v, 0)
+//     },
+//     [selectedModifiers]
+//   )
+
+//   const getItemCount = useCallback(
+//     (groupSku, itemId) => (selectedModifiers[groupSku] || {})[itemId] || 0,
+//     [selectedModifiers]
+//   )
+
+//   const extraPrice = useMemo(() => {
+//     let total = 0
+//     modifierGroups.forEach((group) => {
+//       const groupSelections = selectedModifiers[group.sku] || {}
+//       let groupFreeLeft = group.groupFree
+//       group.items.forEach((mod) => {
+//         const qty = groupSelections[mod.itemId] || 0
+//         if (qty === 0 || mod.price === 0) return
+//         if (group.childHasOwn) {
+//           total += Math.max(0, qty - mod.itemFree) * mod.price
+//         } else {
+//           const freeForThis = Math.min(qty, Math.max(0, groupFreeLeft))
+//           groupFreeLeft -= freeForThis
+//           total += (qty - freeForThis) * mod.price
+//         }
+//       })
+//     })
+//     return total
+//   }, [selectedModifiers, modifierGroups])
+
+//   const basePrice = item?.dprice ? parseFloat(item.dprice) : 0
+//   const totalPrice = basePrice + extraPrice
+
+//   const isComboReady = useMemo(() => {
+//     if (!isSpecialCategory) return true
+//     return modifierGroups.every((group) => {
+//       const hasAllDefaults = group.items.every((mod) => mod.itemDefault > 0)
+//       if (hasAllDefaults) return true
+//       if (group.childHasOwn) {
+//         return group.items.every((mod) => {
+//           if (mod.itemDefault > 0 || mod.itemMin <= 0) return true
+//           return getItemCount(group.sku, mod.itemId) >= mod.itemMin
+//         })
+//       } else {
+//         if (group.groupMin <= 0) return true
+//         return getGroupCount(group.sku) >= group.groupMin
+//       }
+//     })
+//   }, [modifierGroups, getGroupCount, getItemCount, isSpecialCategory])
+
+//   const handleToggleItem = useCallback((groupSku, itemId) => {
+//     setSelectedModifiers((prev) => {
+//       const groupSel = { ...(prev[groupSku] || {}) }
+//       const currentQty = groupSel[itemId] || 0
+//       if (currentQty > 0) {
+//         const { [itemId]: _, ...rest } = groupSel
+//         return { ...prev, [groupSku]: rest }
+//       }
+//       return { ...prev, [groupSku]: { [itemId]: 1 } }
+//     })
+//   }, [])
+
+//   const handleChangeQty = useCallback(
+//     (groupSku, itemId, delta, groupMax, itemMax) => {
+//       setSelectedModifiers((prev) => {
+//         const groupSel = { ...(prev[groupSku] || {}) }
+//         const currentQty = groupSel[itemId] || 0
+//         const totalInGroup = Object.values(groupSel).reduce((s, v) => s + v, 0)
+//         const newQty = currentQty + delta
+
+//         if (newQty <= 0) {
+//           const { [itemId]: _, ...rest } = groupSel
+//           return { ...prev, [groupSku]: rest }
+//         }
+//         if (delta > 0 && groupMax > 1) {
+//           if (isYasaCombo && totalInGroup >= 5) return prev
+//           if (!isYasaCombo) {
+//             if (itemMax > 0 && newQty > itemMax) return prev
+//             if (totalInGroup >= groupMax) return prev
+//           }
+//         }
+//         return { ...prev, [groupSku]: { ...groupSel, [itemId]: newQty } }
+//       })
+//     },
+//     [isYasaCombo]
+//   )
+
+//   // ─── Cart item (modal orqali saqlangan narx bilan) ────────────────────────
+//   const cartItem = cartItems?.find((d) => d.id === item?.id)
+
+//   const handleAction = (e, action, product) => {
+//     e.stopPropagation()
+//     dispatch(action(product))
+//   }
+
+//   // ─── Birinchi marta savatga qo'shish ────────────────────────────────────────
+//   // totalPrice (base + modif narxlari) dprice sifatida saqlanadi
+//   const handleAddComboToCart = (e) => {
+//     e.stopPropagation()
+//     if (!isComboReady) return
+//     dispatch(addToCartAction({ ...item, dprice: String(Math.round(totalPrice)) }))
+//     flyToCart(mainImgRef.current)
+//   }
+
+//   const handleAddToCart = (e) => {
+//     e.stopPropagation()
+//     dispatch(addToCartAction(item))
+//     flyToCart(mainImgRef.current)
+//   }
+
+//   const handleAddRecomToCart = (e, recom, imgEl) => {
+//     e.stopPropagation()
+//     dispatch(addToCartAction(recom))
+//     flyToCart(imgEl)
+//   }
+
+//   const recommendations = useMemo(() => {
+//     if (!allProducts || isSpecialCategory) return []
+//     return allProducts
+//       ?.flatMap((cat) => cat.foods || [])
+//       ?.filter((f) => f.id !== item.id)
+//       ?.sort(() => 0.5 - Math.random())
+//       ?.slice(0, 4)
+//   }, [allProducts, item.id, isSpecialCategory])
+
+//   if (!item) return null
+
+//   return (
+//     <Box className={cls.modalSplitLayout}>
+
+//       {/* ── CHAP: Rasm ── */}
+//       <Box className={cls.modalLeftSticky}>
+//         <img
+//           ref={mainImgRef}
+//           src={dynamicImageLink(item?.dlvimg)}
+//           alt={item?.title}
+//           style={{ width: '100%', maxWidth: 400, height: 'auto', objectFit: 'contain' }}
+//         />
+//       </Box>
+
+//       {/* ── O'NG: Scroll kontent ── */}
+//       <Box className={cls.modalRightScroll}>
+
+//         <Typography className={cls.modalTitle} variant="h4">
+//           {item?.title}
+//         </Typography>
+//         <Typography
+//           className={cls.modalDescription}
+//           dangerouslySetInnerHTML={{ __html: item?.desc }}
+//         />
+
+//         {/* ── Narx + Tugma ── */}
+//         <Box className={cls.modalFooter}>
+//           <Box>
+//             <Typography className={cls.modalPriceGreen}>
+//               {/*
+//                 ✅ TUZATILDI:
+//                 - cartItem bor => saqlangan dprice ko'rsatiladi (modal orqali qo'shilgan narx)
+//                 - cartItem yo'q => hisoblangan totalPrice (base + tanlangan modiflar)
+//               */}
+//               {cartItem ? formatPrice(cartItem.dprice) : formatPrice(totalPrice)}
+//             </Typography>
+//           </Box>
+
+//           {isSpecialCategory ? (
+//             cartItem ? (
+//               <div className={cls.productCounter}>
+//                 <IconButton
+//                   onClick={(e) =>
+//                     cartItem.quantity === 1
+//                       ? handleAction(e, removeFromCartAction, item)
+//                       : handleAction(e, reduceCartItemQuantityAction, item)
+//                   }
+//                 >
+//                   <MinusIcon />
+//                 </IconButton>
+//                 <span>{cartItem.quantity}</span>
+//                 {/*
+//                   ✅ ASOSIY TUZATISH:
+//                   item emas — cartItem ishlatiladi
+//                   cartItem.dprice = modal orqali saqlangan totalPrice
+//                   Har safar + bosganda shu narx bilan qo'shiladi, ikki marta qo'shilmaydi
+//                 */}
+//                 <IconButton onClick={(e) => handleAction(e, addToCartAction, cartItem)}>
+//                   <PlusIcon />
+//                 </IconButton>
+//               </div>
+//             ) : (
+//               <button
+//                 className={`${cls.productButton} ${!isComboReady ? cls.productButtonDisabled : ''}`}
+//                 onClick={handleAddComboToCart}
+//                 disabled={!isComboReady}
+//               >
+//                 {!isComboReady ? 'Tanlang...' : btnText[locale]?.addToCart || 'Savatga'}
+//               </button>
+//             )  
+//           ) : cartItem ? (
+//             <div className={cls.productCounter}>
+//               <IconButton
+//                 onClick={(e) =>
+//                   cartItem.quantity === 1
+//                     ? handleAction(e, removeFromCartAction, item)
+//                     : handleAction(e, reduceCartItemQuantityAction, item)
+//                 }
+//               >
+//                 <MinusIcon />
+//               </IconButton>
+//               <span>{cartItem.quantity}</span>
+//               {/* ✅ Oddiy mahsulot uchun ham cartItem */}
+//               <IconButton onClick={(e) => handleAction(e, addToCartAction, cartItem)}>
+//                 <PlusIcon />
+//               </IconButton>
+//             </div>
+//           ) : (
+//             <button className={cls.productButton} onClick={handleAddToCart}>
+//               {btnText[locale]?.addToCart}
+//             </button>
+//           )}
+//         </Box>
+
+//         {/* ── Majburiy tanlash eslatmasi ── */}
+//         {isSpecialCategory && !isComboReady && (
+//           <Box className={cls.comboHint}>
+//             <span>⚠️</span>
+//             <Box style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+//               {modifierGroups.map((group) => {
+//                 const hasAllDefaults = group.items.every((m) => m.itemDefault > 0)
+//                 if (hasAllDefaults) return null
+//                 if (group.childHasOwn) {
+//                   const unmet = group.items.filter(
+//                     (m) => m.itemDefault <= 0 && m.itemMin > 0 && getItemCount(group.sku, m.itemId) < m.itemMin
+//                   )
+//                   if (!unmet.length) return null
+//                   return (
+//                     <span key={group.sku}>
+//                       <b>{group.name}:</b>{' '}
+//                       {unmet.map((m) => `"${m.name}" — ${m.itemMin} ta`).join(', ')}
+//                     </span>
+//                   )
+//                 } else {
+//                   if (group.groupMin <= 0) return null
+//                   const cnt = getGroupCount(group.sku)
+//                   if (cnt >= group.groupMin) return null
+//                   return (
+//                     <span key={group.sku}>
+//                       <b>{group.name}:</b> {cnt}/{group.groupMin} tanlang
+//                     </span>
+//                   )
+//                 }
+//               })}
+//             </Box>
+//           </Box>
+//         )}
+
+//         {/* ── MODIFIER GURUHLAR ── */}
+//         {isSpecialCategory && modifierGroups.length > 0 && (
+//           <Box className={cls.modifiersContainer}>
+//             {modifierGroups.map((group) => (
+//               <Box key={group.sku} className={cls.modSection}>
+//                 <GroupHeader
+//                   group={group}
+//                   selectedModifiers={selectedModifiers}
+//                   isYasaCombo={isYasaCombo}
+//                   cls={cls}
+//                   getItemCount={getItemCount}
+//                   getGroupCount={getGroupCount}
+//                 />
+//                 <Box className={cls.modGrid}>
+//                   {group.items.map((mod) => (
+//                     <ModifierCard
+//                       key={mod.itemId}
+//                       group={group}
+//                       mod={mod}
+//                       selectedModifiers={selectedModifiers}
+//                       isYasaCombo={isYasaCombo}
+//                       cls={cls}
+//                       onToggle={handleToggleItem}
+//                       onChangeQty={handleChangeQty}
+//                     />
+//                   ))}
+//                 </Box>
+//               </Box>
+//             ))}
+//           </Box>
+//         )}
+
+//         {/* ── TAVSIYALAR ── */}
+//         {!isSpecialCategory && (
+//           <Box className={cls.recomSection}>
+//             <Typography variant="h6" className={cls.recomHeading}>
+//               Sizga tavsiya etamiz
+//             </Typography>
+//             <Box className={cls.recomGrid}>
+//               {recommendations.map((recom) => {
+//                 const inCart = cartItems?.find((c) => c.id === recom.id)
+//                 let recomImgEl = null
+//                 return (
+//                   <Box key={recom.id} className={cls.recomCard}>
+//                     <Box className={cls.recomImgBox}>
+//                       <img
+//                         ref={(el) => { recomImgEl = el }}
+//                         src={dynamicImageLink(recom?.dlvimg)}
+//                         alt={recom.title}
+//                         style={{ width: 100, height: 85, objectFit: 'contain' }}
+//                       />
+//                     </Box>
+//                     <Typography className={cls.recomTitle}>{recom.title}</Typography>
+//                     <Typography className={cls.recomCardPrice}>
+//                       {recom?.dprice ? `${formatPrice(recom.dprice)}` : ''}
+//                     </Typography>
+//                     {inCart ? (
+//                       <div className={cls.recomCounterOutline}>
+//                         <IconButton
+//                           size="small"
+//                           onClick={(e) =>
+//                             inCart.quantity === 1
+//                               ? handleAction(e, removeFromCartAction, recom)
+//                               : handleAction(e, reduceCartItemQuantityAction, recom)
+//                           }
+//                         >
+//                           <MinusIcon />
+//                         </IconButton>
+//                         <span>{inCart.quantity}</span>
+//                         {/* ✅ inCart — saqlangan narx bilan */}
+//                         <IconButton size="small" onClick={(e) => handleAction(e, addToCartAction, inCart)}>
+//                           <PlusIcon />
+//                         </IconButton>
+//                       </div>
+//                     ) : (
+//                       <button
+//                         className={cls.recomAddBtn}
+//                         onClick={(e) => handleAddRecomToCart(e, recom, recomImgEl)}
+//                       >
+//                         + Qo'shish
+//                       </button>
+//                     )}
+//                   </Box>
+//                 )
+//               })}
+//             </Box>
+//           </Box>
+//         )}
+
+//       </Box>
+//     </Box>
+//   )
+// }
+
+// import { Box, Typography, IconButton } from '@mui/material'
+// import Image from 'next/image'
+// import { useMemo, useRef, useState, useCallback, useEffect, memo } from 'react'
+// import { useDispatch, useSelector } from 'react-redux'
+// import { btnText } from '../../mock/menu'
+// import { useRouter } from 'next/router'
+// import {
+//   addToCartAction,
+//   reduceCartItemQuantityAction,
+//   removeFromCartAction,
+// } from '../../store/actions/cartActions/cartActions'
+// import { numberToPrice } from '../../utils/numberToPrice'
+// import { MinusIcon, PlusIcon } from '../Icons'
+// import dynamicImageLink from '../../utils/dynamicImageLink'
+
+// // ─── Narx formatlash ─────────────────────────────────────────────────────────
+// function formatPrice(price) {
+//   if (!price && price !== 0) return '0'
+//   const num = Math.round(parseFloat(price))
+//   if (isNaN(num)) return '0'
+//   return numberToPrice(String(num))
+// }
+
+// // ─── Savatga uchish animatsiyasi ──────────────────────────────────────────────
+// function flyToCart(imgEl) {
+//   const cartButton = document.getElementById('cartButton')
+//   if (!cartButton || !imgEl) return
+//   const imgRect = imgEl.getBoundingClientRect()
+//   const cartRect = cartButton.getBoundingClientRect()
+//   const clone = document.createElement('img')
+//   clone.src = imgEl.src
+//   clone.style.cssText = `
+//     position:fixed;z-index:99999;pointer-events:none;
+//     border-radius:50%;object-fit:contain;background:#fff;
+//     box-shadow:0 4px 20px rgba(0,0,0,0.2);
+//     width:${imgRect.width}px;height:${imgRect.height}px;
+//     top:${imgRect.top}px;left:${imgRect.left}px;
+//     opacity:1;transition:none;
+//   `
+//   document.body.appendChild(clone)
+//   requestAnimationFrame(() =>
+//     requestAnimationFrame(() => {
+//       const toX = cartRect.left + cartRect.width / 2 - imgRect.left - imgRect.width / 2
+//       const toY = cartRect.top + cartRect.height / 2 - imgRect.top - imgRect.height / 2
+//       clone.style.transition =
+//         'transform 0.7s cubic-bezier(0.25,0.46,0.45,0.94),opacity 0.6s ease'
+//       clone.style.transform = `translate(${toX}px,${toY}px) scale(0.12)`
+//       clone.style.opacity = '0'
+//     })
+//   )
+//   setTimeout(() => {
+//     clone.remove()
+//     cartButton.style.transition = 'transform 0.12s ease'
+//     cartButton.style.transform = 'scale(1.2)'
+//     setTimeout(() => { cartButton.style.transform = 'scale(1)' }, 130)
+//   }, 720)
+// }
+
+// // ─── ModifierCard ─────────────────────────────────────────────────────────────
+// const ModifierCard = memo(
+//   ({ group, mod, selectedModifiers, isYasaCombo, cls, onToggle, onChangeQty }) => {
+//     const groupSel = selectedModifiers[group.sku] || {}
+//     const qty = groupSel[mod.itemId] || 0
+//     const isSelected = qty > 0
+//     const totalInGroup = Object.values(groupSel).reduce((s, v) => s + v, 0)
+
+//     const isRadio = group.groupMax === 1
+//     const isDefault = mod.itemDefault > 0
+
+//     const canAdd = isRadio
+//       ? true
+//       : isYasaCombo
+//         ? totalInGroup < 5
+//         : totalInGroup < group.groupMax && (mod.itemMax === 0 || qty < mod.itemMax)
+
+//     return (
+//       <Box
+//         className={`${cls.modifierCard} ${isSelected ? cls.modifierCardSelected : ''}`}
+//         onClick={() => {
+//           if (isDefault) return
+//           if (isRadio) {
+//             onToggle(group.sku, mod.itemId)
+//           } else if (canAdd) {
+//             onChangeQty(group.sku, mod.itemId, 1, group.groupMax, mod.itemMax)
+//           }
+//         }}
+//         style={{ cursor: isDefault ? 'default' : 'pointer' }}
+//       >
+//         <div className={cls.modCardImg}>
+//           {mod.dlvimg ? (
+//             <Image
+//               loader={() => dynamicImageLink(mod.dlvimg)}
+//               src={dynamicImageLink(mod.dlvimg)}
+//               alt={mod.name}
+//               width={64}
+//               height={64}
+//               unoptimized
+//               style={{ objectFit: 'contain', width: '100%', height: '100%' }}
+//             />
+//           ) : (
+//             <span style={{ fontSize: 28 }}>🍽️</span>
+//           )}
+//         </div>
+
+//         <Box
+//           className={cls.modCardInfo}
+//           style={{ justifyContent: 'center', alignItems: 'center', textAlign: 'center' }}
+//         >
+//           <Typography className={cls.modCardTitle} style={{ textAlign: 'center' }}>
+//             {mod.name}
+//           </Typography>
+//           {mod.itemMin > 0 && !isDefault && (
+//             <Typography className={cls.modCardMinHint}>min: {mod.itemMin} ta</Typography>
+//           )}
+//           {!isDefault && mod.price > 0 && (
+//             <Typography className={cls.modCardPrice}>+{formatPrice(mod.price)} </Typography>
+//           )}
+//         </Box>
+
+//         {isDefault ? (
+//           <div
+//             style={{
+//               width: 28, height: 28, borderRadius: '50%',
+//               background: '#007855', flexShrink: 0,
+//               display: 'flex', alignItems: 'center', justifyContent: 'center',
+//             }}
+//           >
+//             <svg width="14" height="11" viewBox="0 0 14 11" fill="none">
+//               <path d="M1 5L5 9L13 1" stroke="#fff" strokeWidth="2"
+//                 strokeLinecap="round" strokeLinejoin="round" />
+//             </svg>
+//           </div>
+//         ) : isRadio ? (
+//           <div className={`${cls.modRadio} ${isSelected ? cls.modRadioActive : ''}`}>
+//             {isSelected && <div className={cls.modRadioInner} />}
+//           </div>
+//         ) : (
+//           <div className={cls.modCounter} onClick={(e) => e.stopPropagation()}>
+//             {isSelected ? (
+//               <>
+//                 <button
+//                   className={cls.modCounterBtn}
+//                   onClick={(e) => {
+//                     e.stopPropagation()
+//                     onChangeQty(group.sku, mod.itemId, -1, group.groupMax, mod.itemMax)
+//                   }}
+//                 >−</button>
+//                 <span className={cls.modCounterVal}>{qty}</span>
+//                 <button
+//                   className={`${cls.modCounterBtn} ${!canAdd ? cls.modCounterBtnDisabled : ''}`}
+//                   onClick={(e) => {
+//                     e.stopPropagation()
+//                     if (canAdd) onChangeQty(group.sku, mod.itemId, 1, group.groupMax, mod.itemMax)
+//                   }}
+//                 >+</button>
+//               </>
+//             ) : (
+//               <button
+//                 className={`${cls.modAddBtn} ${!canAdd ? cls.modAddBtnDisabled : ''}`}
+//                 onClick={(e) => {
+//                   e.stopPropagation()
+//                   if (canAdd) onChangeQty(group.sku, mod.itemId, 1, group.groupMax, mod.itemMax)
+//                 }}
+//               >+</button>
+//             )}
+//           </div>
+//         )}
+//       </Box>
+//     )
+//   },
+//   (prev, next) => {
+//     const prevGroupSel = prev.selectedModifiers[prev.group.sku] || {}
+//     const nextGroupSel = next.selectedModifiers[next.group.sku] || {}
+//     const prevQty = prevGroupSel[prev.mod.itemId] || 0
+//     const nextQty = nextGroupSel[next.mod.itemId] || 0
+//     const prevTotal = Object.values(prevGroupSel).reduce((s, v) => s + v, 0)
+//     const nextTotal = Object.values(nextGroupSel).reduce((s, v) => s + v, 0)
+//     return prevQty === nextQty && prevTotal === nextTotal
+//   }
+// )
+
+// // ─── GroupHeader ──────────────────────────────────────────────────────────────
+// const GroupHeader = memo(
+//   ({ group, selectedModifiers, isYasaCombo, cls, getItemCount, getGroupCount }) => {
+//     const groupSel = selectedModifiers[group.sku] || {}
+//     const selected = Object.values(groupSel).reduce((s, v) => s + v, 0)
+//     const hasAllDefaults = group.items.every((mod) => mod.itemDefault > 0)
+
+//     const isFilled =
+//       hasAllDefaults ||
+//       (group.childHasOwn
+//         ? group.items.every(
+//           (m) =>
+//             m.itemDefault > 0 ||
+//             m.itemMin <= 0 ||
+//             getItemCount(group.sku, m.itemId) >= m.itemMin
+//         )
+//         : group.groupMin <= 0 || selected >= group.groupMin)
+
+//     const isRequired =
+//       !hasAllDefaults &&
+//       (group.groupMin > 0 ||
+//         (group.childHasOwn && group.items.some((m) => m.itemMin > 0 && m.itemDefault <= 0)))
+
+//     return (
+//       <Box className={cls.modGroupHeader}>
+//         <Typography className={cls.modHeading}>{group.name}</Typography>
+//         <Box style={{ display: 'flex', gap: 6, alignItems: 'center', flexWrap: 'wrap' }}>
+//           {group.groupMax === 1 && !hasAllDefaults && (
+//             <span className={`${cls.modBadge} ${isFilled ? cls.modBadgeDone : cls.modBadgeRequired}`}>
+//               {isFilled ? '✓ Tanlandi' : 'Birini tanlang'}
+//             </span>
+//           )}
+//           {hasAllDefaults && (
+//             <span className={`${cls.modBadge} ${cls.modBadgeDone}`}>✓ Tanlandi</span>
+//           )}
+//           {isYasaCombo && group.groupMax > 1 && (
+//             <span className={selected >= 5 ? `${cls.modBadge} ${cls.modBadgeDone}` : cls.modBadgeMax}>
+//               {selected}/5 ta
+//             </span>
+//           )}
+//           {!isYasaCombo && group.groupMax !== 1 && isRequired && (
+//             <span className={`${cls.modBadge} ${isFilled ? cls.modBadgeDone : cls.modBadgeRequired}`}>
+//               {isFilled
+//                 ? '✓ Tanlandi'
+//                 : group.childHasOwn
+//                   ? 'Majburiy'
+//                   : `${selected}/${group.groupMin} tanlang`}
+//             </span>
+//           )}
+//           {!isYasaCombo && !group.childHasOwn && group.groupMax > 1 && (
+//             <span className={cls.modBadgeMax}>{selected}/{group.groupMax} ta</span>
+//           )}
+//         </Box>
+//       </Box>
+//     )
+//   }
+// )
+
+// // ─── Asosiy komponent ─────────────────────────────────────────────────────────
+// // onClose — modal yopish callback
+// export default function ProductModal({ item, cls, allProducts, onClose }) {
+//   const dispatch = useDispatch()
+//   const { locale } = useRouter()
+//   const { cartItems } = useSelector((s) => s.cart)
+//   const mainImgRef = useRef(null)
+
+//   const [selectedModifiers, setSelectedModifiers] = useState({})
+
+//   const isSpecialCategory = useMemo(() => item?.modifier_groups?.length > 0, [item])
+
+//   const isYasaCombo = useMemo(() => {
+//     const title = item?.title?.toLowerCase() || ''
+//     const sku = item?.sku?.toLowerCase() || ''
+//     return title.includes('яса') || title.includes('yasa') || sku.includes('yasa')
+//   }, [item])
+
+//   const modifierGroups = useMemo(() => {
+//     if (!item?.modifier_groups?.length) return []
+//     const flatFoods = allProducts?.flatMap((cat) => cat.foods || []) || []
+
+//     return item.modifier_groups.map((group) => {
+//       const groupMin = group.restrictions?.minQuantity ?? 0
+//       const groupMax = group.restrictions?.maxQuantity ?? 1
+//       const groupFree = group.restrictions?.freeQuantity ?? 0
+//       const childHasOwn = group.childModifiersHaveMinMaxRestrictions === true
+
+//       const items = (group.items || []).map((mod) => {
+//         const itemMin = mod.restrictions?.minQuantity ?? 0
+//         const itemMax = mod.restrictions?.maxQuantity ?? (groupMax === 1 ? 1 : 99)
+//         const itemFree = mod.restrictions?.freeQuantity ?? 0
+//         const itemDefault = mod.restrictions?.byDefault ?? 0
+
+//         const matched = flatFoods.find(
+//           (f) =>
+//             f.title?.toLowerCase().trim() === mod.name?.toLowerCase().trim() ||
+//             f.title?.toLowerCase().includes(mod.name?.toLowerCase().trim()) ||
+//             mod.name?.toLowerCase().includes(f.title?.toLowerCase().trim())
+//         )
+
+//         const rawPrice = mod.price && parseFloat(mod.price) > 0 ? parseFloat(mod.price) : 0
+
+//         return {
+//           itemId: mod.itemId || mod.sku,
+//           sku: mod.sku,
+//           name: mod.name,
+//           description: mod.description || '',
+//           dlvimg: mod.buttonImageUrl || matched?.dlvimg || matched?.img || '',
+//           price: rawPrice,
+//           itemMin, itemMax, itemFree, itemDefault, childHasOwn,
+//         }
+//       })
+
+//       return { sku: group.sku || group.name, name: group.name, groupMin, groupMax, groupFree, childHasOwn, items }
+//     })
+//   }, [item, allProducts])
+
+//   const defaultSelections = useMemo(() => {
+//     if (isYasaCombo) return {}
+//     const result = {}
+//     modifierGroups.forEach((group) => {
+//       group.items.forEach((mod) => {
+//         if (mod.itemDefault > 0) {
+//           if (!result[group.sku]) result[group.sku] = {}
+//           result[group.sku][mod.itemId] = mod.itemDefault
+//         }
+//       })
+//     })
+//     return result
+//   }, [modifierGroups, isYasaCombo])
+
+//   useEffect(() => {
+//     setSelectedModifiers(defaultSelections)
+//   }, [item?.id])
+
+//   const getGroupCount = useCallback(
+//     (groupSku) => {
+//       const g = selectedModifiers[groupSku] || {}
+//       return Object.values(g).reduce((s, v) => s + v, 0)
+//     },
+//     [selectedModifiers]
+//   )
+
+//   const getItemCount = useCallback(
+//     (groupSku, itemId) => (selectedModifiers[groupSku] || {})[itemId] || 0,
+//     [selectedModifiers]
+//   )
+
+//   const extraPrice = useMemo(() => {
+//     let total = 0
+//     modifierGroups.forEach((group) => {
+//       const groupSelections = selectedModifiers[group.sku] || {}
+//       let groupFreeLeft = group.groupFree
+//       group.items.forEach((mod) => {
+//         const qty = groupSelections[mod.itemId] || 0
+//         if (qty === 0 || mod.price === 0) return
+//         if (group.childHasOwn) {
+//           total += Math.max(0, qty - mod.itemFree) * mod.price
+//         } else {
+//           const freeForThis = Math.min(qty, Math.max(0, groupFreeLeft))
+//           groupFreeLeft -= freeForThis
+//           total += (qty - freeForThis) * mod.price
+//         }
+//       })
+//     })
+//     return total
+//   }, [selectedModifiers, modifierGroups])
+
+//   const basePrice = item?.dprice ? parseFloat(item.dprice) : 0
+//   const totalPrice = basePrice + extraPrice
+
+//   const isComboReady = useMemo(() => {
+//     if (!isSpecialCategory) return true
+//     return modifierGroups.every((group) => {
+//       const hasAllDefaults = group.items.every((mod) => mod.itemDefault > 0)
+//       if (hasAllDefaults) return true
+//       if (group.childHasOwn) {
+//         return group.items.every((mod) => {
+//           if (mod.itemDefault > 0 || mod.itemMin <= 0) return true
+//           return getItemCount(group.sku, mod.itemId) >= mod.itemMin
+//         })
+//       } else {
+//         if (group.groupMin <= 0) return true
+//         return getGroupCount(group.sku) >= group.groupMin
+//       }
+//     })
+//   }, [modifierGroups, getGroupCount, getItemCount, isSpecialCategory])
+
+//   const handleToggleItem = useCallback((groupSku, itemId) => {
+//     setSelectedModifiers((prev) => {
+//       const groupSel = { ...(prev[groupSku] || {}) }
+//       const currentQty = groupSel[itemId] || 0
+//       if (currentQty > 0) {
+//         const { [itemId]: _, ...rest } = groupSel
+//         return { ...prev, [groupSku]: rest }
+//       }
+//       return { ...prev, [groupSku]: { [itemId]: 1 } }
+//     })
+//   }, [])
+
+//   const handleChangeQty = useCallback(
+//     (groupSku, itemId, delta, groupMax, itemMax) => {
+//       setSelectedModifiers((prev) => {
+//         const groupSel = { ...(prev[groupSku] || {}) }
+//         const currentQty = groupSel[itemId] || 0
+//         const totalInGroup = Object.values(groupSel).reduce((s, v) => s + v, 0)
+//         const newQty = currentQty + delta
+
+//         if (newQty <= 0) {
+//           const { [itemId]: _, ...rest } = groupSel
+//           return { ...prev, [groupSku]: rest }
+//         }
+//         if (delta > 0 && groupMax > 1) {
+//           if (isYasaCombo && totalInGroup >= 5) return prev
+//           if (!isYasaCombo) {
+//             if (itemMax > 0 && newQty > itemMax) return prev
+//             if (totalInGroup >= groupMax) return prev
+//           }
+//         }
+//         return { ...prev, [groupSku]: { ...groupSel, [itemId]: newQty } }
+//       })
+//     },
+//     [isYasaCombo]
+//   )
+
+//   // ─── Tanlangan modifikatorlar ro'yxatini yasash ───────────────────────────
+//   // Har bir modifier nomi + qty ni qaytaradi
+//   const buildSelectedModifiersList = useCallback(() => {
+//     const result = []
+//     modifierGroups.forEach((group) => {
+//       const groupSel = selectedModifiers[group.sku] || {}
+//       group.items.forEach((mod) => {
+//         const qty = groupSel[mod.itemId] || 0
+//         if (qty > 0 && mod.itemDefault <= 0) {
+//           result.push({ name: mod.name, qty, price: mod.price })
+//         }
+//       })
+//     })
+//     return result
+//   }, [modifierGroups, selectedModifiers])
+
+//   // ─── Savatga qo'shish — YANGI INSTANCE ────────────────────────────────────
+//   // Har safar Savatga bosganda YANGI unikal id bilan alohida instance qo'shiladi
+//   // selectedModifiers nomi ro'yxati ham saqlanadi (basket'da ko'rsatish uchun)
+//   const handleAddComboToCart = (e) => {
+//     e.stopPropagation()
+//     if (!isComboReady) return
+
+//     const selectedModList = buildSelectedModifiersList()
+
+//     // Unikal instance id — har bir "Savatga" bosganda yangi
+//     const instanceId = `${item.id}_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`
+
+//     const cartEntry = {
+//       ...item,
+//       // instanceId orqali har bir set alohida karta bo'lib turadi
+//       id: instanceId,
+//       // Asl mahsulot id ni saqlaymiz (guruplash va matching uchun)
+//       originalId: item.id,
+//       dprice: String(Math.round(totalPrice)),
+//       // Basket'da ko'rsatish uchun tanlangan modifikatorlar
+//       selectedModsList: selectedModList,
+//       // quantity 1 dan boshlanadi
+//       quantity: 1,
+//     }
+
+//     dispatch(addToCartAction(cartEntry))
+//     flyToCart(mainImgRef.current)
+
+//     // ✅ Modalni yopish — har safar "Savatga" bosgandan keyin yopiladi
+//     if (onClose) onClose()
+//   }
+
+//   const handleAddToCart = (e) => {
+//     e.stopPropagation()
+//     dispatch(addToCartAction(item))
+//     flyToCart(mainImgRef.current)
+//     if (onClose) onClose()
+//   }
+
+//   const handleAddRecomToCart = (e, recom, imgEl) => {
+//     e.stopPropagation()
+//     dispatch(addToCartAction(recom))
+//     flyToCart(imgEl)
+//   }
+
+//   const recommendations = useMemo(() => {
+//     if (!allProducts || isSpecialCategory) return []
+//     return allProducts
+//       ?.flatMap((cat) => cat.foods || [])
+//       ?.filter((f) => f.id !== item.id)
+//       ?.sort(() => 0.5 - Math.random())
+//       ?.slice(0, 4)
+//   }, [allProducts, item.id, isSpecialCategory])
+
+//   if (!item) return null
+
+//   return (
+//     <Box className={cls.modalSplitLayout}>
+
+//       {/* ── CHAP: Rasm ── */}
+//       <Box className={cls.modalLeftSticky}>
+//         <img
+//           ref={mainImgRef}
+//           src={dynamicImageLink(item?.dlvimg)}
+//           alt={item?.title}
+//           style={{ width: '100%', maxWidth: 400, height: 'auto', objectFit: 'contain' }}
+//         />
+//       </Box>
+
+//       {/* ── O'NG: Scroll kontent ── */}
+//       <Box className={cls.modalRightScroll}>
+
+//         <Typography className={cls.modalTitle} variant="h4">
+//           {item?.title}
+//         </Typography>
+//         <Typography
+//           className={cls.modalDescription}
+//           dangerouslySetInnerHTML={{ __html: item?.desc }}
+//         />
+
+//         {/* ── Narx + Tugma ── */}
+//         <Box className={cls.modalFooter}>
+//           <Box>
+//             <Typography className={cls.modalPriceGreen}>
+//               {formatPrice(totalPrice)}
+//             </Typography>
+//           </Box>
+
+//           {isSpecialCategory ? (
+//             // Special category — har safar "Savatga" bosganda yangi instance
+//             // Modal ichida counter YO'Q — faqat "Savatga" tugmasi
+//             <button
+//               className={`${cls.productButton} ${!isComboReady ? cls.productButtonDisabled : ''}`}
+//               onClick={handleAddComboToCart}
+//               disabled={!isComboReady}
+//             >
+//               {!isComboReady ? 'Tanlang...' : btnText[locale]?.addToCart || 'Savatga'}
+//             </button>
+//           ) : (
+//             <button className={cls.productButton} onClick={handleAddToCart}>
+//               {btnText[locale]?.addToCart}
+//             </button>
+//           )}
+//         </Box>
+
+//         {/* ── Majburiy tanlash eslatmasi ── */}
+//         {isSpecialCategory && !isComboReady && (
+//           <Box className={cls.comboHint}>
+//             <span>⚠️</span>
+//             <Box style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+//               {modifierGroups.map((group) => {
+//                 const hasAllDefaults = group.items.every((m) => m.itemDefault > 0)
+//                 if (hasAllDefaults) return null
+//                 if (group.childHasOwn) {
+//                   const unmet = group.items.filter(
+//                     (m) => m.itemDefault <= 0 && m.itemMin > 0 && getItemCount(group.sku, m.itemId) < m.itemMin
+//                   )
+//                   if (!unmet.length) return null
+//                   return (
+//                     <span key={group.sku}>
+//                       <b>{group.name}:</b>{' '}
+//                       {unmet.map((m) => `"${m.name}" — ${m.itemMin} ta`).join(', ')}
+//                     </span>
+//                   )
+//                 } else {
+//                   if (group.groupMin <= 0) return null
+//                   const cnt = getGroupCount(group.sku)
+//                   if (cnt >= group.groupMin) return null
+//                   return (
+//                     <span key={group.sku}>
+//                       <b>{group.name}:</b> {cnt}/{group.groupMin} tanlang
+//                     </span>
+//                   )
+//                 }
+//               })}
+//             </Box>
+//           </Box>
+//         )}
+
+//         {/* ── MODIFIER GURUHLAR ── */}
+//         {isSpecialCategory && modifierGroups.length > 0 && (
+//           <Box className={cls.modifiersContainer}>
+//             {modifierGroups.map((group) => (
+//               <Box key={group.sku} className={cls.modSection}>
+//                 <GroupHeader
+//                   group={group}
+//                   selectedModifiers={selectedModifiers}
+//                   isYasaCombo={isYasaCombo}
+//                   cls={cls}
+//                   getItemCount={getItemCount}
+//                   getGroupCount={getGroupCount}
+//                 />
+//                 <Box className={cls.modGrid}>
+//                   {group.items.map((mod) => (
+//                     <ModifierCard
+//                       key={mod.itemId}
+//                       group={group}
+//                       mod={mod}
+//                       selectedModifiers={selectedModifiers}
+//                       isYasaCombo={isYasaCombo}
+//                       cls={cls}
+//                       onToggle={handleToggleItem}
+//                       onChangeQty={handleChangeQty}
+//                     />
+//                   ))}
+//                 </Box>
+//               </Box>
+//             ))}
+//           </Box>
+//         )}
+
+//         {/* ── TAVSIYALAR ── */}
+//         {!isSpecialCategory && (
+//           <Box className={cls.recomSection}>
+//             <Typography variant="h6" className={cls.recomHeading}>
+//               Sizga tavsiya etamiz
+//             </Typography>
+//             <Box className={cls.recomGrid}>
+//               {recommendations.map((recom) => {
+//                 const inCart = cartItems?.find((c) => c.id === recom.id)
+//                 let recomImgEl = null
+//                 return (
+//                   <Box key={recom.id} className={cls.recomCard}>
+//                     <Box className={cls.recomImgBox}>
+//                       <img
+//                         ref={(el) => { recomImgEl = el }}
+//                         src={dynamicImageLink(recom?.dlvimg)}
+//                         alt={recom.title}
+//                         style={{ width: 100, height: 85, objectFit: 'contain' }}
+//                       />
+//                     </Box>
+//                     <Typography className={cls.recomTitle}>{recom.title}</Typography>
+//                     <Typography className={cls.recomCardPrice}>
+//                       {recom?.dprice ? `${formatPrice(recom.dprice)}` : ''}
+//                     </Typography>
+//                     {inCart ? (
+//                       <div className={cls.recomCounterOutline}>
+//                         <IconButton
+//                           size="small"
+//                           onClick={(e) =>
+//                             inCart.quantity === 1
+//                               ? dispatch(removeFromCartAction(recom))
+//                               : dispatch(reduceCartItemQuantityAction(recom))
+//                           }
+//                         >
+//                           <MinusIcon />
+//                         </IconButton>
+//                         <span>{inCart.quantity}</span>
+//                         <IconButton size="small" onClick={(e) => dispatch(addToCartAction(inCart))}>
+//                           <PlusIcon />
+//                         </IconButton>
+//                       </div>
+//                     ) : (
+//                       <button
+//                         className={cls.recomAddBtn}
+//                         onClick={(e) => handleAddRecomToCart(e, recom, recomImgEl)}
+//                       >
+//                         + Qo'shish
+//                       </button>
+//                     )}
+//                   </Box>
+//                 )
+//               })}
+//             </Box>
+//           </Box>
+//         )}
+
+//       </Box>
+//     </Box>
+//   )
+// }
+
+
+
+
+
 import { Box, Typography, IconButton } from '@mui/material'
 import Image from 'next/image'
 import { useMemo, useRef, useState, useCallback, useEffect, memo } from 'react'
@@ -2838,7 +4174,7 @@ function flyToCart(imgEl) {
   }, 720)
 }
 
-// ─── ModifierCard — memo bilan, faqat o'zi o'zgarganda render ─────────────────
+// ─── ModifierCard ─────────────────────────────────────────────────────────────
 const ModifierCard = memo(
   ({ group, mod, selectedModifiers, isYasaCombo, cls, onToggle, onChangeQty }) => {
     const groupSel = selectedModifiers[group.sku] || {}
@@ -2961,7 +4297,7 @@ const ModifierCard = memo(
   }
 )
 
-// ─── GroupHeader — memo bilan ─────────────────────────────────────────────────
+// ─── GroupHeader ──────────────────────────────────────────────────────────────
 const GroupHeader = memo(
   ({ group, selectedModifiers, isYasaCombo, cls, getItemCount, getGroupCount }) => {
     const groupSel = selectedModifiers[group.sku] || {}
@@ -3020,7 +4356,8 @@ const GroupHeader = memo(
 )
 
 // ─── Asosiy komponent ─────────────────────────────────────────────────────────
-export default function ProductModal({ item, cls, allProducts }) {
+// onClose — modal yopish callback
+export default function ProductModal({ item, cls, allProducts, onClose }) {
   const dispatch = useDispatch()
   const { locale } = useRouter()
   const { cartItems } = useSelector((s) => s.cart)
@@ -3184,27 +4521,59 @@ export default function ProductModal({ item, cls, allProducts }) {
     [isYasaCombo]
   )
 
-  // ─── Cart item (modal orqali saqlangan narx bilan) ────────────────────────
-  const cartItem = cartItems?.find((d) => d.id === item?.id)
+  // ─── Tanlangan modifikatorlar ro'yxatini yasash ───────────────────────────
+  // Har bir modifier nomi + qty ni qaytaradi
+  const buildSelectedModifiersList = useCallback(() => {
+    const result = []
+    modifierGroups.forEach((group) => {
+      const groupSel = selectedModifiers[group.sku] || {}
+      group.items.forEach((mod) => {
+        const qty = groupSel[mod.itemId] || 0
+        if (qty > 0) {
+          result.push({ name: mod.name, qty, price: mod.price })
+        }
+      })
+    })
+    return result
+  }, [modifierGroups, selectedModifiers])
 
-  const handleAction = (e, action, product) => {
-    e.stopPropagation()
-    dispatch(action(product))
-  }
-
-  // ─── Birinchi marta savatga qo'shish ────────────────────────────────────────
-  // totalPrice (base + modif narxlari) dprice sifatida saqlanadi
+  // ─── Savatga qo'shish — YANGI INSTANCE ────────────────────────────────────
+  // Har safar Savatga bosganda YANGI unikal id bilan alohida instance qo'shiladi
+  // selectedModifiers nomi ro'yxati ham saqlanadi (basket'da ko'rsatish uchun)
   const handleAddComboToCart = (e) => {
     e.stopPropagation()
     if (!isComboReady) return
-    dispatch(addToCartAction({ ...item, dprice: String(Math.round(totalPrice)) }))
+
+    const selectedModList = buildSelectedModifiersList()
+
+    // Unikal instance id — har bir "Savatga" bosganda yangi
+    const instanceId = `${item.id}_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`
+
+    const cartEntry = {
+      ...item,
+      // instanceId orqali har bir set alohida karta bo'lib turadi
+      id: instanceId,
+      // Asl mahsulot id ni saqlaymiz (guruplash va matching uchun)
+      originalId: item.id,
+      dprice: String(Math.round(totalPrice)),
+      // Basket'da ko'rsatish uchun tanlangan modifikatorlar
+      selectedModsList: selectedModList,
+      // quantity 1 dan boshlanadi
+      quantity: 1,
+    }
+
+    dispatch(addToCartAction(cartEntry))
     flyToCart(mainImgRef.current)
+
+    // ✅ Modalni yopish — har safar "Savatga" bosgandan keyin yopiladi
+    if (onClose) onClose()
   }
 
   const handleAddToCart = (e) => {
     e.stopPropagation()
     dispatch(addToCartAction(item))
     flyToCart(mainImgRef.current)
+    if (onClose) onClose()
   }
 
   const handleAddRecomToCart = (e, recom, imgEl) => {
@@ -3252,64 +4621,20 @@ export default function ProductModal({ item, cls, allProducts }) {
         <Box className={cls.modalFooter}>
           <Box>
             <Typography className={cls.modalPriceGreen}>
-              {/*
-                ✅ TUZATILDI:
-                - cartItem bor => saqlangan dprice ko'rsatiladi (modal orqali qo'shilgan narx)
-                - cartItem yo'q => hisoblangan totalPrice (base + tanlangan modiflar)
-              */}
-              {cartItem ? formatPrice(cartItem.dprice) : formatPrice(totalPrice)}
+              {formatPrice(totalPrice)}
             </Typography>
           </Box>
 
           {isSpecialCategory ? (
-            cartItem ? (
-              <div className={cls.productCounter}>
-                <IconButton
-                  onClick={(e) =>
-                    cartItem.quantity === 1
-                      ? handleAction(e, removeFromCartAction, item)
-                      : handleAction(e, reduceCartItemQuantityAction, item)
-                  }
-                >
-                  <MinusIcon />
-                </IconButton>
-                <span>{cartItem.quantity}</span>
-                {/*
-                  ✅ ASOSIY TUZATISH:
-                  item emas — cartItem ishlatiladi
-                  cartItem.dprice = modal orqali saqlangan totalPrice
-                  Har safar + bosganda shu narx bilan qo'shiladi, ikki marta qo'shilmaydi
-                */}
-                <IconButton onClick={(e) => handleAction(e, addToCartAction, cartItem)}>
-                  <PlusIcon />
-                </IconButton>
-              </div>
-            ) : (
-              <button
-                className={`${cls.productButton} ${!isComboReady ? cls.productButtonDisabled : ''}`}
-                onClick={handleAddComboToCart}
-                disabled={!isComboReady}
-              >
-                {!isComboReady ? 'Tanlang...' : btnText[locale]?.addToCart || 'Savatga'}
-              </button>
-            )
-          ) : cartItem ? (
-            <div className={cls.productCounter}>
-              <IconButton
-                onClick={(e) =>
-                  cartItem.quantity === 1
-                    ? handleAction(e, removeFromCartAction, item)
-                    : handleAction(e, reduceCartItemQuantityAction, item)
-                }
-              >
-                <MinusIcon />
-              </IconButton>
-              <span>{cartItem.quantity}</span>
-              {/* ✅ Oddiy mahsulot uchun ham cartItem */}
-              <IconButton onClick={(e) => handleAction(e, addToCartAction, cartItem)}>
-                <PlusIcon />
-              </IconButton>
-            </div>
+            // Special category — har safar "Savatga" bosganda yangi instance
+            // Modal ichida counter YO'Q — faqat "Savatga" tugmasi
+            <button
+              className={`${cls.productButton} ${!isComboReady ? cls.productButtonDisabled : ''}`}
+              onClick={handleAddComboToCart}
+              disabled={!isComboReady}
+            >
+              {!isComboReady ? 'Tanlang...' : btnText[locale]?.addToCart || 'Savatga'}
+            </button>
           ) : (
             <button className={cls.productButton} onClick={handleAddToCart}>
               {btnText[locale]?.addToCart}
@@ -3413,15 +4738,14 @@ export default function ProductModal({ item, cls, allProducts }) {
                           size="small"
                           onClick={(e) =>
                             inCart.quantity === 1
-                              ? handleAction(e, removeFromCartAction, recom)
-                              : handleAction(e, reduceCartItemQuantityAction, recom)
+                              ? dispatch(removeFromCartAction(recom))
+                              : dispatch(reduceCartItemQuantityAction(recom))
                           }
                         >
                           <MinusIcon />
                         </IconButton>
                         <span>{inCart.quantity}</span>
-                        {/* ✅ inCart — saqlangan narx bilan */}
-                        <IconButton size="small" onClick={(e) => handleAction(e, addToCartAction, inCart)}>
+                        <IconButton size="small" onClick={(e) => dispatch(addToCartAction(inCart))}>
                           <PlusIcon />
                         </IconButton>
                       </div>
@@ -3444,6 +4768,24 @@ export default function ProductModal({ item, cls, allProducts }) {
     </Box>
   )
 }
+
+
+
+
+// YENDI UI_@2
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
