@@ -548,7 +548,7 @@ export default function CheckoutInfo({
         </div>
 
         {/* Yetkazish vaqti badge */}
-        {time && (
+        {/* {time && (
           <div style={{
             display: 'inline-flex', alignItems: 'center', gap: 4,
             background: '#e8f5f0',
@@ -565,7 +565,7 @@ export default function CheckoutInfo({
             </svg>
             {ours > 0 ? `${ours} soat ${parseInt(timeCrop?.[1])} daqiqada yetkaziladi` : `${parseInt(timeCrop?.[1])} daqiqada yetkaziladi`}
           </div>
-        )}
+        )} */}
 
         {/* Qatorlar */}
         {rows.map((row, i) => (
