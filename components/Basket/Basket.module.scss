@@ -1,3 +1,4 @@
+
 // // $font-family: "Open Sans", sans-serif;
 
 // // .drawerPaper {
@@ -535,7 +536,6 @@ $font-family: "Open Sans", sans-serif;
 
   .closeIconButton {
     color: #000;
-
     svg {
       font-size: 30px;
     }
@@ -573,7 +573,6 @@ $font-family: "Open Sans", sans-serif;
   flex-grow: 1;
   overflow-y: auto;
   padding-bottom: 20px;
-
   &::-webkit-scrollbar {
     width: 0;
   }
@@ -593,7 +592,6 @@ $font-family: "Open Sans", sans-serif;
     right: 8px;
     z-index: 10;
     color: #999;
-
     &:hover {
       color: #ff0000;
     }
@@ -615,7 +613,6 @@ $font-family: "Open Sans", sans-serif;
   display: flex;
   align-items: center;
   justify-content: center;
-
   img {
     object-fit: contain;
   }
