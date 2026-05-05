@@ -1,60 +1,442 @@
-.title {
-  display: block;
+// .title {
+//   display: block;
+// }
+
+// .statusBox {
+//   display: block;
+// }
+// .statusBoxResponsive {
+//   display: none;
+// }
+// .maxWidthBox {
+//   width: 60%;
+// }
+
+// .verticalMargin {
+//   margin: 32px 0;
+// }
+
+// .orderDate {
+//   margin-left: 32px;
+// }
+// .mobileTitle {
+//   display: none;
+// }
+
+// @media (max-width: 1200px) {
+//   .title {
+//     display: none;
+//   }
+//   .verticalMargin {
+//     margin: 16px 0;
+//   }
+//   .maxWidthBox {
+//     width: 100%;
+//   }
+//   .statusBox {
+//     display: none;
+//   }
+//   .statusBoxResponsive {
+//     display: block;
+//   }
+//   .iconWrapper {
+//     padding: 8px 10px;
+//     background-color: #f6f8f9;
+//     border-radius: 50%;
+//     svg {
+//       vertical-align: middle;
+//     }
+//   }
+//   .orderDate {
+//     margin-left: 16px;
+//   }
+//   .mobileTitle {
+//     display: block;
+//   }
+//   .branchBox {
+//     box-shadow: inset 0px -1px 0px rgba(0, 0, 0, 0.08);
+//     margin-bottom: 16px;
+//   }
+// }
+
+
+
+
+// // // ─── Page layout ─────────────────────────────────────────────────────────────
+
+// // .title {
+// //   display: block;
+// //   font-size: 28px;
+// //   font-weight: 800;
+// //   letter-spacing: -0.4px;
+// // }
+
+// // .mobileTitle {
+// //   display: none;
+// //   margin-bottom: 16px;
+// //   padding-bottom: 16px;
+// //   border-bottom: 1px solid rgba(0, 0, 0, 0.07);
+// // }
+
+// // .verticalMargin {
+// //   margin: 32px 0;
+// // }
+
+// // .maxWidthBox {
+// //   width: 60%;
+// // }
+
+// // // ─── CardWrapper override ─────────────────────────────────────────────────────
+// // // CardWrapper has padding: 32px — we reset it so our sections control spacing
+// // .cardOverride {
+// //   padding: 0 !important;
+// //   overflow: hidden;
+// //   border-radius: 16px !important;
+// //   box-shadow: 0 2px 24px rgba(0, 0, 0, 0.07) !important;
+// // }
+
+// // // ─── Header ──────────────────────────────────────────────────────────────────
+
+// // .cardHeader {
+// //   display: flex;
+// //   align-items: center;
+// //   gap: 14px;
+// //   padding: 22px 28px;
+// //   background: linear-gradient(135deg, #d85a30 0%, #e87a50 100%);
+// // }
+
+// // .logoBox {
+// //   width: 48px;
+// //   height: 48px;
+// //   border-radius: 10px;
+// //   background: rgba(255, 255, 255, 0.18);
+// //   border: 1.5px solid rgba(255, 255, 255, 0.3);
+// //   display: flex;
+// //   align-items: center;
+// //   justify-content: center;
+// //   flex-shrink: 0;
+// // }
+
+// // .logoText {
+// //   color: #fff;
+// //   font-size: 10px;
+// //   font-weight: 800;
+// //   letter-spacing: 0.8px;
+// // }
+
+// // .headerTexts {
+// //   display: flex;
+// //   flex-direction: column;
+// //   gap: 3px;
+// // }
+
+// // .headerBranchName {
+// //   color: #fff;
+// //   font-size: 18px;
+// //   font-weight: 700;
+// //   letter-spacing: -0.3px;
+// //   line-height: 1.3;
+// // }
+
+// // .headerBranchSub {
+// //   color: rgba(255, 255, 255, 0.72);
+// //   font-size: 13px;
+// //   font-weight: 400;
+// // }
+
+// // // ─── Info block ───────────────────────────────────────────────────────────────
+
+// // .branchBox {
+// //   padding: 20px 28px;
+// // }
+
+// // .infoRow {
+// //   display: flex;
+// //   align-items: center;
+// //   justify-content: space-between;
+// //   gap: 16px;
+// //   padding: 6px 0;
+
+// //   @media (max-width: 576px) {
+// //     flex-direction: column;
+// //     align-items: flex-start;
+// //     gap: 6px;
+// //   }
+// // }
+
+// // .infoLeft {
+// //   display: flex;
+// //   align-items: center;
+// //   gap: 8px;
+// //   flex-shrink: 0;
+// // }
+
+// // .icon {
+// //   display: flex;
+// //   align-items: center;
+// //   color: #d85a30;
+// // }
+
+// // .infoLabel {
+// //   color: #888 !important;
+// //   font-size: 14px !important;
+// //   font-weight: 500 !important;
+// //   white-space: nowrap;
+// // }
+
+// // .infoValue {
+// //   font-size: 14px !important;
+// //   font-weight: 600 !important;
+// //   color: #1a1a1a !important;
+// //   text-align: right !important;
+
+// //   @media (max-width: 576px) {
+// //     text-align: left !important;
+// //     font-size: 13px !important;
+// //   }
+// // }
+
+// // .divider {
+// //   height: 1px;
+// //   background: rgba(0, 0, 0, 0.06);
+// //   margin: 12px 0;
+// // }
+
+// // // ─── Map ─────────────────────────────────────────────────────────────────────
+
+// // .mapWrapper {
+// //   border-top: 1px solid rgba(0, 0, 0, 0.07);
+// //   overflow: hidden;
+// // }
+
+// // // ─── Responsive ──────────────────────────────────────────────────────────────
+
+// // @media (max-width: 1200px) {
+// //   .title {
+// //     display: none;
+// //   }
+
+// //   .mobileTitle {
+// //     display: block;
+// //   }
+
+// //   .verticalMargin {
+// //     margin: 16px 0;
+// //   }
+
+// //   .maxWidthBox {
+// //     width: 100%;
+// //   }
+// // }
+
+// // @media (max-width: 768px) {
+// //   .cardHeader {
+// //     padding: 18px 20px;
+// //     gap: 12px;
+// //   }
+
+// //   .headerBranchName {
+// //     font-size: 16px;
+// //   }
+
+// //   .branchBox {
+// //     padding: 16px 20px;
+// //   }
+// // }
+
+// // @media (max-width: 575px) {
+// //   .cardHeader {
+// //     padding: 16px;
+// //   }
+
+// //   .branchBox {
+// //     padding: 14px 16px;
+// //   }
+// // }
+
+
+
+
+
+$green: #07bc0c;
+$green-dark: #059909;
+$green-light: #e6fbe6;
+$green-mid: #b3f0b4;
+
+.page {
+  padding: 32px 24px;
+  background: #f5f5f3;
+  min-height: 100vh;
+  font-family: 'Manrope', sans-serif;
 }
 
-.statusBox {
-  display: block;
-}
-.statusBoxResponsive {
-  display: none;
-}
-.maxWidthBox {
-  width: 60%;
+.pageTitle {
+  font-size: 28px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.5px;
+  margin-bottom: 24px !important;
+  color: #111;
 }
 
-.verticalMargin {
-  margin: 32px 0;
+.titleAccent {
+  color: $green;
 }
 
-.orderDate {
-  margin-left: 32px;
-}
-.mobileTitle {
-  display: none;
+.card {
+  background: #fff;
+  border-radius: 20px;
+  border: 1.5px solid $green-mid;
+  overflow: hidden;
+  box-shadow: 0 4px 32px rgba(7, 188, 12, 0.07);
+  max-width: 700px;
 }
 
-@media (max-width: 1200px) {
-  .title {
-    display: none;
+.cardHeader {
+  background: linear-gradient(110deg, $green 0%, #05d40a 100%);
+  padding: 24px 28px 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.headerIcon {
+  width: 48px;
+  height: 48px;
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.headerInfo {
+  h2 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #fff;
+    margin: 0;
   }
-  .verticalMargin {
-    margin: 16px 0;
+  p {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.75);
+    margin: 2px 0 0;
   }
-  .maxWidthBox {
+}
+
+.badge {
+  margin-left: auto;
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 30px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  white-space: nowrap;
+}
+
+.infoRows {
+  padding: 0 28px;
+}
+
+.infoRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 0;
+  border-bottom: 1px solid #f0f0ee;
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.infoLabel {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  min-width: 90px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: $green;
+  flex-shrink: 0;
+}
+
+.infoValue {
+  font-size: 15px;
+  font-weight: 600;
+  color: #111;
+  text-align: right;
+  line-height: 1.4;
+}
+
+.timeBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: $green-light;
+  border: 1px solid $green-mid;
+  color: $green-dark;
+  font-size: 15px;
+  font-weight: 700;
+  padding: 6px 16px;
+  border-radius: 30px;
+}
+
+.timeDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: $green;
+  animation: pulse 1.4s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.8); }
+}
+
+.mapContainer {
+  margin: 0 28px 28px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1.5px solid $green-mid;
+}
+
+@media (max-width: 768px) {
+  .page {
+    padding: 16px 12px;
+  }
+  .cardHeader {
+    padding: 16px;
+    flex-wrap: wrap;
+  }
+  .badge {
+    margin-left: 0;
     width: 100%;
+    text-align: center;
   }
-  .statusBox {
-    display: none;
+  .infoRows {
+    padding: 0 16px;
   }
-  .statusBoxResponsive {
-    display: block;
+  .mapContainer {
+    margin: 0 16px 16px;
   }
-  .iconWrapper {
-    padding: 8px 10px;
-    background-color: #f6f8f9;
-    border-radius: 50%;
-    svg {
-      vertical-align: middle;
-    }
+  .infoRow {
+    flex-direction: column;
+    gap: 6px;
   }
-  .orderDate {
-    margin-left: 16px;
-  }
-  .mobileTitle {
-    display: block;
-  }
-  .branchBox {
-    box-shadow: inset 0px -1px 0px rgba(0, 0, 0, 0.08);
-    margin-bottom: 16px;
+  .infoValue {
+    text-align: left;
   }
 }
