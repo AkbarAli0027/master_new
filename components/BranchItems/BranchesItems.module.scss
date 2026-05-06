@@ -1,93 +1,347 @@
+// .active {
+//   display: none;
+//   &:hover {
+//     svg {
+//       transform: translateX(20px);
+//     }
+//   }
+// }
+
+// .icon {
+//   display: flex;
+//   align-items: center;
+// }
+
+// .box {
+//   svg {
+//     transition: all 0.3s ease-out;
+//   }
+//   &:hover {
+//     .icon {
+//       transition: all 0.3s ease-out;
+//       svg {
+//         transform: translateX(12px);
+//       }
+//     }
+//   }
+// }
+
+// .boxWidth {
+//   width: 60%;
+//   margin-right: 8px;
+// }
+// .workingHoursBox {
+//   display: block;
+// }
+// .marginVertical {
+//   margin: 32px 0;
+// }
+// .branchBox {
+//   flex-basis: 70%;
+//   align-items: center;
+//   @media (max-width: 576px) {
+//     column-gap: 10px;
+//   }
+//   .title {
+//     @media (max-width: 576px) {
+//       font-size: 19px;
+//       line-height: 16px;
+//     }
+//   }
+//   .text {
+//     @media (max-width: 576px) {
+//       font-size: 14px;
+//       line-height: 18px;
+//     }
+//   }
+//   .imageBox {
+//     flex-shrink: 0;
+//     width: 95px;
+//     height: 95px;
+//     img {
+//       width: 100%;
+//       height: 100%;
+//       object-fit: cover;
+//     }
+//   }
+//   @media (max-width: 1200px) {
+//     flex-basis: 90%;
+//     .imageBox {
+//       width: 70px;
+//       height: 70px;
+//     }
+//   }
+//   @media (max-width: 576px) {
+//     flex-basis: 95%;
+//     // .imageBox {
+//     //   display: none;
+//     // }
+//   }
+// }
+
+// @media (max-width: 1200px) {
+//   .boxWidth {
+//     width: 100%;
+//     margin-right: 0;
+//   }
+//   .workingHoursBox {
+//     display: none;
+//   }
+//   .marginVertical {
+//     margin: 26px 0;
+//   }
+// }
+
+
+/* ─── BranchesItems.module.scss ─── */
+
+.root {
+  width: 100%;
+}
+
 .active {
   display: none;
-  &:hover {
-    svg {
-      transform: translateX(20px);
+}
+
+/* ─── Card ─── */
+.card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background: #ffffff;
+  border: 1px solid #e8e8e4;
+  border-radius: 16px;
+  padding: 18px 20px;
+  cursor: pointer;
+  overflow: hidden;
+  transition: border-color 0.22s ease, box-shadow 0.22s ease, transform 0.22s ease;
+  text-decoration: none;
+
+  &:hover,
+  &.cardHovered {
+    border-color: #1b6b4a;
+    box-shadow: 0 0 0 3px rgba(27, 107, 74, 0.1), 0 4px 20px rgba(0, 0, 0, 0.06);
+    transform: translateY(-2px);
+
+    .accentBar {
+      opacity: 1;
+      transform: scaleY(1);
+    }
+
+    .arrow {
+      transform: translateX(6px);
+      color: #1b6b4a;
+    }
+
+    .imageBox img {
+      transform: scale(1.04);
     }
   }
 }
 
-.icon {
+/* ─── Left accent bar ─── */
+.accentBar {
+  position: absolute;
+  left: 0;
+  top: 10%;
+  bottom: 10%;
+  width: 3px;
+  background: #1b6b4a;
+  border-radius: 0 3px 3px 0;
+  opacity: 0;
+  transform: scaleY(0.5);
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+/* ─── Image ─── */
+.imageBox {
+  flex-shrink: 0;
+  width: 68px;
+  height: 68px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #f2f2ee;
+
+  img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+  }
+}
+
+/* ─── Info ─── */
+.infoBox {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.branchName {
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  color: #111110 !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin: 0 !important;
+  line-height: 1.3 !important;
+}
+
+.branchAddress {
+  font-size: 13px !important;
+  color: #888780 !important;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin: 0 !important;
+}
+
+.pinIcon {
+  flex-shrink: 0;
+  color: #aaa;
   display: flex;
   align-items: center;
 }
 
-.box {
-  svg {
-    transition: all 0.3s ease-out;
-  }
-  &:hover {
-    .icon {
-      transition: all 0.3s ease-out;
-      svg {
-        transform: translateX(12px);
-      }
-    }
-  }
-}
-
-.boxWidth {
-  width: 60%;
-  margin-right: 8px;
-}
-.workingHoursBox {
-  display: block;
-}
-.marginVertical {
-  margin: 32px 0;
-}
-.branchBox {
-  flex-basis: 70%;
+/* ─── Status badge ─── */
+.statusBadge {
+  display: inline-flex;
   align-items: center;
-  @media (max-width: 576px) {
-    column-gap: 10px;
-  }
-  .title {
-    @media (max-width: 576px) {
-      font-size: 19px;
-      line-height: 16px;
-    }
-  }
-  .text {
-    @media (max-width: 576px) {
-      font-size: 14px;
-      line-height: 18px;
-    }
-  }
-  .imageBox {
-    flex-shrink: 0;
-    width: 95px;
-    height: 95px;
-    img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-  }
-  @media (max-width: 1200px) {
-    flex-basis: 90%;
-    .imageBox {
-      width: 70px;
-      height: 70px;
-    }
-  }
-  @media (max-width: 576px) {
-    flex-basis: 95%;
-    // .imageBox {
-    //   display: none;
-    // }
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 500;
+  padding: 3px 9px;
+  border-radius: 20px;
+  width: fit-content;
+  margin-top: 4px;
+
+}
+
+.open {
+  background: #eaf3de;
+  color: #3b6d11;
+
+  .dot {
+    background: #3b6d11;
   }
 }
 
-@media (max-width: 1200px) {
-  .boxWidth {
-    width: 100%;
-    margin-right: 0;
+.closed {
+  background: #fcebeb;
+  color: #a32d2d;
+
+  .dot {
+    background: #a32d2d;
   }
-  .workingHoursBox {
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* ─── Working hours ─── */
+.hoursBox {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.hoursLabel {
+  font-size: 11px !important;
+  color: #aaa8a0 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin: 0 !important;
+}
+
+.hoursValue {
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  color: #3a3a38 !important;
+  margin: 0 !important;
+}
+
+/* ─── Arrow ─── */
+.arrowBox {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #f5f5f2;
+  transition: background 0.22s ease;
+
+  .card:hover & {
+    background: rgba(27, 107, 74, 0.1);
+  }
+}
+
+.arrow {
+  color: #aaa;
+  transition: transform 0.22s ease, color 0.22s ease;
+}
+
+/* ─── Spacing between cards ─── */
+.marginVertical {
+  margin: 12px 0;
+
+  a {
+    text-decoration: none;
+  }
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 768px) {
+  .hoursBox {
     display: none;
   }
+
+  .card {
+    gap: 14px;
+    padding: 14px 16px;
+  }
+}
+
+@media (max-width: 576px) {
+  .imageBox {
+    width: 54px;
+    height: 54px;
+    border-radius: 10px;
+  }
+
+  .branchName {
+    font-size: 14px !important;
+  }
+
+  .branchAddress {
+    font-size: 12px !important;
+  }
+
+  .arrowBox {
+    width: 30px;
+    height: 30px;
+  }
+
+  .card {
+    gap: 12px;
+    padding: 12px 14px;
+  }
+
   .marginVertical {
-    margin: 26px 0;
+    margin: 8px 0;
   }
 }
