@@ -1,21 +1,98 @@
+// .wrapper {
+//   margin: 56px 0;
+// }
+
+// .title {
+//   display: block;
+// }
+
+// @media (max-width: 575px) {
+//   .title {
+//     display: none;
+//   }
+//   .wrapper {
+//     margin: 16px 0;
+//   }
+//   .btnWrapper {
+//     width: 100%;
+//     display: flex;
+//     justify-content: space-between;
+//   }
+// }
+
+
+
+/* ─── BranchMain.module.scss ─── */
+
+/* ─── BranchMain.module.scss ─── */
+
 .wrapper {
-  margin: 56px 0;
+  margin: 48px 0;
+}
+
+/* ─── Header ─── */
+.header {
+  margin-bottom: 20px;
 }
 
 .title {
   display: block;
 }
 
+.btnWrapper {
+  display: flex;
+  gap: 6px;
+}
+
+/* ─── Search ─── */
+.searchBox {
+  margin-bottom: 14px;
+
+  :global(.MuiOutlinedInput-root) {
+    border-radius: 12px;
+    background: #ffffff;
+    font-size: 14px;
+
+    :global(.MuiOutlinedInput-notchedOutline) {
+      border: 1px solid #e4e2dc;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    &:hover :global(.MuiOutlinedInput-notchedOutline) {
+      border-color: #c8c5bc;
+    }
+
+    &:global(.Mui-focused) :global(.MuiOutlinedInput-notchedOutline) {
+      border-color: #1b6b4a;
+      box-shadow: 0 0 0 3px rgba(27, 107, 74, 0.1);
+    }
+
+    :global(.MuiInputAdornment-root) {
+      color: #b5b2a8;
+    }
+  }
+}
+
+
+/* ─── Responsive ─── */
 @media (max-width: 575px) {
   .title {
     display: none;
   }
+
   .wrapper {
     margin: 16px 0;
   }
+
+  .header {
+    margin-bottom: 14px;
+  }
+
   .btnWrapper {
     width: 100%;
     display: flex;
     justify-content: space-between;
   }
+
+
 }

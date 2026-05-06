@@ -95,6 +95,264 @@
 
 /* ─── BranchesItems.module.scss ─── */
 
+// .root {
+//   width: 100%;
+// }
+
+// .active {
+//   display: none;
+// }
+
+// /* ─── Card ─── */
+// .card {
+//   position: relative;
+//   display: flex;
+//   align-items: center;
+//   gap: 20px;
+//   background: #ffffff;
+//   border: 1px solid #e8e8e4;
+//   border-radius: 16px;
+//   padding: 18px 20px;
+//   cursor: pointer;
+//   overflow: hidden;
+//   transition: border-color 0.22s ease, box-shadow 0.22s ease, transform 0.22s ease;
+//   text-decoration: none;
+
+//   &:hover,
+//   &.cardHovered {
+//     border-color: #1b6b4a;
+//     box-shadow: 0 0 0 3px rgba(27, 107, 74, 0.1), 0 4px 20px rgba(0, 0, 0, 0.06);
+//     transform: translateY(-2px);
+
+//     .accentBar {
+//       opacity: 1;
+//       transform: scaleY(1);
+//     }
+
+//     .arrow {
+//       transform: translateX(6px);
+//       color: #1b6b4a;
+//     }
+
+//     .imageBox img {
+//       transform: scale(1.04);
+//     }
+//   }
+// }
+
+// /* ─── Left accent bar ─── */
+// .accentBar {
+//   position: absolute;
+//   left: 0;
+//   top: 10%;
+//   bottom: 10%;
+//   width: 3px;
+//   background: #1b6b4a;
+//   border-radius: 0 3px 3px 0;
+//   opacity: 0;
+//   transform: scaleY(0.5);
+//   transition: opacity 0.22s ease, transform 0.22s ease;
+// }
+
+// /* ─── Image ─── */
+// .imageBox {
+//   flex-shrink: 0;
+//   width: 68px;
+//   height: 68px;
+//   border-radius: 12px;
+//   overflow: hidden;
+//   background: #f2f2ee;
+
+//   img {
+//     width: 100% !important;
+//     height: 100% !important;
+//     object-fit: cover;
+//     transition: transform 0.3s ease;
+//   }
+// }
+
+// /* ─── Info ─── */
+// .infoBox {
+//   flex: 1;
+//   min-width: 0;
+//   display: flex;
+//   flex-direction: column;
+//   gap: 4px;
+// }
+
+// .branchName {
+//   font-size: 16px !important;
+//   font-weight: 600 !important;
+//   color: #111110 !important;
+//   white-space: nowrap;
+//   overflow: hidden;
+//   text-overflow: ellipsis;
+//   margin: 0 !important;
+//   line-height: 1.3 !important;
+// }
+
+// .branchAddress {
+//   font-size: 13px !important;
+//   color: #888780 !important;
+//   display: flex;
+//   align-items: center;
+//   gap: 4px;
+//   white-space: nowrap;
+//   overflow: hidden;
+//   text-overflow: ellipsis;
+//   margin: 0 !important;
+// }
+
+// .pinIcon {
+//   flex-shrink: 0;
+//   color: #aaa;
+//   display: flex;
+//   align-items: center;
+// }
+
+// /* ─── Status badge ─── */
+// .statusBadge {
+//   display: inline-flex;
+//   align-items: center;
+//   gap: 5px;
+//   font-size: 11px;
+//   font-weight: 500;
+//   padding: 3px 9px;
+//   border-radius: 20px;
+//   width: fit-content;
+//   margin-top: 4px;
+
+// }
+
+// .open {
+//   background: #eaf3de;
+//   color: #3b6d11;
+
+//   .dot {
+//     background: #3b6d11;
+//   }
+// }
+
+// .closed {
+//   background: #fcebeb;
+//   color: #a32d2d;
+
+//   .dot {
+//     background: #a32d2d;
+//   }
+// }
+
+// .dot {
+//   width: 6px;
+//   height: 6px;
+//   border-radius: 50%;
+//   flex-shrink: 0;
+// }
+
+// /* ─── Working hours ─── */
+// .hoursBox {
+//   display: flex;
+//   flex-direction: column;
+//   align-items: flex-end;
+//   gap: 4px;
+//   flex-shrink: 0;
+// }
+
+// .hoursLabel {
+//   font-size: 11px !important;
+//   color: #aaa8a0 !important;
+//   text-transform: uppercase;
+//   letter-spacing: 0.05em;
+//   margin: 0 !important;
+// }
+
+// .hoursValue {
+//   font-size: 14px !important;
+//   font-weight: 600 !important;
+//   color: #3a3a38 !important;
+//   margin: 0 !important;
+// }
+
+// /* ─── Arrow ─── */
+// .arrowBox {
+//   flex-shrink: 0;
+//   display: flex;
+//   align-items: center;
+//   justify-content: center;
+//   width: 36px;
+//   height: 36px;
+//   border-radius: 50%;
+//   background: #f5f5f2;
+//   transition: background 0.22s ease;
+
+//   .card:hover & {
+//     background: rgba(27, 107, 74, 0.1);
+//   }
+// }
+
+// .arrow {
+//   color: #aaa;
+//   transition: transform 0.22s ease, color 0.22s ease;
+// }
+
+// /* ─── Spacing between cards ─── */
+// .marginVertical {
+//   margin: 12px 0;
+
+//   a {
+//     text-decoration: none;
+//   }
+// }
+
+// /* ─── Responsive ─── */
+// @media (max-width: 768px) {
+//   .hoursBox {
+//     display: none;
+//   }
+
+//   .card {
+//     gap: 14px;
+//     padding: 14px 16px;
+//   }
+// }
+
+// @media (max-width: 576px) {
+//   .imageBox {
+//     width: 54px;
+//     height: 54px;
+//     border-radius: 10px;
+//   }
+
+//   .branchName {
+//     font-size: 14px !important;
+//   }
+
+//   .branchAddress {
+//     font-size: 12px !important;
+//   }
+
+//   .arrowBox {
+//     width: 30px;
+//     height: 30px;
+//   }
+
+//   .card {
+//     gap: 12px;
+//     padding: 12px 14px;
+//   }
+
+//   .marginVertical {
+//     margin: 8px 0;
+//   }
+// }
+
+
+
+
+/* ─── BranchesItems.module.scss ─── */
+
+/* ─── BranchesItems.module.scss ─── */
+
 .root {
   width: 100%;
 }
@@ -103,25 +361,40 @@
   display: none;
 }
 
-/* ─── Card ─── */
+/* ─── Spacing between cards ─── */
+.marginVertical {
+  margin: 8px 0;
+
+  a {
+    text-decoration: none;
+  }
+}
+
+/* ════════════════════════════════
+   CARD
+════════════════════════════════ */
 .card {
   position: relative;
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 18px;
   background: #ffffff;
   border: 1px solid #e8e8e4;
   border-radius: 16px;
-  padding: 18px 20px;
+  padding: 16px 20px;
   cursor: pointer;
   overflow: hidden;
-  transition: border-color 0.22s ease, box-shadow 0.22s ease, transform 0.22s ease;
-  text-decoration: none;
+  transition: border-color 0.22s ease,
+              box-shadow 0.22s ease,
+              transform 0.22s ease;
+  text-decoration: none !important;
 
   &:hover,
   &.cardHovered {
     border-color: #1b6b4a;
-    box-shadow: 0 0 0 3px rgba(27, 107, 74, 0.1), 0 4px 20px rgba(0, 0, 0, 0.06);
+    box-shadow:
+      0 0 0 3px rgba(27, 107, 74, 0.09),
+      0 8px 28px rgba(0, 0, 0, 0.07);
     transform: translateY(-2px);
 
     .accentBar {
@@ -130,48 +403,73 @@
     }
 
     .arrow {
-      transform: translateX(6px);
+      transform: translateX(5px);
       color: #1b6b4a;
     }
 
-    .imageBox img {
-      transform: scale(1.04);
+    .arrowBtn {
+      background: rgba(27, 107, 74, 0.1);
+    }
+
+    .logoBox img {
+      transform: scale(1.05);
     }
   }
 }
 
-/* ─── Left accent bar ─── */
+/* ════════════════════════════════
+   LEFT ACCENT BAR
+════════════════════════════════ */
 .accentBar {
   position: absolute;
   left: 0;
-  top: 10%;
-  bottom: 10%;
+  top: 12%;
+  bottom: 12%;
   width: 3px;
   background: #1b6b4a;
   border-radius: 0 3px 3px 0;
   opacity: 0;
-  transform: scaleY(0.5);
+  transform: scaleY(0.35);
   transition: opacity 0.22s ease, transform 0.22s ease;
 }
 
-/* ─── Image ─── */
-.imageBox {
+/* ════════════════════════════════
+   LOGO
+   Next.js <Image> wraps in a <span style="position:relative">
+   We need explicit sizing on the wrapper and the img itself
+════════════════════════════════ */
+.logoBox {
   flex-shrink: 0;
-  width: 68px;
-  height: 68px;
-  border-radius: 12px;
+  width: 72px;
+  height: 72px;
+  min-width: 72px;
+  border-radius: 14px;
   overflow: hidden;
   background: #f2f2ee;
+  position: relative;
+
+  /* Next.js Image outer span */
+  > span {
+    display: block !important;
+    width: 72px !important;
+    height: 72px !important;
+    position: relative !important;
+  }
 
   img {
-    width: 100% !important;
-    height: 100% !important;
-    object-fit: cover;
+    width: 72px !important;
+    height: 72px !important;
+    max-width: none !important;
+    object-fit: cover !important;
+    object-position: center !important;
+    border-radius: 14px;
     transition: transform 0.3s ease;
   }
 }
 
-/* ─── Info ─── */
+/* ════════════════════════════════
+   INFO
+════════════════════════════════ */
 .infoBox {
   flex: 1;
   min-width: 0;
@@ -181,19 +479,19 @@
 }
 
 .branchName {
-  font-size: 16px !important;
+  font-size: 15px !important;
   font-weight: 600 !important;
   color: #111110 !important;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
   margin: 0 !important;
-  line-height: 1.3 !important;
+  line-height: 1.35 !important;
 }
 
-.branchAddress {
-  font-size: 13px !important;
-  color: #888780 !important;
+.branchAddr {
+  font-size: 12px !important;
+  color: #9a9890 !important;
   display: flex;
   align-items: center;
   gap: 4px;
@@ -201,30 +499,39 @@
   overflow: hidden;
   text-overflow: ellipsis;
   margin: 0 !important;
+  line-height: 1.4 !important;
 }
 
 .pinIcon {
   flex-shrink: 0;
-  color: #aaa;
+  color: #b5b2a8;
   display: flex;
   align-items: center;
 }
 
-/* ─── Status badge ─── */
-.statusBadge {
+/* ════════════════════════════════
+   BADGES
+════════════════════════════════ */
+.badges {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 2px;
+}
+
+.badge {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
   font-size: 11px;
   font-weight: 500;
   padding: 3px 9px;
   border-radius: 20px;
-  width: fit-content;
-  margin-top: 4px;
-
+  line-height: 1;
 }
 
-.open {
+.badgeOpen {
   background: #eaf3de;
   color: #3b6d11;
 
@@ -233,7 +540,7 @@
   }
 }
 
-.closed {
+.badgeClosed {
   background: #fcebeb;
   color: #a32d2d;
 
@@ -242,28 +549,42 @@
   }
 }
 
+.badgeDrive {
+  background: #f1efe8;
+  color: #5f5e5a;
+  border: 1px solid #e0ddd4;
+}
+
+.badgeKids {
+  background: #faeeda;
+  color: #854f0b;
+}
+
 .dot {
-  width: 6px;
-  height: 6px;
+  width: 5px;
+  height: 5px;
   border-radius: 50%;
   flex-shrink: 0;
 }
 
-/* ─── Working hours ─── */
+/* ════════════════════════════════
+   WORKING HOURS
+════════════════════════════════ */
 .hoursBox {
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  gap: 4px;
+  gap: 3px;
   flex-shrink: 0;
 }
 
 .hoursLabel {
   font-size: 11px !important;
-  color: #aaa8a0 !important;
+  color: #b0ada5 !important;
   text-transform: uppercase;
   letter-spacing: 0.05em;
   margin: 0 !important;
+  line-height: 1 !important;
 }
 
 .hoursValue {
@@ -271,77 +592,106 @@
   font-weight: 600 !important;
   color: #3a3a38 !important;
   margin: 0 !important;
+  white-space: nowrap;
 }
 
-/* ─── Arrow ─── */
-.arrowBox {
+/* ════════════════════════════════
+   ARROW BUTTON
+════════════════════════════════ */
+.arrowBtn {
   flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   width: 36px;
   height: 36px;
   border-radius: 50%;
   background: #f5f5f2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   transition: background 0.22s ease;
-
-  .card:hover & {
-    background: rgba(27, 107, 74, 0.1);
-  }
 }
 
 .arrow {
-  color: #aaa;
+  color: #b5b2a8;
+  display: flex;
+  align-items: center;
   transition: transform 0.22s ease, color 0.22s ease;
 }
 
-/* ─── Spacing between cards ─── */
-.marginVertical {
-  margin: 12px 0;
-
-  a {
-    text-decoration: none;
-  }
-}
-
-/* ─── Responsive ─── */
-@media (max-width: 768px) {
+/* ════════════════════════════════
+   RESPONSIVE
+════════════════════════════════ */
+@media (max-width: 1024px) {
   .hoursBox {
     display: none;
   }
+}
 
+@media (max-width: 768px) {
   .card {
     gap: 14px;
     padding: 14px 16px;
   }
-}
 
-@media (max-width: 576px) {
-  .imageBox {
-    width: 54px;
-    height: 54px;
-    border-radius: 10px;
+  .logoBox {
+    width: 60px;
+    height: 60px;
+    min-width: 60px;
+    border-radius: 11px;
+
+    > span {
+      width: 60px !important;
+      height: 60px !important;
+    }
+
+    img {
+      width: 60px !important;
+      height: 60px !important;
+    }
   }
 
   .branchName {
     font-size: 14px !important;
   }
+}
 
-  .branchAddress {
-    font-size: 12px !important;
+@media (max-width: 576px) {
+  .card {
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 14px;
   }
 
-  .arrowBox {
+  .logoBox {
+    width: 52px;
+    height: 52px;
+    min-width: 52px;
+    border-radius: 10px;
+
+    > span {
+      width: 52px !important;
+      height: 52px !important;
+    }
+
+    img {
+      width: 52px !important;
+      height: 52px !important;
+    }
+  }
+
+  .branchName {
+    font-size: 13px !important;
+  }
+
+  .branchAddr {
+    font-size: 11px !important;
+  }
+
+  .arrowBtn {
     width: 30px;
     height: 30px;
   }
 
-  .card {
-    gap: 12px;
-    padding: 12px 14px;
-  }
-
   .marginVertical {
-    margin: 8px 0;
+    margin: 6px 0;
   }
 }
