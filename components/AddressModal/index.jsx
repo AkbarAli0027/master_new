@@ -2968,7 +2968,1058 @@
 
 
 
-import { useEffect, useState } from 'react'
+// import { useEffect, useState } from 'react'
+// import { Box, Typography, Dialog } from '@mui/material'
+// import cls from './style.module.scss'
+// import { getGeoCodeAddressList } from '../../utils/yandex.js'
+// import { btnText, menu } from '../../mock/menu'
+// import { useRouter } from 'next/router'
+// import MapDropDown from '../MapDropDown/MapDropDown'
+// import Map from '../Map/Map.jsx'
+// import { useFormik } from 'formik'
+// import { setCookie } from 'nookies'
+// import { useDispatch, useSelector } from 'react-redux'
+// import { addAddress, setOpenAddress, setYandexKey } from '../../store/actions/addressActions/addressActions'
+// import CloseRoundedIcon from '@mui/icons-material/CloseRounded'
+// import { requestV2 } from '../../utils/axios.js'
+// import { toast } from 'react-toastify'
+// import useDebounce from '../../utils/usedebounce.js'
+
+// export default function AddressModal({ open }) {
+//   const [data, setData] = useState({ lat: 41.311081, long: 69.240562 })
+//   const [address, setAddress] = useState('')
+//   const [addressList, setAddressList] = useState([])
+//   const [confirmAddress, setConfirmAddress] = useState(false)
+//   const [placemarkGeometry, setPlacemarkGeometry] = useState([])
+//   const [isMobile, setIsMobile] = useState(false)
+//   // ✅ Nav bar balandliklarini dinamik olish uchun
+//   const [topNavHeight, setTopNavHeight] = useState(60)
+//   const [bottomNavHeight, setBottomNavHeight] = useState(60)
+
+//   const debouncedValue = useDebounce(address, 700)
+//   const { locale, replace } = useRouter()
+//   const dispatch = useDispatch()
+//   const { yandexKey } = useSelector((state) => state.address)
+
+//   useEffect(() => {
+//     const check = () => setIsMobile(window.innerWidth <= 600)
+//     check()
+//     window.addEventListener('resize', check)
+//     return () => window.removeEventListener('resize', check)
+//   }, [])
+
+//   // ✅ Nav bar balandliklarini o'lchash
+//   useEffect(() => {
+//     if (typeof window === 'undefined') return
+//     const topNav = document.querySelector('header') ||
+//       document.querySelector('nav') ||
+//       document.querySelector('[class*="header"]') ||
+//       document.querySelector('[class*="navbar"]')
+//     const bottomNav = document.querySelector('[class*="bottomNav"]') ||
+//       document.querySelector('[class*="bottom_nav"]') ||
+//       document.querySelector('[class*="tabBar"]') ||
+//       document.querySelector('[class*="footer-nav"]')
+
+//     if (topNav) setTopNavHeight(topNav.offsetHeight || 60)
+//     if (bottomNav) setBottomNavHeight(bottomNav.offsetHeight || 60)
+//   }, [open])
+
+//   useEffect(() => {
+//     if (!open) {
+//       setAddress('')
+//       setData({ lat: 41.311081, long: 69.240562 })
+//       setPlacemarkGeometry([])
+//       setAddressList([])
+//       setConfirmAddress(false)
+//       formik.resetForm()
+//     }
+//   }, [open])
+
+//   useEffect(() => {
+//     if (open) {
+//       let count = 0
+//       async function getYandexKeys() {
+//         try {
+//           const response = await fetch('https://admin.evos.uz/api/yandex-keys')
+//           const keyData = await response.json()
+//           const keys = keyData?.data
+//           async function checkKeys() {
+//             if (!keys || count === keys.length) {
+//               dispatch(setYandexKey(process.env.MAP_API_KEY))
+//               return
+//             }
+//             const currentKey = keys[count]?.attributes?.key
+//             const result = await fetch(
+//               `https://geocode-maps.yandex.ru/1.x/?format=json&geocode=Tashkent&apikey=${currentKey}`
+//             )
+//             if (result.ok) {
+//               dispatch(setYandexKey(currentKey))
+//             } else {
+//               count++
+//               checkKeys()
+//             }
+//           }
+//           checkKeys()
+//         } catch (e) {
+//           dispatch(setYandexKey(process.env.MAP_API_KEY))
+//         }
+//       }
+//       getYandexKeys()
+//     }
+//   }, [open])
+
+//   const formik = useFormik({
+//     initialValues: {
+//       flatOrOffice: '',
+//       intercom: '',
+//       entrance: '',
+//       floor: '',
+//       address: '',
+//       comment: '',
+//     },
+//     onSubmit: async (values) => {
+//       const coords = [data.lat, data.long].join(',')
+//       try {
+//         const nearby = await requestV2({
+//           url: process.env.BASE_URL_V2 + '/service/branch-nearby',
+//           method: 'POST',
+//           data: { geo: coords },
+//           headers: { token: process.env.TOKEN_V2 },
+//         })
+//         if (nearby?.data?.polygon?.[0]?.id) {
+//           dispatch(addAddress({
+//             address: address,
+//             comment: values.comment,
+//             entrance: values.entrance,
+//             floor: values.floor,
+//             geo: coords,
+//             house: values.flatOrOffice,
+//             code: values.intercom,
+//           }))
+//           setCookie({}, 'geoLocation', coords, {
+//             path: '/',
+//             maxAge: 30 * 24 * 60 * 60,
+//           })
+//           dispatch(setOpenAddress())
+//           toast.success('Manzil saqlandi')
+//           setTimeout(() => replace('/'), 500)
+//         } else {
+//           toast.error('Bu hududga yetkazib berish mavjud emas')
+//         }
+//       } catch (err) {
+//         toast.error('Xatolik yuz berdi')
+//       }
+//     },
+//   })
+
+//   useEffect(() => {
+//     if (debouncedValue && !confirmAddress) {
+//       getGeoCodeAddressList(debouncedValue, yandexKey).then((res) => {
+//         if (res.status === 200) {
+//           const list = res?.data?.response?.GeoObjectCollection?.featureMember?.map(
+//             (item) => ({
+//               label: item?.GeoObject?.name,
+//               value: item?.GeoObject?.Point?.pos,
+//               description: item?.GeoObject?.description,
+//               location: item?.GeoObject?.Point?.pos,
+//             })
+//           )
+//           setAddressList(list || [])
+//         }
+//       })
+//     }
+//   }, [debouncedValue, yandexKey])
+
+//   const handleClose = () => dispatch(setOpenAddress())
+//   const mapKey = open ? 'map-open' : 'map-closed'
+
+//   const MapBlock = ({ id }) => (
+//     <div style={{ width: '100%', height: '100%' }} className="ymaps-hide">
+//       <Map
+//         key={`${id}-${mapKey}`}
+//         placemarkGeometry={placemarkGeometry}
+//         setPlacemarkGeometry={setPlacemarkGeometry}
+//         setAddress={setAddress}
+//         data={data}
+//         setData={setData}
+//         cls={cls}
+//       />
+//     </div>
+//   )
+
+//   // ✅ Mobil uchun nav orasidagi bo'sh joy
+//   const mobileGap = topNavHeight + bottomNavHeight + 16
+//   const mobileMaxHeight = `calc(100vh - ${mobileGap}px)`
+
+//   return (
+//     <>
+//       <style>{`
+//         .ymaps-hide [class*="ymaps-2"][class*="-controls__toolbar"],
+//         .ymaps-hide [class*="ymaps-2"][class*="-searchbox"],
+//         .ymaps-hide [class*="ymaps-2"][class*="-float-button"] {
+//           display: none !important;
+//         }
+//       `}</style>
+
+//       <Dialog
+//         open={open}
+//         onClose={handleClose}
+//         fullWidth
+//         maxWidth={false}
+//         sx={{
+//           // ✅ Mobilda nav barlar orasida turishi uchun
+//           '& .MuiDialog-container': {
+//             alignItems: 'center',
+//             justifyContent: 'center',
+//             // Mobilda tepadan va pastdan nav balandligi qoldiriladi
+//             '@media (max-width: 600px)': {
+//               alignItems: 'flex-start',
+//               paddingTop: `${topNavHeight + 8}px`,
+//               paddingBottom: `${bottomNavHeight + 8}px`,
+//             },
+//           },
+//           '& .MuiPaper-root': {
+//             borderRadius: '20px',
+//             overflow: 'hidden',
+//             margin: '16px',
+//             maxWidth: '860px',
+//             width: '100%',
+//             height: 'auto',
+//             maxHeight: '560px',
+//             minHeight: '460px',
+//             display: 'flex',
+//             flexDirection: 'column',
+//             boxShadow: '0 8px 40px rgba(0,0,0,0.18)',
+//             // ✅ Mobilda nav barlar orasiga sig'adi
+//             '@media (max-width: 600px)': {
+//               margin: '0 12px',
+//               maxHeight: mobileMaxHeight,
+//               minHeight: 'unset',
+//               borderRadius: '16px',
+//               width: 'calc(100% - 24px)',
+//             },
+//           },
+//         }}
+//       >
+//         {/* ── HEADER ── */}
+//         <div style={{
+//           display: 'flex',
+//           alignItems: 'center',
+//           justifyContent: 'space-between',
+//           padding: '12px 18px',
+//           borderBottom: '1px solid #f0f0f0',
+//           backgroundColor: '#fff',
+//           flexShrink: 0,
+//         }}>
+//           <Typography style={{
+//             fontWeight: 700,
+//             fontSize: 16,
+//             color: '#111',
+//             fontFamily: '"Open Sans", sans-serif',
+//           }}>
+//             {menu[locale]?.deliveryAddress || 'Yetkazib berish manzili'}
+//           </Typography>
+
+//           <button
+//             type="button"
+//             onClick={handleClose}
+//             style={{
+//               background: '#f0f0f0',
+//               border: 'none',
+//               borderRadius: '50%',
+//               width: 34,
+//               height: 34,
+//               minWidth: 34,
+//               display: 'flex',
+//               alignItems: 'center',
+//               justifyContent: 'center',
+//               cursor: 'pointer',
+//               transition: 'background 0.2s',
+//               flexShrink: 0,
+//             }}
+//             onMouseEnter={(e) => (e.currentTarget.style.background = '#ddd')}
+//             onMouseLeave={(e) => (e.currentTarget.style.background = '#f0f0f0')}
+//           >
+//             <CloseRoundedIcon style={{ fontSize: 18, color: '#444' }} />
+//           </button>
+//         </div>
+
+//         {/* ── CONTENT ── */}
+//         <div style={{
+//           flex: 1,
+//           minHeight: 0,
+//           overflow: 'hidden',
+//           display: 'flex',
+//           flexDirection: 'column',
+//         }}>
+//           <form
+//             onSubmit={formik.handleSubmit}
+//             style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column' }}
+//           >
+//             {isMobile ? (
+//               // ── MOBIL LAYOUT ──
+//               // ✅ overflowY: auto — ichida scroll ishlaydi
+//               <div style={{
+//                 display: 'flex',
+//                 flexDirection: 'column',
+//                 overflowY: 'auto',
+//                 overflowX: 'hidden',
+//                 WebkitOverflowScrolling: 'touch',
+//                 flex: 1,
+//                 minHeight: 0,
+//               }}>
+//                 {/* Inputlar */}
+//                 <div style={{
+//                   padding: '16px',
+//                   display: 'flex',
+//                   flexDirection: 'column',
+//                   gap: 14,
+//                   flexShrink: 0,
+//                 }}>
+//                   <Box position="relative">
+//                     <input
+//                       className={cls.personalInput}
+//                       name="address"
+//                       placeholder={menu[locale].address}
+//                       value={address}
+//                       onChange={(e) => {
+//                         setAddress(e.target.value)
+//                         setConfirmAddress(false)
+//                       }}
+//                       required
+//                       style={{ width: '100%', boxSizing: 'border-box', margin: 0 }}
+//                     />
+//                     {!confirmAddress && addressList.length > 0 && (
+//                       <MapDropDown
+//                         options={addressList}
+//                         setAddressList={setAddressList}
+//                         setAddress={setAddress}
+//                         setData={setData}
+//                         setPlacemarkGeometry={setPlacemarkGeometry}
+//                         setConfirmAddress={setConfirmAddress}
+//                       />
+//                     )}
+//                   </Box>
+
+//                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14 }}>
+//                     <input className={cls.personalInput} name="flatOrOffice"
+//                       placeholder={menu[locale].flatOrOffice} onChange={formik.handleChange}
+//                       value={formik.values.flatOrOffice}
+//                       style={{ margin: 0, boxSizing: 'border-box', width: '100%' }} />
+//                     <input className={cls.personalInput} name="intercom" type="number"
+//                       placeholder={menu[locale].intercom} onChange={formik.handleChange}
+//                       value={formik.values.intercom}
+//                       style={{ margin: 0, boxSizing: 'border-box', width: '100%' }} />
+//                     <input className={cls.personalInput} name="entrance" type="number"
+//                       placeholder={menu[locale].entrance} onChange={formik.handleChange}
+//                       value={formik.values.entrance}
+//                       style={{ margin: 0, boxSizing: 'border-box', width: '100%' }} />
+//                     <input className={cls.personalInput} name="floor" type="number"
+//                       placeholder={menu[locale].floor} onChange={formik.handleChange}
+//                       value={formik.values.floor}
+//                       style={{ margin: 0, boxSizing: 'border-box', width: '100%' }} />
+//                   </div>
+
+//                   <input className={cls.personalInput} name="comment"
+//                     placeholder={menu[locale].comment} onChange={formik.handleChange}
+//                     value={formik.values.comment}
+//                     style={{ width: '100%', boxSizing: 'border-box', margin: 0 }} />
+//                 </div>
+
+//                 {/* ✅ Xarita — scroll ichida ko'rinadi */}
+//                 <div style={{
+//                   width: '100%',
+//                   height: 220,
+//                   flexShrink: 0,
+//                   overflow: 'hidden',
+//                 }}>
+//                   <MapBlock id="mobile" />
+//                 </div>
+
+//                 {/* Saqlash tugmasi */}
+//                 <div style={{
+//                   padding: '12px 16px',
+//                   flexShrink: 0,
+//                   backgroundColor: '#fff',
+//                 }}>
+//                   <button type="submit" className={cls.button} style={{ marginTop: 0 }}>
+//                     {btnText[locale].save}
+//                   </button>
+//                 </div>
+//               </div>
+//             ) : (
+//               // ── DESKTOP LAYOUT ──
+//               <div style={{
+//                 display: 'grid',
+//                 gridTemplateColumns: '320px 1fr',
+//                 flex: 1,
+//                 minHeight: 0,
+//                 maxHeight: '508px',
+//                 overflow: 'hidden',
+//               }}>
+//                 {/* Chap — inputlar */}
+//                 <div style={{
+//                   display: 'flex',
+//                   flexDirection: 'column',
+//                   overflowY: 'auto',
+//                   padding: '20px 16px',
+//                   background: '#fff',
+//                   borderRight: '1px solid #f0f0f0',
+//                   boxSizing: 'border-box',
+//                   justifyContent: 'flex-start',
+//                 }}>
+//                   <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+//                     <Box position="relative">
+//                       <input
+//                         className={cls.personalInput}
+//                         name="address"
+//                         placeholder={menu[locale].address}
+//                         value={address}
+//                         onChange={(e) => {
+//                           setAddress(e.target.value)
+//                           setConfirmAddress(false)
+//                         }}
+//                         required
+//                         style={{ width: '100%', boxSizing: 'border-box', margin: 0 }}
+//                       />
+//                       {!confirmAddress && addressList.length > 0 && (
+//                         <MapDropDown
+//                           options={addressList}
+//                           setAddressList={setAddressList}
+//                           setAddress={setAddress}
+//                           setData={setData}
+//                           setPlacemarkGeometry={setPlacemarkGeometry}
+//                           setConfirmAddress={setConfirmAddress}
+//                         />
+//                       )}
+//                     </Box>
+
+//                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14 }}>
+//                       <input className={cls.personalInput} name="flatOrOffice"
+//                         placeholder={menu[locale].flatOrOffice} onChange={formik.handleChange}
+//                         value={formik.values.flatOrOffice}
+//                         style={{ margin: 0, boxSizing: 'border-box', width: '100%' }} />
+//                       <input className={cls.personalInput} name="intercom" type="number"
+//                         placeholder={menu[locale].intercom} onChange={formik.handleChange}
+//                         value={formik.values.intercom}
+//                         style={{ margin: 0, boxSizing: 'border-box', width: '100%' }} />
+//                       <input className={cls.personalInput} name="entrance" type="number"
+//                         placeholder={menu[locale].entrance} onChange={formik.handleChange}
+//                         value={formik.values.entrance}
+//                         style={{ margin: 0, boxSizing: 'border-box', width: '100%' }} />
+//                       <input className={cls.personalInput} name="floor" type="number"
+//                         placeholder={menu[locale].floor} onChange={formik.handleChange}
+//                         value={formik.values.floor}
+//                         style={{ margin: 0, boxSizing: 'border-box', width: '100%' }} />
+//                     </div>
+
+//                     <input className={cls.personalInput} name="comment"
+//                       placeholder={menu[locale].comment} onChange={formik.handleChange}
+//                       value={formik.values.comment}
+//                       style={{ width: '100%', boxSizing: 'border-box', margin: 0 }} />
+
+//                     <button
+//                       type="submit"
+//                       className={cls.button}
+//                       style={{ marginTop: 6, flexShrink: 0 }}
+//                     >
+//                       {btnText[locale].save}
+//                     </button>
+//                   </div>
+//                 </div>
+
+//                 {/* O'ng — xarita */}
+//                 <div style={{ position: 'relative', overflow: 'hidden' }}>
+//                   <div style={{ position: 'absolute', inset: 0 }}>
+//                     <MapBlock id="desktop" />
+//                   </div>
+//                 </div>
+//               </div>
+//             )}
+//           </form>
+//         </div>
+//       </Dialog>
+//     </>
+//   )
+// }
+
+
+
+// import { useEffect, useState } from 'react'
+// import { Box, Typography, Dialog } from '@mui/material'
+// import cls from './style.module.scss'
+// import { getGeoCodeAddressList } from '../../utils/yandex.js'
+// import { btnText, menu } from '../../mock/menu'
+// import { useRouter } from 'next/router'
+// import MapDropDown from '../MapDropDown/MapDropDown'
+// import Map from '../Map/Map.jsx'
+// import { useFormik } from 'formik'
+// import { setCookie } from 'nookies'
+// import { useDispatch, useSelector } from 'react-redux'
+// import { addAddress, setOpenAddress, setYandexKey } from '../../store/actions/addressActions/addressActions'
+// import CloseRoundedIcon from '@mui/icons-material/CloseRounded'
+// import { requestV2 } from '../../utils/axios.js'
+// import { toast } from 'react-toastify'
+// import useDebounce from '../../utils/usedebounce.js'
+
+// export default function AddressModal({ open }) {
+//   const [data, setData] = useState({ lat: 41.311081, long: 69.240562 })
+//   const [address, setAddress] = useState('')
+//   const [addressList, setAddressList] = useState([])
+//   const [confirmAddress, setConfirmAddress] = useState(false)
+//   const [placemarkGeometry, setPlacemarkGeometry] = useState([])
+//   const [isMobile, setIsMobile] = useState(false)
+//   const [addressError, setAddressError] = useState('')
+//   const [topNavHeight, setTopNavHeight] = useState(60)
+//   const [bottomNavHeight, setBottomNavHeight] = useState(60)
+
+//   const debouncedValue = useDebounce(address, 700)
+//   const { locale, replace } = useRouter()
+//   const dispatch = useDispatch()
+//   const { yandexKey } = useSelector((state) => state.address)
+
+//   useEffect(() => {
+//     const check = () => setIsMobile(window.innerWidth <= 600)
+//     check()
+//     window.addEventListener('resize', check)
+//     return () => window.removeEventListener('resize', check)
+//   }, [])
+
+//   useEffect(() => {
+//     if (typeof window === 'undefined') return
+//     const topNav =
+//       document.querySelector('header') ||
+//       document.querySelector('nav') ||
+//       document.querySelector('[class*="header"]') ||
+//       document.querySelector('[class*="navbar"]')
+//     const bottomNav =
+//       document.querySelector('[class*="bottomNav"]') ||
+//       document.querySelector('[class*="bottom_nav"]') ||
+//       document.querySelector('[class*="tabBar"]') ||
+//       document.querySelector('[class*="footer-nav"]')
+
+//     if (topNav) setTopNavHeight(topNav.offsetHeight || 60)
+//     if (bottomNav) setBottomNavHeight(bottomNav.offsetHeight || 60)
+//   }, [open])
+
+//   useEffect(() => {
+//     if (!open) {
+//       setAddress('')
+//       setData({ lat: 41.311081, long: 69.240562 })
+//       setPlacemarkGeometry([])
+//       setAddressList([])
+//       setConfirmAddress(false)
+//       setAddressError('')
+//       formik.resetForm()
+//     }
+//   }, [open])
+
+//   useEffect(() => {
+//     if (open) {
+//       let count = 0
+//       async function getYandexKeys() {
+//         try {
+//           const response = await fetch('https://admin.evos.uz/api/yandex-keys')
+//           const keyData = await response.json()
+//           const keys = keyData?.data
+//           async function checkKeys() {
+//             if (!keys || count === keys.length) {
+//               dispatch(setYandexKey(process.env.MAP_API_KEY))
+//               return
+//             }
+//             const currentKey = keys[count]?.attributes?.key
+//             const result = await fetch(
+//               `https://geocode-maps.yandex.ru/1.x/?format=json&geocode=Tashkent&apikey=${currentKey}`
+//             )
+//             if (result.ok) {
+//               dispatch(setYandexKey(currentKey))
+//             } else {
+//               count++
+//               checkKeys()
+//             }
+//           }
+//           checkKeys()
+//         } catch (e) {
+//           dispatch(setYandexKey(process.env.MAP_API_KEY))
+//         }
+//       }
+//       getYandexKeys()
+//     }
+//   }, [open])
+
+//   const formik = useFormik({
+//     initialValues: {
+//       flatOrOffice: '',
+//       intercom: '',
+//       entrance: '',
+//       floor: '',
+//       address: '',
+//       comment: '',
+//     },
+//     onSubmit: async (values) => {
+//       // ✅ Manzil tasdiqlanganligini tekshirish
+//       if (!confirmAddress || !address.trim()) {
+//         setAddressError(
+//           locale === 'uz'
+//             ? "Iltimos, manzilni ro'yxatdan tanlang yoki xaritada belgilang"
+//             : locale === 'ru'
+//             ? 'Пожалуйста, выберите адрес из списка или укажите на карте'
+//             : 'Please select an address from the list or mark it on the map'
+//         )
+//         return
+//       }
+
+//       const coords = [data.lat, data.long].join(',')
+//       try {
+//         const nearby = await requestV2({
+//           url: process.env.BASE_URL_V2 + '/service/branch-nearby',
+//           method: 'POST',
+//           data: { geo: coords },
+//           headers: { token: process.env.TOKEN_V2 },
+//         })
+//         if (nearby?.data?.polygon?.[0]?.id) {
+//           dispatch(
+//             addAddress({
+//               address: address,
+//               comment: values.comment,
+//               entrance: values.entrance,
+//               floor: values.floor,
+//               geo: coords,
+//               house: values.flatOrOffice,
+//               code: values.intercom,
+//             })
+//           )
+//           setCookie({}, 'geoLocation', coords, {
+//             path: '/',
+//             maxAge: 30 * 24 * 60 * 60,
+//           })
+//           dispatch(setOpenAddress())
+//           toast.success('Manzil saqlandi')
+//           setTimeout(() => replace('/'), 500)
+//         } else {
+//           toast.error('Bu hududga yetkazib berish mavjud emas')
+//         }
+//       } catch (err) {
+//         toast.error('Xatolik yuz berdi')
+//       }
+//     },
+//   })
+
+//   useEffect(() => {
+//     if (debouncedValue && !confirmAddress) {
+//       getGeoCodeAddressList(debouncedValue, yandexKey).then((res) => {
+//         if (res.status === 200) {
+//           const list = res?.data?.response?.GeoObjectCollection?.featureMember?.map((item) => ({
+//             label: item?.GeoObject?.name,
+//             value: item?.GeoObject?.Point?.pos,
+//             description: item?.GeoObject?.description,
+//             location: item?.GeoObject?.Point?.pos,
+//           }))
+//           setAddressList(list || [])
+//         }
+//       })
+//     }
+//   }, [debouncedValue, yandexKey])
+
+//   const handleClose = () => dispatch(setOpenAddress())
+//   const mapKey = open ? 'map-open' : 'map-closed'
+
+//   // ✅ Faqat qiymat o'zgarganda reset — inputga bosish reset qilmaydi
+//   const handleAddressChange = (e) => {
+//     const newValue = e.target.value
+//     if (newValue !== address) {
+//       setConfirmAddress(false)
+//       setAddressError('')
+//     }
+//     setAddress(newValue)
+//   }
+
+//   // ✅ Dropdown dan tanlaganda
+//   const handleSelectFromDropdown = (val) => {
+//     setAddress(val)
+//     setConfirmAddress(true)
+//     setAddressError('')
+//     setAddressList([])
+//   }
+
+//   // ✅ Xaritadan pin qo'yilganda
+//   const handleSetAddressFromMap = (val) => {
+//     setAddress(val)
+//     setConfirmAddress(true)
+//     setAddressError('')
+//   }
+
+//   const MapBlock = ({ id }) => (
+//     <div style={{ width: '100%', height: '100%' }} className="ymaps-hide">
+//       <Map
+//         key={`${id}-${mapKey}`}
+//         placemarkGeometry={placemarkGeometry}
+//         setPlacemarkGeometry={setPlacemarkGeometry}
+//         setAddress={handleSetAddressFromMap}
+//         data={data}
+//         setData={setData}
+//         cls={cls}
+//       />
+//     </div>
+//   )
+
+//   const mobileGap = topNavHeight + bottomNavHeight + 16
+//   const mobileMaxHeight = `calc(100vh - ${mobileGap}px)`
+
+//   const AddressInput = () => (
+//     <Box position="relative">
+//       <input
+//         className={cls.personalInput}
+//         name="address"
+//         placeholder={menu[locale].address}
+//         value={address}
+//         onChange={handleAddressChange}
+//         required
+//         style={{
+//           width: '100%',
+//           boxSizing: 'border-box',
+//           margin: 0,
+//           borderColor: addressError ? '#e53935' : undefined,
+//         }}
+//       />
+//       {/* ✅ Xato xabari */}
+//       {addressError && (
+//         <Typography
+//           style={{
+//             color: '#e53935',
+//             fontSize: 12,
+//             marginTop: 4,
+//             lineHeight: 1.4,
+//           }}
+//         >
+//           {addressError}
+//         </Typography>
+//       )}
+//       {!confirmAddress && addressList.length > 0 && (
+//         <MapDropDown
+//           options={addressList}
+//           setAddressList={setAddressList}
+//           setAddress={handleSelectFromDropdown}
+//           setData={setData}
+//           setPlacemarkGeometry={setPlacemarkGeometry}
+//           setConfirmAddress={setConfirmAddress}
+//         />
+//       )}
+//     </Box>
+//   )
+
+//   return (
+//     <>
+//       <style>{`
+//         .ymaps-hide [class*="ymaps-2"][class*="-controls__toolbar"],
+//         .ymaps-hide [class*="ymaps-2"][class*="-searchbox"],
+//         .ymaps-hide [class*="ymaps-2"][class*="-float-button"] {
+//           display: none !important;
+//         }
+//       `}</style>
+
+//       <Dialog
+//         open={open}
+//         onClose={handleClose}
+//         fullWidth
+//         maxWidth={false}
+//         sx={{
+//           '& .MuiDialog-container': {
+//             alignItems: 'center',
+//             justifyContent: 'center',
+//             '@media (max-width: 600px)': {
+//               alignItems: 'flex-start',
+//               paddingTop: `${topNavHeight + 8}px`,
+//               paddingBottom: `${bottomNavHeight + 8}px`,
+//             },
+//           },
+//           '& .MuiPaper-root': {
+//             borderRadius: '20px',
+//             overflow: 'hidden',
+//             margin: '16px',
+//             maxWidth: '860px',
+//             width: '100%',
+//             height: 'auto',
+//             maxHeight: '560px',
+//             minHeight: '460px',
+//             display: 'flex',
+//             flexDirection: 'column',
+//             boxShadow: '0 8px 40px rgba(0,0,0,0.18)',
+//             '@media (max-width: 600px)': {
+//               margin: '0 12px',
+//               maxHeight: mobileMaxHeight,
+//               minHeight: 'unset',
+//               borderRadius: '16px',
+//               width: 'calc(100% - 24px)',
+//             },
+//           },
+//         }}
+//       >
+//         {/* ── HEADER ── */}
+//         <div
+//           style={{
+//             display: 'flex',
+//             alignItems: 'center',
+//             justifyContent: 'space-between',
+//             padding: '12px 18px',
+//             borderBottom: '1px solid #f0f0f0',
+//             backgroundColor: '#fff',
+//             flexShrink: 0,
+//           }}
+//         >
+//           <Typography
+//             style={{
+//               fontWeight: 700,
+//               fontSize: 16,
+//               color: '#111',
+//               fontFamily: '"Open Sans", sans-serif',
+//             }}
+//           >
+//             {menu[locale]?.deliveryAddress || 'Yetkazib berish manzili'}
+//           </Typography>
+
+//           <button
+//             type="button"
+//             onClick={handleClose}
+//             style={{
+//               background: '#f0f0f0',
+//               border: 'none',
+//               borderRadius: '50%',
+//               width: 34,
+//               height: 34,
+//               minWidth: 34,
+//               display: 'flex',
+//               alignItems: 'center',
+//               justifyContent: 'center',
+//               cursor: 'pointer',
+//               transition: 'background 0.2s',
+//               flexShrink: 0,
+//             }}
+//             onMouseEnter={(e) => (e.currentTarget.style.background = '#ddd')}
+//             onMouseLeave={(e) => (e.currentTarget.style.background = '#f0f0f0')}
+//           >
+//             <CloseRoundedIcon style={{ fontSize: 18, color: '#444' }} />
+//           </button>
+//         </div>
+
+//         {/* ── CONTENT ── */}
+//         <div
+//           style={{
+//             flex: 1,
+//             minHeight: 0,
+//             overflow: 'hidden',
+//             display: 'flex',
+//             flexDirection: 'column',
+//           }}
+//         >
+//           <form
+//             onSubmit={formik.handleSubmit}
+//             style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column' }}
+//           >
+//             {isMobile ? (
+//               // ── MOBIL LAYOUT ──
+//               <div
+//                 style={{
+//                   display: 'flex',
+//                   flexDirection: 'column',
+//                   overflowY: 'auto',
+//                   overflowX: 'hidden',
+//                   WebkitOverflowScrolling: 'touch',
+//                   flex: 1,
+//                   minHeight: 0,
+//                 }}
+//               >
+//                 <div
+//                   style={{
+//                     padding: '16px',
+//                     display: 'flex',
+//                     flexDirection: 'column',
+//                     gap: 14,
+//                     flexShrink: 0,
+//                   }}
+//                 >
+//                   <AddressInput />
+
+//                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14 }}>
+//                     <input
+//                       className={cls.personalInput}
+//                       name="flatOrOffice"
+//                       placeholder={menu[locale].flatOrOffice}
+//                       onChange={formik.handleChange}
+//                       value={formik.values.flatOrOffice}
+//                       style={{ margin: 0, boxSizing: 'border-box', width: '100%' }}
+//                     />
+//                     <input
+//                       className={cls.personalInput}
+//                       name="intercom"
+//                       type="number"
+//                       placeholder={menu[locale].intercom}
+//                       onChange={formik.handleChange}
+//                       value={formik.values.intercom}
+//                       style={{ margin: 0, boxSizing: 'border-box', width: '100%' }}
+//                     />
+//                     <input
+//                       className={cls.personalInput}
+//                       name="entrance"
+//                       type="number"
+//                       placeholder={menu[locale].entrance}
+//                       onChange={formik.handleChange}
+//                       value={formik.values.entrance}
+//                       style={{ margin: 0, boxSizing: 'border-box', width: '100%' }}
+//                     />
+//                     <input
+//                       className={cls.personalInput}
+//                       name="floor"
+//                       type="number"
+//                       placeholder={menu[locale].floor}
+//                       onChange={formik.handleChange}
+//                       value={formik.values.floor}
+//                       style={{ margin: 0, boxSizing: 'border-box', width: '100%' }}
+//                     />
+//                   </div>
+
+//                   <input
+//                     className={cls.personalInput}
+//                     name="comment"
+//                     placeholder={menu[locale].comment}
+//                     onChange={formik.handleChange}
+//                     value={formik.values.comment}
+//                     style={{ width: '100%', boxSizing: 'border-box', margin: 0 }}
+//                   />
+//                 </div>
+
+//                 <div
+//                   style={{
+//                     width: '100%',
+//                     height: 220,
+//                     flexShrink: 0,
+//                     overflow: 'hidden',
+//                   }}
+//                 >
+//                   <MapBlock id="mobile" />
+//                 </div>
+
+//                 <div
+//                   style={{
+//                     padding: '12px 16px',
+//                     flexShrink: 0,
+//                     backgroundColor: '#fff',
+//                   }}
+//                 >
+//                   <button type="submit" className={cls.button} style={{ marginTop: 0 }}>
+//                     {btnText[locale].save}
+//                   </button>
+//                 </div>
+//               </div>
+//             ) : (
+//               // ── DESKTOP LAYOUT ──
+//               <div
+//                 style={{
+//                   display: 'grid',
+//                   gridTemplateColumns: '320px 1fr',
+//                   flex: 1,
+//                   minHeight: 0,
+//                   maxHeight: '508px',
+//                   overflow: 'hidden',
+//                 }}
+//               >
+//                 {/* Chap — inputlar */}
+//                 <div
+//                   style={{
+//                     display: 'flex',
+//                     flexDirection: 'column',
+//                     overflowY: 'auto',
+//                     padding: '20px 16px',
+//                     background: '#fff',
+//                     borderRight: '1px solid #f0f0f0',
+//                     boxSizing: 'border-box',
+//                     justifyContent: 'flex-start',
+//                   }}
+//                 >
+//                   <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+//                     <AddressInput />
+
+//                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14 }}>
+//                       <input
+//                         className={cls.personalInput}
+//                         name="flatOrOffice"
+//                         placeholder={menu[locale].flatOrOffice}
+//                         onChange={formik.handleChange}
+//                         value={formik.values.flatOrOffice}
+//                         style={{ margin: 0, boxSizing: 'border-box', width: '100%' }}
+//                       />
+//                       <input
+//                         className={cls.personalInput}
+//                         name="intercom"
+//                         type="number"
+//                         placeholder={menu[locale].intercom}
+//                         onChange={formik.handleChange}
+//                         value={formik.values.intercom}
+//                         style={{ margin: 0, boxSizing: 'border-box', width: '100%' }}
+//                       />
+//                       <input
+//                         className={cls.personalInput}
+//                         name="entrance"
+//                         type="number"
+//                         placeholder={menu[locale].entrance}
+//                         onChange={formik.handleChange}
+//                         value={formik.values.entrance}
+//                         style={{ margin: 0, boxSizing: 'border-box', width: '100%' }}
+//                       />
+//                       <input
+//                         className={cls.personalInput}
+//                         name="floor"
+//                         type="number"
+//                         placeholder={menu[locale].floor}
+//                         onChange={formik.handleChange}
+//                         value={formik.values.floor}
+//                         style={{ margin: 0, boxSizing: 'border-box', width: '100%' }}
+//                       />
+//                     </div>
+
+//                     <input
+//                       className={cls.personalInput}
+//                       name="comment"
+//                       placeholder={menu[locale].comment}
+//                       onChange={formik.handleChange}
+//                       value={formik.values.comment}
+//                       style={{ width: '100%', boxSizing: 'border-box', margin: 0 }}
+//                     />
+
+//                     <button
+//                       type="submit"
+//                       className={cls.button}
+//                       style={{ marginTop: 6, flexShrink: 0 }}
+//                     >
+//                       {btnText[locale].save}
+//                     </button>
+//                   </div>
+//                 </div>
+
+//                 {/* O'ng — xarita */}
+//                 <div style={{ position: 'relative', overflow: 'hidden' }}>
+//                   <div style={{ position: 'absolute', inset: 0 }}>
+//                     <MapBlock id="desktop" />
+//                   </div>
+//                 </div>
+//               </div>
+//             )}
+//           </form>
+//         </div>
+//       </Dialog>
+//     </>
+//   )
+// }
+
+
+
+
+
+
+
+
+
+import { useEffect, useState, useCallback } from 'react'
 import { Box, Typography, Dialog } from '@mui/material'
 import cls from './style.module.scss'
 import { getGeoCodeAddressList } from '../../utils/yandex.js'
@@ -2992,7 +4043,7 @@ export default function AddressModal({ open }) {
   const [confirmAddress, setConfirmAddress] = useState(false)
   const [placemarkGeometry, setPlacemarkGeometry] = useState([])
   const [isMobile, setIsMobile] = useState(false)
-  // ✅ Nav bar balandliklarini dinamik olish uchun
+  const [addressError, setAddressError] = useState('')
   const [topNavHeight, setTopNavHeight] = useState(60)
   const [bottomNavHeight, setBottomNavHeight] = useState(60)
 
@@ -3008,14 +4059,15 @@ export default function AddressModal({ open }) {
     return () => window.removeEventListener('resize', check)
   }, [])
 
-  // ✅ Nav bar balandliklarini o'lchash
   useEffect(() => {
     if (typeof window === 'undefined') return
-    const topNav = document.querySelector('header') ||
+    const topNav =
+      document.querySelector('header') ||
       document.querySelector('nav') ||
       document.querySelector('[class*="header"]') ||
       document.querySelector('[class*="navbar"]')
-    const bottomNav = document.querySelector('[class*="bottomNav"]') ||
+    const bottomNav =
+      document.querySelector('[class*="bottomNav"]') ||
       document.querySelector('[class*="bottom_nav"]') ||
       document.querySelector('[class*="tabBar"]') ||
       document.querySelector('[class*="footer-nav"]')
@@ -3031,6 +4083,7 @@ export default function AddressModal({ open }) {
       setPlacemarkGeometry([])
       setAddressList([])
       setConfirmAddress(false)
+      setAddressError('')
       formik.resetForm()
     }
   }, [open])
@@ -3078,6 +4131,17 @@ export default function AddressModal({ open }) {
       comment: '',
     },
     onSubmit: async (values) => {
+      if (!confirmAddress || !address.trim()) {
+        setAddressError(
+          locale === 'uz'
+            ? "Iltimos, manzilni ro'yxatdan tanlang yoki xaritada belgilang"
+            : locale === 'ru'
+            ? 'Пожалуйста, выберите адрес из списка или укажите на карте'
+            : 'Please select an address from the list or mark it on the map'
+        )
+        return
+      }
+
       const coords = [data.lat, data.long].join(',')
       try {
         const nearby = await requestV2({
@@ -3087,15 +4151,17 @@ export default function AddressModal({ open }) {
           headers: { token: process.env.TOKEN_V2 },
         })
         if (nearby?.data?.polygon?.[0]?.id) {
-          dispatch(addAddress({
-            address: address,
-            comment: values.comment,
-            entrance: values.entrance,
-            floor: values.floor,
-            geo: coords,
-            house: values.flatOrOffice,
-            code: values.intercom,
-          }))
+          dispatch(
+            addAddress({
+              address: address,
+              comment: values.comment,
+              entrance: values.entrance,
+              floor: values.floor,
+              geo: coords,
+              house: values.flatOrOffice,
+              code: values.intercom,
+            })
+          )
           setCookie({}, 'geoLocation', coords, {
             path: '/',
             maxAge: 30 * 24 * 60 * 60,
@@ -3116,14 +4182,12 @@ export default function AddressModal({ open }) {
     if (debouncedValue && !confirmAddress) {
       getGeoCodeAddressList(debouncedValue, yandexKey).then((res) => {
         if (res.status === 200) {
-          const list = res?.data?.response?.GeoObjectCollection?.featureMember?.map(
-            (item) => ({
-              label: item?.GeoObject?.name,
-              value: item?.GeoObject?.Point?.pos,
-              description: item?.GeoObject?.description,
-              location: item?.GeoObject?.Point?.pos,
-            })
-          )
+          const list = res?.data?.response?.GeoObjectCollection?.featureMember?.map((item) => ({
+            label: item?.GeoObject?.name,
+            value: item?.GeoObject?.Point?.pos,
+            description: item?.GeoObject?.description,
+            location: item?.GeoObject?.Point?.pos,
+          }))
           setAddressList(list || [])
         }
       })
@@ -3133,13 +4197,34 @@ export default function AddressModal({ open }) {
   const handleClose = () => dispatch(setOpenAddress())
   const mapKey = open ? 'map-open' : 'map-closed'
 
+  // ✅ Faqat qiymat haqiqatan o'zgarganda reset
+  const handleAddressChange = useCallback((e) => {
+    const newValue = e.target.value
+    setAddress(newValue)
+    setConfirmAddress(false)
+    setAddressError('')
+  }, [])
+
+  const handleSelectFromDropdown = useCallback((val) => {
+    setAddress(val)
+    setConfirmAddress(true)
+    setAddressError('')
+    setAddressList([])
+  }, [])
+
+  const handleSetAddressFromMap = useCallback((val) => {
+    setAddress(val)
+    setConfirmAddress(true)
+    setAddressError('')
+  }, [])
+
   const MapBlock = ({ id }) => (
     <div style={{ width: '100%', height: '100%' }} className="ymaps-hide">
       <Map
         key={`${id}-${mapKey}`}
         placemarkGeometry={placemarkGeometry}
         setPlacemarkGeometry={setPlacemarkGeometry}
-        setAddress={setAddress}
+        setAddress={handleSetAddressFromMap}
         data={data}
         setData={setData}
         cls={cls}
@@ -3147,9 +4232,50 @@ export default function AddressModal({ open }) {
     </div>
   )
 
-  // ✅ Mobil uchun nav orasidagi bo'sh joy
   const mobileGap = topNavHeight + bottomNavHeight + 16
   const mobileMaxHeight = `calc(100vh - ${mobileGap}px)`
+
+  // ✅ Bu yerda JSX — alohida component EMAS
+  const addressInputJSX = (
+    <Box position="relative">
+      <input
+        className={cls.personalInput}
+        name="address"
+        placeholder={menu[locale].address}
+        value={address}
+        onChange={handleAddressChange}
+        autoComplete="off"
+        style={{
+          width: '100%',
+          boxSizing: 'border-box',
+          margin: 0,
+          borderColor: addressError ? '#e53935' : undefined,
+        }}
+      />
+      {addressError && (
+        <Typography
+          style={{
+            color: '#e53935',
+            fontSize: 12,
+            marginTop: 4,
+            lineHeight: 1.4,
+          }}
+        >
+          {addressError}
+        </Typography>
+      )}
+      {!confirmAddress && addressList.length > 0 && (
+        <MapDropDown
+          options={addressList}
+          setAddressList={setAddressList}
+          setAddress={handleSelectFromDropdown}
+          setData={setData}
+          setPlacemarkGeometry={setPlacemarkGeometry}
+          setConfirmAddress={setConfirmAddress}
+        />
+      )}
+    </Box>
+  )
 
   return (
     <>
@@ -3167,11 +4293,9 @@ export default function AddressModal({ open }) {
         fullWidth
         maxWidth={false}
         sx={{
-          // ✅ Mobilda nav barlar orasida turishi uchun
           '& .MuiDialog-container': {
             alignItems: 'center',
             justifyContent: 'center',
-            // Mobilda tepadan va pastdan nav balandligi qoldiriladi
             '@media (max-width: 600px)': {
               alignItems: 'flex-start',
               paddingTop: `${topNavHeight + 8}px`,
@@ -3190,7 +4314,6 @@ export default function AddressModal({ open }) {
             display: 'flex',
             flexDirection: 'column',
             boxShadow: '0 8px 40px rgba(0,0,0,0.18)',
-            // ✅ Mobilda nav barlar orasiga sig'adi
             '@media (max-width: 600px)': {
               margin: '0 12px',
               maxHeight: mobileMaxHeight,
@@ -3201,22 +4324,26 @@ export default function AddressModal({ open }) {
           },
         }}
       >
-        {/* ── HEADER ── */}
-        <div style={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          padding: '12px 18px',
-          borderBottom: '1px solid #f0f0f0',
-          backgroundColor: '#fff',
-          flexShrink: 0,
-        }}>
-          <Typography style={{
-            fontWeight: 700,
-            fontSize: 16,
-            color: '#111',
-            fontFamily: '"Open Sans", sans-serif',
-          }}>
+        {/* HEADER */}
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            padding: '12px 18px',
+            borderBottom: '1px solid #f0f0f0',
+            backgroundColor: '#fff',
+            flexShrink: 0,
+          }}
+        >
+          <Typography
+            style={{
+              fontWeight: 700,
+              fontSize: 16,
+              color: '#111',
+              fontFamily: '"Open Sans", sans-serif',
+            }}
+          >
             {menu[locale]?.deliveryAddress || 'Yetkazib berish manzili'}
           </Typography>
 
@@ -3244,179 +4371,176 @@ export default function AddressModal({ open }) {
           </button>
         </div>
 
-        {/* ── CONTENT ── */}
-        <div style={{
-          flex: 1,
-          minHeight: 0,
-          overflow: 'hidden',
-          display: 'flex',
-          flexDirection: 'column',
-        }}>
+        {/* CONTENT */}
+        <div
+          style={{
+            flex: 1,
+            minHeight: 0,
+            overflow: 'hidden',
+            display: 'flex',
+            flexDirection: 'column',
+          }}
+        >
           <form
             onSubmit={formik.handleSubmit}
             style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column' }}
           >
             {isMobile ? (
-              // ── MOBIL LAYOUT ──
-              // ✅ overflowY: auto — ichida scroll ishlaydi
-              <div style={{
-                display: 'flex',
-                flexDirection: 'column',
-                overflowY: 'auto',
-                overflowX: 'hidden',
-                WebkitOverflowScrolling: 'touch',
-                flex: 1,
-                minHeight: 0,
-              }}>
-                {/* Inputlar */}
-                <div style={{
-                  padding: '16px',
+              // MOBIL LAYOUT
+              <div
+                style={{
                   display: 'flex',
                   flexDirection: 'column',
-                  gap: 14,
-                  flexShrink: 0,
-                }}>
-                  <Box position="relative">
-                    <input
-                      className={cls.personalInput}
-                      name="address"
-                      placeholder={menu[locale].address}
-                      value={address}
-                      onChange={(e) => {
-                        setAddress(e.target.value)
-                        setConfirmAddress(false)
-                      }}
-                      required
-                      style={{ width: '100%', boxSizing: 'border-box', margin: 0 }}
-                    />
-                    {!confirmAddress && addressList.length > 0 && (
-                      <MapDropDown
-                        options={addressList}
-                        setAddressList={setAddressList}
-                        setAddress={setAddress}
-                        setData={setData}
-                        setPlacemarkGeometry={setPlacemarkGeometry}
-                        setConfirmAddress={setConfirmAddress}
-                      />
-                    )}
-                  </Box>
+                  overflowY: 'auto',
+                  overflowX: 'hidden',
+                  WebkitOverflowScrolling: 'touch',
+                  flex: 1,
+                  minHeight: 0,
+                }}
+              >
+                <div
+                  style={{
+                    padding: '16px',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: 14,
+                    flexShrink: 0,
+                  }}
+                >
+                  {/* ✅ JSX variable — component emas */}
+                  {addressInputJSX}
 
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14 }}>
-                    <input className={cls.personalInput} name="flatOrOffice"
-                      placeholder={menu[locale].flatOrOffice} onChange={formik.handleChange}
+                    <input
+                      className={cls.personalInput}
+                      name="flatOrOffice"
+                      placeholder={menu[locale].flatOrOffice}
+                      onChange={formik.handleChange}
                       value={formik.values.flatOrOffice}
-                      style={{ margin: 0, boxSizing: 'border-box', width: '100%' }} />
-                    <input className={cls.personalInput} name="intercom" type="number"
-                      placeholder={menu[locale].intercom} onChange={formik.handleChange}
+                      style={{ margin: 0, boxSizing: 'border-box', width: '100%' }}
+                    />
+                    <input
+                      className={cls.personalInput}
+                      name="intercom"
+                      type="number"
+                      placeholder={menu[locale].intercom}
+                      onChange={formik.handleChange}
                       value={formik.values.intercom}
-                      style={{ margin: 0, boxSizing: 'border-box', width: '100%' }} />
-                    <input className={cls.personalInput} name="entrance" type="number"
-                      placeholder={menu[locale].entrance} onChange={formik.handleChange}
+                      style={{ margin: 0, boxSizing: 'border-box', width: '100%' }}
+                    />
+                    <input
+                      className={cls.personalInput}
+                      name="entrance"
+                      type="number"
+                      placeholder={menu[locale].entrance}
+                      onChange={formik.handleChange}
                       value={formik.values.entrance}
-                      style={{ margin: 0, boxSizing: 'border-box', width: '100%' }} />
-                    <input className={cls.personalInput} name="floor" type="number"
-                      placeholder={menu[locale].floor} onChange={formik.handleChange}
+                      style={{ margin: 0, boxSizing: 'border-box', width: '100%' }}
+                    />
+                    <input
+                      className={cls.personalInput}
+                      name="floor"
+                      type="number"
+                      placeholder={menu[locale].floor}
+                      onChange={formik.handleChange}
                       value={formik.values.floor}
-                      style={{ margin: 0, boxSizing: 'border-box', width: '100%' }} />
+                      style={{ margin: 0, boxSizing: 'border-box', width: '100%' }}
+                    />
                   </div>
 
-                  <input className={cls.personalInput} name="comment"
-                    placeholder={menu[locale].comment} onChange={formik.handleChange}
+                  <input
+                    className={cls.personalInput}
+                    name="comment"
+                    placeholder={menu[locale].comment}
+                    onChange={formik.handleChange}
                     value={formik.values.comment}
-                    style={{ width: '100%', boxSizing: 'border-box', margin: 0 }} />
+                    style={{ width: '100%', boxSizing: 'border-box', margin: 0 }}
+                  />
                 </div>
 
-                {/* ✅ Xarita — scroll ichida ko'rinadi */}
-                <div style={{
-                  width: '100%',
-                  height: 220,
-                  flexShrink: 0,
-                  overflow: 'hidden',
-                }}>
+                <div style={{ width: '100%', height: 220, flexShrink: 0, overflow: 'hidden' }}>
                   <MapBlock id="mobile" />
                 </div>
 
-                {/* Saqlash tugmasi */}
-                <div style={{
-                  padding: '12px 16px',
-                  flexShrink: 0,
-                  backgroundColor: '#fff',
-                }}>
+                <div style={{ padding: '12px 16px', flexShrink: 0, backgroundColor: '#fff' }}>
                   <button type="submit" className={cls.button} style={{ marginTop: 0 }}>
                     {btnText[locale].save}
                   </button>
                 </div>
               </div>
             ) : (
-              // ── DESKTOP LAYOUT ──
-              <div style={{
-                display: 'grid',
-                gridTemplateColumns: '320px 1fr',
-                flex: 1,
-                minHeight: 0,
-                maxHeight: '508px',
-                overflow: 'hidden',
-              }}>
-                {/* Chap — inputlar */}
-                <div style={{
-                  display: 'flex',
-                  flexDirection: 'column',
-                  overflowY: 'auto',
-                  padding: '20px 16px',
-                  background: '#fff',
-                  borderRight: '1px solid #f0f0f0',
-                  boxSizing: 'border-box',
-                  justifyContent: 'flex-start',
-                }}>
+              // DESKTOP LAYOUT
+              <div
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: '320px 1fr',
+                  flex: 1,
+                  minHeight: 0,
+                  maxHeight: '508px',
+                  overflow: 'hidden',
+                }}
+              >
+                <div
+                  style={{
+                    display: 'flex',
+                    flexDirection: 'column',
+                    overflowY: 'auto',
+                    padding: '20px 16px',
+                    background: '#fff',
+                    borderRight: '1px solid #f0f0f0',
+                    boxSizing: 'border-box',
+                  }}
+                >
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-                    <Box position="relative">
-                      <input
-                        className={cls.personalInput}
-                        name="address"
-                        placeholder={menu[locale].address}
-                        value={address}
-                        onChange={(e) => {
-                          setAddress(e.target.value)
-                          setConfirmAddress(false)
-                        }}
-                        required
-                        style={{ width: '100%', boxSizing: 'border-box', margin: 0 }}
-                      />
-                      {!confirmAddress && addressList.length > 0 && (
-                        <MapDropDown
-                          options={addressList}
-                          setAddressList={setAddressList}
-                          setAddress={setAddress}
-                          setData={setData}
-                          setPlacemarkGeometry={setPlacemarkGeometry}
-                          setConfirmAddress={setConfirmAddress}
-                        />
-                      )}
-                    </Box>
+                    {/* ✅ JSX variable — component emas */}
+                    {addressInputJSX}
 
                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14 }}>
-                      <input className={cls.personalInput} name="flatOrOffice"
-                        placeholder={menu[locale].flatOrOffice} onChange={formik.handleChange}
+                      <input
+                        className={cls.personalInput}
+                        name="flatOrOffice"
+                        placeholder={menu[locale].flatOrOffice}
+                        onChange={formik.handleChange}
                         value={formik.values.flatOrOffice}
-                        style={{ margin: 0, boxSizing: 'border-box', width: '100%' }} />
-                      <input className={cls.personalInput} name="intercom" type="number"
-                        placeholder={menu[locale].intercom} onChange={formik.handleChange}
+                        style={{ margin: 0, boxSizing: 'border-box', width: '100%' }}
+                      />
+                      <input
+                        className={cls.personalInput}
+                        name="intercom"
+                        type="number"
+                        placeholder={menu[locale].intercom}
+                        onChange={formik.handleChange}
                         value={formik.values.intercom}
-                        style={{ margin: 0, boxSizing: 'border-box', width: '100%' }} />
-                      <input className={cls.personalInput} name="entrance" type="number"
-                        placeholder={menu[locale].entrance} onChange={formik.handleChange}
+                        style={{ margin: 0, boxSizing: 'border-box', width: '100%' }}
+                      />
+                      <input
+                        className={cls.personalInput}
+                        name="entrance"
+                        type="number"
+                        placeholder={menu[locale].entrance}
+                        onChange={formik.handleChange}
                         value={formik.values.entrance}
-                        style={{ margin: 0, boxSizing: 'border-box', width: '100%' }} />
-                      <input className={cls.personalInput} name="floor" type="number"
-                        placeholder={menu[locale].floor} onChange={formik.handleChange}
+                        style={{ margin: 0, boxSizing: 'border-box', width: '100%' }}
+                      />
+                      <input
+                        className={cls.personalInput}
+                        name="floor"
+                        type="number"
+                        placeholder={menu[locale].floor}
+                        onChange={formik.handleChange}
                         value={formik.values.floor}
-                        style={{ margin: 0, boxSizing: 'border-box', width: '100%' }} />
+                        style={{ margin: 0, boxSizing: 'border-box', width: '100%' }}
+                      />
                     </div>
 
-                    <input className={cls.personalInput} name="comment"
-                      placeholder={menu[locale].comment} onChange={formik.handleChange}
+                    <input
+                      className={cls.personalInput}
+                      name="comment"
+                      placeholder={menu[locale].comment}
+                      onChange={formik.handleChange}
                       value={formik.values.comment}
-                      style={{ width: '100%', boxSizing: 'border-box', margin: 0 }} />
+                      style={{ width: '100%', boxSizing: 'border-box', margin: 0 }}
+                    />
 
                     <button
                       type="submit"
@@ -3428,7 +4552,6 @@ export default function AddressModal({ open }) {
                   </div>
                 </div>
 
-                {/* O'ng — xarita */}
                 <div style={{ position: 'relative', overflow: 'hidden' }}>
                   <div style={{ position: 'absolute', inset: 0 }}>
                     <MapBlock id="desktop" />
