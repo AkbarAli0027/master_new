@@ -4019,6 +4019,7 @@
 
 
 
+// test ui qismi o'zgartirildi - 2,2
 import { useEffect, useState, useCallback } from 'react'
 import { Box, Typography, Dialog } from '@mui/material'
 import cls from './style.module.scss'
