@@ -634,20 +634,206 @@
 
 
 
+// import { Typography } from '@mui/material'
+// import { Box } from '@mui/system'
+// import Image from 'next/image'
+// import React from 'react'
+// import { shallowEqual, useSelector } from 'react-redux'
+// import { numberToPrice } from '../../utils/numberToPrice'
+// import CardWrapper from '../CardWrapper/CardWrapper'
+// import Counter from '../Counter/Counter'
+// import cls from './OrderProducts.module.scss'
+// import { menu } from '../../mock/menu'
+// import { useRouter } from 'next/router'
+// import dynamicImageLink from '../../utils/dynamicImageLink'
+
+// // --- Modifikatlar ro'yxati komponenti ---
+// const ModifiersList = ({ mods }) => {
+//   if (!mods || mods.length === 0) return null
+//   return (
+//     <div style={{
+//       marginTop: 8,
+//       padding: '8px 12px',
+//       background: 'linear-gradient(135deg, #f0faf6 0%, #e6f7f0 100%)',
+//       borderRadius: 12,
+//       borderLeft: '3px solid #007855',
+//       display: 'flex',
+//       flexDirection: 'column',
+//       gap: 4,
+//     }}>
+//       <div style={{ display: 'flex', alignItems: 'center', gap: 5, marginBottom: 2 }}>
+//         <svg width="10" height="10" viewBox="0 0 12 12" fill="none">
+//           <circle cx="6" cy="6" r="5.5" fill="#007855" />
+//           <path d="M3.5 6l1.8 1.8L8.5 4" stroke="#fff" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+//         </svg>
+//         <span style={{ fontSize: 9, fontWeight: 700, color: '#007855', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
+//           Tanlangan
+//         </span>
+//       </div>
+
+//       <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '4px' }}>
+//         {mods.map((mod, idx) => (
+//           <div key={idx} style={{ display: 'flex', alignItems: 'flex-start', gap: 5 }}>
+//             <span style={{ width: 4, height: 4, borderRadius: '50%', background: '#007855', flexShrink: 0, marginTop: 6 }} />
+//             <div style={{ flex: 1 }}>
+//               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+//                 <span style={{ fontSize: 12, color: '#222', fontWeight: 500 }}>
+//                   {mod.name} {mod.qty > 1 && <b style={{color: '#007855'}}>×{mod.qty}</b>}
+//                 </span>
+//                 {mod.price > 0 && (
+//                   <span style={{ fontSize: 11, color: '#007855', fontWeight: 600 }}>
+//                     +{numberToPrice(mod.price * (mod.qty || 1))}
+//                   </span>
+//                 )}
+//               </div>
+//             </div>
+//           </div>
+//         ))}
+//       </div>
+//     </div>
+//   )
+// }
+
+// export default function OrderProducts() {
+//   const { locale } = useRouter()
+//   const { cartItems } = useSelector((state) => state.cart, shallowEqual)
+
+//   const regularItems = cartItems.filter(i => i.type !== 'modifier')
+
+//   return (
+//     <CardWrapper mt={2} id='orderProducts'>
+//       <Box display='flex' justifyContent='space-between' mb={3}>
+//         <Typography variant='h1' color='black'>
+//           {menu[locale].yourOrder}
+//         </Typography>
+//       </Box>
+
+//       <Box>
+//         {regularItems.map((item) => (
+//           <div
+//             key={item.id}
+//             style={{
+//               background: '#fff',
+//               borderRadius: 16,
+//               border: '1.5px solid #f0f0f0',
+//               padding: '16px',
+//               marginBottom: 16,
+//               boxShadow: '0 2px 10px rgba(0,120,85,0.04)',
+//               display: 'flex',
+//               gap: 16,
+//               minHeight: 120 // Markazlashish yaxshi ko'rinishi uchun
+//             }}
+//           >
+//             {/* 1. Rasm - Vertikal markazda */}
+//             <div style={{
+//               width: 85,
+//               height: 85,
+//               borderRadius: 12,
+//               background: '#f8fffe',
+//               display: 'flex', 
+//               alignItems: 'center', 
+//               justifyContent: 'center',
+//               flexShrink: 0,
+//               overflow: 'hidden',
+//               border: '1px solid #f0f0f0',
+//               alignSelf: 'center' // Rasmni vertikal o'rtaga tushiradi
+//             }}>
+//               <Image
+//                 loader={() => dynamicImageLink(item.dlvimg ? item.dlvimg : item.deliveryImage)}
+//                 src={dynamicImageLink(item.dlvimg ? item.dlvimg : item.deliveryImage)}
+//                 alt={item.title}
+//                 width={80}
+//                 height={80}
+//                 objectFit='contain'
+//                 unoptimized
+//               />
+//             </div>
+
+//             {/* 2. Markaziy qism: Nom va Modifikatorlar */}
+//             <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+//               <Typography style={{
+//                 fontSize: 18,
+//                 fontWeight: 800,
+//                 color: '#007855',
+//                 lineHeight: 1.2,
+//                 marginBottom: 4,
+//               }}>
+//                 {item.title}
+//               </Typography>
+
+//               {item.selectedModsList?.length > 0 ? (
+//                 <ModifiersList mods={item.selectedModsList} />
+//               ) : (
+//                 (item.desc || item.description) && (
+//                   <Typography style={{
+//                     fontSize: 13,
+//                     color: '#888',
+//                     lineHeight: 1.4,
+//                     display: '-webkit-box',
+//                     WebkitLineClamp: 2,
+//                     WebkitBoxOrient: 'vertical',
+//                     overflow: 'hidden',
+//                   }}
+//                     dangerouslySetInnerHTML={{ __html: item.desc || item.description }}
+//                   />
+//                 )
+//               )}
+//             </div>
+
+//             {/* 3. O'ng taraf: Narx (tepada) va Counter (pastda) */}
+//             <div style={{ 
+//               display: 'flex', 
+//               flexDirection: 'column', 
+//               alignItems: 'flex-end', 
+//               justifyContent: 'space-between', // Narxni tepaga, counterni pastga itaradi
+//               flexShrink: 0,
+//               padding: '4px 0'
+//             }}>
+//               <Typography style={{
+//                 fontSize: 18,
+//                 fontWeight: 900,
+//                 color: '#222', // Narx ko'rinishi uchun biroz quyuqroq
+//                 whiteSpace: 'nowrap',
+//               }}>
+//                 {numberToPrice(
+//                   (item?.dprice
+//                     ? parseFloat(item.dprice)
+//                     : item?.price?.deliveryPrice || item?.price?.salePrice || 0
+//                   ) * item.quantity
+//                 )}
+//               </Typography>
+              
+//               <Box style={{ marginTop: 'auto' }}>
+//                 <Counter data={item} />
+//               </Box>
+//             </div>
+
+//           </div>
+//         ))}
+//       </Box>
+//     </CardWrapper>
+//   )
+// }
+
+
 import { Typography } from '@mui/material'
 import { Box } from '@mui/system'
 import Image from 'next/image'
 import React from 'react'
-import { shallowEqual, useSelector } from 'react-redux'
+import { shallowEqual, useDispatch, useSelector } from 'react-redux'
 import { numberToPrice } from '../../utils/numberToPrice'
 import CardWrapper from '../CardWrapper/CardWrapper'
-import Counter from '../Counter/Counter'
 import cls from './OrderProducts.module.scss'
 import { menu } from '../../mock/menu'
 import { useRouter } from 'next/router'
 import dynamicImageLink from '../../utils/dynamicImageLink'
+import {
+  addToCartAction,
+  reduceCartItemQuantityAction,
+  removeFromCartAction,
+} from '../../store/actions/cartActions/cartActions'
 
-// --- Modifikatlar ro'yxati komponenti ---
+// ─── Modifikatorlar ro'yxati ──────────────────────────────────────────────────
 const ModifiersList = ({ mods }) => {
   if (!mods || mods.length === 0) return null
   return (
@@ -664,21 +850,28 @@ const ModifiersList = ({ mods }) => {
       <div style={{ display: 'flex', alignItems: 'center', gap: 5, marginBottom: 2 }}>
         <svg width="10" height="10" viewBox="0 0 12 12" fill="none">
           <circle cx="6" cy="6" r="5.5" fill="#007855" />
-          <path d="M3.5 6l1.8 1.8L8.5 4" stroke="#fff" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M3.5 6l1.8 1.8L8.5 4" stroke="#fff" strokeWidth="1.4"
+            strokeLinecap="round" strokeLinejoin="round" />
         </svg>
-        <span style={{ fontSize: 9, fontWeight: 700, color: '#007855', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
+        <span style={{
+          fontSize: 9, fontWeight: 700, color: '#007855',
+          textTransform: 'uppercase', letterSpacing: '0.5px',
+        }}>
           Tanlangan
         </span>
       </div>
-
       <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '4px' }}>
         {mods.map((mod, idx) => (
           <div key={idx} style={{ display: 'flex', alignItems: 'flex-start', gap: 5 }}>
-            <span style={{ width: 4, height: 4, borderRadius: '50%', background: '#007855', flexShrink: 0, marginTop: 6 }} />
+            <span style={{
+              width: 4, height: 4, borderRadius: '50%',
+              background: '#007855', flexShrink: 0, marginTop: 6,
+            }} />
             <div style={{ flex: 1 }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <span style={{ fontSize: 12, color: '#222', fontWeight: 500 }}>
-                  {mod.name} {mod.qty > 1 && <b style={{color: '#007855'}}>×{mod.qty}</b>}
+                  {mod.name}{' '}
+                  {mod.qty > 1 && <b style={{ color: '#007855' }}>×{mod.qty}</b>}
                 </span>
                 {mod.price > 0 && (
                   <span style={{ fontSize: 11, color: '#007855', fontWeight: 600 }}>
@@ -694,16 +887,119 @@ const ModifiersList = ({ mods }) => {
   )
 }
 
+// ─── Inline counter — minus 1 da o'chiradi ────────────────────────────────────
+const InlineCounter = ({ item }) => {
+  const dispatch = useDispatch()
+
+  const handleSubtract = (e) => {
+    e.stopPropagation()
+    if (item.quantity === 1) {
+      // ✅ 1 ta qolgan — o'chirib yuborish
+      dispatch(removeFromCartAction(item))
+    } else {
+      dispatch(reduceCartItemQuantityAction(item))
+    }
+  }
+
+  const handleAdd = (e) => {
+    e.stopPropagation()
+    dispatch(addToCartAction(item))
+  }
+
+  return (
+    <div style={{
+      display: 'flex',
+      alignItems: 'center',
+      border: '2px solid #007855',
+      borderRadius: 25,
+      padding: '3px 6px',
+      background: '#fff',
+      gap: 0,
+    }}>
+      {/* Minus */}
+      <button
+        type="button"
+        onClick={handleSubtract}
+        style={{
+          width: 28, height: 28, borderRadius: '50%',
+          border: 'none', background: 'transparent',
+          cursor: 'pointer', display: 'flex',
+          alignItems: 'center', justifyContent: 'center',
+          color: '#007855', flexShrink: 0,
+          transition: 'background 0.15s',
+        }}
+        onMouseEnter={e => e.currentTarget.style.background = '#e8f7f1'}
+        onMouseLeave={e => e.currentTarget.style.background = 'transparent'}
+      >
+        {item.quantity === 1 ? (
+          // 1 ta qolsa — trash icon
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+            <path d="M3 6H21" stroke="#e53935" strokeWidth="2" strokeLinecap="round" />
+            <path d="M8 6V4H16V6" stroke="#e53935" strokeWidth="2" strokeLinecap="round" />
+            <path d="M19 6L18 20C18 21.1 17.1 22 16 22H8C6.9 22 6 21.1 6 20L5 6"
+              stroke="#e53935" strokeWidth="2" strokeLinecap="round" />
+          </svg>
+        ) : (
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <path d="M3 7H11" stroke="#007855" strokeWidth="2" strokeLinecap="round" />
+          </svg>
+        )}
+      </button>
+
+      {/* Miqdor */}
+      <Typography sx={{
+        fontSize: 15,
+        fontWeight: 800,
+        color: '#007855',
+        px: '10px',
+        minWidth: 24,
+        textAlign: 'center',
+        userSelect: 'none',
+      }}>
+        {item.quantity}
+      </Typography>
+
+      {/* Plus */}
+      <button
+        type="button"
+        onClick={handleAdd}
+        style={{
+          width: 28, height: 28, borderRadius: '50%',
+          border: 'none', background: 'transparent',
+          cursor: 'pointer', display: 'flex',
+          alignItems: 'center', justifyContent: 'center',
+          color: '#007855', flexShrink: 0,
+          transition: 'background 0.15s',
+        }}
+        onMouseEnter={e => e.currentTarget.style.background = '#e8f7f1'}
+        onMouseLeave={e => e.currentTarget.style.background = 'transparent'}
+      >
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+          <path d="M7 3V11M3 7H11" stroke="#007855" strokeWidth="2" strokeLinecap="round" />
+        </svg>
+      </button>
+    </div>
+  )
+}
+
+// ─── Asosiy komponent ─────────────────────────────────────────────────────────
 export default function OrderProducts() {
   const { locale } = useRouter()
   const { cartItems } = useSelector((state) => state.cart, shallowEqual)
 
-  const regularItems = cartItems.filter(i => i.type !== 'modifier')
+  // ✅ Faqat modifier bo'lmagan elementlar
+  const regularItems = cartItems.filter((i) => i.type !== 'modifier')
+
+  // ✅ Mahsulot narxini hisoblash (1 ta uchun)
+  const getUnitPrice = (item) => {
+    if (item?.dprice) return parseFloat(item.dprice)
+    return item?.price?.deliveryPrice || item?.price?.salePrice || 0
+  }
 
   return (
-    <CardWrapper mt={2} id='orderProducts'>
-      <Box display='flex' justifyContent='space-between' mb={3}>
-        <Typography variant='h1' color='black'>
+    <CardWrapper mt={2} id="orderProducts">
+      <Box display="flex" justifyContent="space-between" mb={3}>
+        <Typography variant="h1" color="black">
           {menu[locale].yourOrder}
         </Typography>
       </Box>
@@ -721,42 +1017,37 @@ export default function OrderProducts() {
               boxShadow: '0 2px 10px rgba(0,120,85,0.04)',
               display: 'flex',
               gap: 16,
-              minHeight: 120 // Markazlashish yaxshi ko'rinishi uchun
+              minHeight: 100,
             }}
           >
-            {/* 1. Rasm - Vertikal markazda */}
+            {/* Rasm */}
             <div style={{
-              width: 85,
-              height: 85,
+              width: 85, height: 85,
               borderRadius: 12,
               background: '#f8fffe',
-              display: 'flex', 
-              alignItems: 'center', 
-              justifyContent: 'center',
-              flexShrink: 0,
-              overflow: 'hidden',
+              display: 'flex', alignItems: 'center', justifyContent: 'center',
+              flexShrink: 0, overflow: 'hidden',
               border: '1px solid #f0f0f0',
-              alignSelf: 'center' // Rasmni vertikal o'rtaga tushiradi
+              alignSelf: 'center',
             }}>
               <Image
-                loader={() => dynamicImageLink(item.dlvimg ? item.dlvimg : item.deliveryImage)}
-                src={dynamicImageLink(item.dlvimg ? item.dlvimg : item.deliveryImage)}
+                loader={() => dynamicImageLink(item.dlvimg || item.deliveryImage)}
+                src={dynamicImageLink(item.dlvimg || item.deliveryImage)}
                 alt={item.title}
-                width={80}
-                height={80}
-                objectFit='contain'
+                width={80} height={80}
+                objectFit="contain"
                 unoptimized
               />
             </div>
 
-            {/* 2. Markaziy qism: Nom va Modifikatorlar */}
-            <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+            {/* Nomi va modifikatorlar */}
+            <div style={{
+              flex: 1, minWidth: 0,
+              display: 'flex', flexDirection: 'column', justifyContent: 'center',
+            }}>
               <Typography style={{
-                fontSize: 18,
-                fontWeight: 800,
-                color: '#007855',
-                lineHeight: 1.2,
-                marginBottom: 4,
+                fontSize: 16, fontWeight: 800,
+                color: '#007855', lineHeight: 1.2, marginBottom: 4,
               }}>
                 {item.title}
               </Typography>
@@ -766,12 +1057,9 @@ export default function OrderProducts() {
               ) : (
                 (item.desc || item.description) && (
                   <Typography style={{
-                    fontSize: 13,
-                    color: '#888',
-                    lineHeight: 1.4,
+                    fontSize: 13, color: '#888', lineHeight: 1.4,
                     display: '-webkit-box',
-                    WebkitLineClamp: 2,
-                    WebkitBoxOrient: 'vertical',
+                    WebkitLineClamp: 2, WebkitBoxOrient: 'vertical',
                     overflow: 'hidden',
                   }}
                     dangerouslySetInnerHTML={{ __html: item.desc || item.description }}
@@ -780,34 +1068,25 @@ export default function OrderProducts() {
               )}
             </div>
 
-            {/* 3. O'ng taraf: Narx (tepada) va Counter (pastda) */}
-            <div style={{ 
-              display: 'flex', 
-              flexDirection: 'column', 
-              alignItems: 'flex-end', 
-              justifyContent: 'space-between', // Narxni tepaga, counterni pastga itaradi
-              flexShrink: 0,
-              padding: '4px 0'
+            {/* Narx + Counter */}
+            <div style={{
+              display: 'flex', flexDirection: 'column',
+              alignItems: 'flex-end', justifyContent: 'space-between',
+              flexShrink: 0, padding: '4px 0', minWidth: 100,
             }}>
+              {/* ✅ Jami narx = birlik narxi × miqdor */}
               <Typography style={{
-                fontSize: 18,
-                fontWeight: 900,
-                color: '#222', // Narx ko'rinishi uchun biroz quyuqroq
-                whiteSpace: 'nowrap',
+                fontSize: 16, fontWeight: 900,
+                color: '#111', whiteSpace: 'nowrap',
               }}>
-                {numberToPrice(
-                  (item?.dprice
-                    ? parseFloat(item.dprice)
-                    : item?.price?.deliveryPrice || item?.price?.salePrice || 0
-                  ) * item.quantity
-                )}
+                {numberToPrice(getUnitPrice(item) * item.quantity)}
               </Typography>
-              
+
+              {/* ✅ Yangi InlineCounter — 1 da trash icon ko'rsatadi */}
               <Box style={{ marginTop: 'auto' }}>
-                <Counter data={item} />
+                <InlineCounter item={item} />
               </Box>
             </div>
-
           </div>
         ))}
       </Box>
