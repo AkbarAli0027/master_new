@@ -313,6 +313,100 @@
 
 
 
+// import React from 'react'
+// import { Typography } from '@mui/material'
+// import { YMaps, Map, ZoomControl, Placemark } from 'react-yandex-maps'
+// import { menu } from '../../mock/menu'
+// import { useRouter } from 'next/router'
+// import { formatWorkingHours } from '../../utils/formatWorkingHours'
+// import cls from './BranchDesc.module.scss'
+
+// function BranchDesc({ branchItem }) {
+//   const getLocation = branchItem[0]?.data?.location?.split(',')
+//   const { locale } = useRouter()
+
+//   const title = branchItem[0]?.data?.details?.find(
+//     (item) => item?.language === locale
+//   )?.title
+
+//   const address = branchItem[0]?.data?.adress
+//   const workFrom = branchItem[0]?.data?.details[1]?.work_time_from
+//   const workTo = branchItem[0]?.data?.details[1]?.work_time_to
+//   const branchName = branchItem[0]?.data?.title
+//   const lat = parseFloat(getLocation?.[0])
+//   const lng = parseFloat(getLocation?.[1])
+
+//   return (
+//     <div className={cls.page}>
+//       <Typography variant="h1" className={cls.pageTitle} id="branchDescription">
+//         <span className={cls.titleAccent}>{branchName?.split('-')[0]}</span>
+//         {branchName ? '-' + branchName.split('-').slice(1).join('-') : ''}
+//       </Typography>
+
+//       <div className={cls.card}>
+//         {/* Header */}
+//         <div className={cls.cardHeader}>
+//           <div className={cls.headerIcon}>
+//             <svg viewBox="0 0 24 24" fill="white" width={26} height={26}>
+//               <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+//             </svg>
+//           </div>
+//           <div className={cls.headerInfo}>
+//             <h2>Filial ma'lumotlari</h2>
+//             <p>Branch information</p>
+//           </div>
+//           <div className={cls.badge}>Faol • Active</div>
+//         </div>
+
+//         {/* Info Rows */}
+//         <div className={cls.infoRows}>
+//           <div className={cls.infoRow}>
+//             <div className={cls.infoLabel}>
+//               <span className={cls.dot} />
+//               {menu[locale].address}
+//             </div>
+//             <div className={cls.infoValue}>{address}</div>
+//           </div>
+//           <div className={cls.infoRow}>
+//             <div className={cls.infoLabel}>
+//               <span className={cls.dot} />
+//               {menu[locale].workingHours}
+//             </div>
+//             <div className={cls.infoValue}>
+//               <span className={cls.timeBadge}>
+//                 <span className={cls.timeDot} />
+//                 {formatWorkingHours(workFrom, workTo)}
+//               </span>
+//             </div>
+//           </div>
+//         </div>
+
+//         {/* Map */}
+//         <div className={cls.mapContainer}>
+//           <YMaps>
+//             <Map
+//               width="100%"
+//               style={{ height: '230px' }}
+//               defaultState={{ center: [lat, lng], zoom: 15 }}
+//             >
+//               <Placemark
+//                 key={branchItem[0]?.data?.id}
+//                 properties={{ iconContent: branchName }}
+//                 options={{ preset: 'islands#greenStretchyIcon' }}
+//                 geometry={[lat, lng]}
+//               />
+//               <ZoomControl options={{ size: 'auto', zoomDuration: 500 }} />
+//             </Map>
+//           </YMaps>
+//         </div>
+//       </div>
+//     </div>
+//   )
+// }
+
+// export default BranchDesc
+
+
 import React from 'react'
 import { Typography } from '@mui/material'
 import { YMaps, Map, ZoomControl, Placemark } from 'react-yandex-maps'
@@ -322,25 +416,36 @@ import { formatWorkingHours } from '../../utils/formatWorkingHours'
 import cls from './BranchDesc.module.scss'
 
 function BranchDesc({ branchItem }) {
-  const getLocation = branchItem[0]?.data?.location?.split(',')
-  const { locale } = useRouter()
+  const { locale = 'ru' } = useRouter()
 
-  const title = branchItem[0]?.data?.details?.find(
+  // MASSIV VA OBYEKTLARNI BUILD VAQTIDA XAVFSIZ QILISH
+  const currentBranch = branchItem?.[0]?.data
+  
+  const getLocation = currentBranch?.location ? currentBranch.location.split(',') : []
+  
+  const title = currentBranch?.details?.find(
     (item) => item?.language === locale
   )?.title
 
-  const address = branchItem[0]?.data?.adress
-  const workFrom = branchItem[0]?.data?.details[1]?.work_time_from
-  const workTo = branchItem[0]?.data?.details[1]?.work_time_to
-  const branchName = branchItem[0]?.data?.title
-  const lat = parseFloat(getLocation?.[0])
-  const lng = parseFloat(getLocation?.[1])
+  const address = currentBranch?.adress || ''
+  
+  // details[1] mavjudligini xavfsiz tekshirish
+  const workFrom = currentBranch?.details?.[1]?.work_time_from || '09:00'
+  const workTo = currentBranch?.details?.[1]?.work_time_to || '22:00'
+  
+  const branchName = currentBranch?.title || ''
+  
+  // Koordinatalarni tekshirish (agar topilmasa Toshkent markazi koordinatasi olinadi)
+  const lat = getLocation?.[0] ? parseFloat(getLocation[0]) : 41.311081
+  const lng = getLocation?.[1] ? parseFloat(getLocation[1]) : 69.240562
+
+  const currentMenu = menu[locale] || menu['ru'] || {}
 
   return (
     <div className={cls.page}>
       <Typography variant="h1" className={cls.pageTitle} id="branchDescription">
-        <span className={cls.titleAccent}>{branchName?.split('-')[0]}</span>
-        {branchName ? '-' + branchName.split('-').slice(1).join('-') : ''}
+        <span className={cls.titleAccent}>{branchName ? branchName.split('-')[0] : ''}</span>
+        {branchName && branchName.includes('-') ? '-' + branchName.split('-').slice(1).join('-') : ''}
       </Typography>
 
       <div className={cls.card}>
@@ -363,14 +468,14 @@ function BranchDesc({ branchItem }) {
           <div className={cls.infoRow}>
             <div className={cls.infoLabel}>
               <span className={cls.dot} />
-              {menu[locale].address}
+              {currentMenu?.address}
             </div>
             <div className={cls.infoValue}>{address}</div>
           </div>
           <div className={cls.infoRow}>
             <div className={cls.infoLabel}>
               <span className={cls.dot} />
-              {menu[locale].workingHours}
+              {currentMenu?.workingHours}
             </div>
             <div className={cls.infoValue}>
               <span className={cls.timeBadge}>
@@ -387,10 +492,10 @@ function BranchDesc({ branchItem }) {
             <Map
               width="100%"
               style={{ height: '230px' }}
-              defaultState={{ center: [lat, lng], zoom: 15 }}
+              state={{ center: [lat, lng], zoom: 15 }} // defaultState o'rniga state ishlatildi (dinamik o'zgarishi uchun)
             >
               <Placemark
-                key={branchItem[0]?.data?.id}
+                key={currentBranch?.id || 'default-key'}
                 properties={{ iconContent: branchName }}
                 options={{ preset: 'islands#greenStretchyIcon' }}
                 geometry={[lat, lng]}
