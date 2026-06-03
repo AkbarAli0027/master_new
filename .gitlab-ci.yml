@@ -365,14 +365,15 @@
 
 
 
+
 stages:
   - build
-  - push
   - deploy
 
 variables:
   DOCKER_IMAGE_NAME: $CI_REGISTRY_IMAGE/evos
-  DOCKER_IMAGE_TAG: $CI_PIPELINE_IID
+  # Tag sifatida to'g'ridan-to'g'ri 'latest' belgilaymiz, shunda o'rtadagi push bosqichi shart bo'lmaydi
+  DOCKER_IMAGE_TAG: "latest"
 
 build_image:
   stage: build
@@ -382,30 +383,12 @@ build_image:
   script:
     - mkdir -p /kaniko/.docker
     - echo "{\"auths\":{\"$CI_REGISTRY\":{\"username\":\"$CI_REGISTRY_USER\",\"password\":\"$CI_REGISTRY_PASSWORD\"}}}" > /kaniko/.docker/config.json
-    - BRANCH_SLUG="$CI_COMMIT_REF_SLUG"
     - /kaniko/executor
       --context "${CI_PROJECT_DIR}"
       --dockerfile "${CI_PROJECT_DIR}/Dockerfile"
-      --destination "${DOCKER_IMAGE_NAME}:${BRANCH_SLUG}-${DOCKER_IMAGE_TAG}"
-
-push_latest_tag:
-  stage: push
-  image: docker:24.0.5
-  script:
-    - echo "$CI_REGISTRY_PASSWORD" | docker login -u "$CI_REGISTRY_USER" --password-stdin $CI_REGISTRY
-    - BRANCH_SLUG="$CI_COMMIT_REF_SLUG"
-    - docker pull $DOCKER_IMAGE_NAME:${BRANCH_SLUG}-$DOCKER_IMAGE_TAG
-    - docker tag  $DOCKER_IMAGE_NAME:${BRANCH_SLUG}-$DOCKER_IMAGE_TAG $DOCKER_IMAGE_NAME:${BRANCH_SLUG}-latest
-    - docker push $DOCKER_IMAGE_NAME:${BRANCH_SLUG}-latest
-    - |
-      if [ "$CI_COMMIT_BRANCH" = "$CI_DEFAULT_BRANCH" ]; then
-        docker tag  $DOCKER_IMAGE_NAME:${BRANCH_SLUG}-$DOCKER_IMAGE_TAG $DOCKER_IMAGE_NAME:latest
-        docker push $DOCKER_IMAGE_NAME:latest
-      fi
+      --destination "${DOCKER_IMAGE_NAME}:${DOCKER_IMAGE_TAG}"
   only:
     - master_new
-  dependencies:
-    - build_image
 
 deploy_to_server:
   stage: deploy
@@ -428,5 +411,3 @@ deploy_to_server:
     url: http://$SSH_HOST/$CI_COMMIT_REF_NAME
   only:
     - master_new
-  dependencies:
-    - push_latest_tag
